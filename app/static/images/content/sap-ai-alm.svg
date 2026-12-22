@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0F7FD"/>
+      <stop offset="100%" stop-color="#E7F4E8"/>
+    </linearGradient>
+    <filter id="sh4" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0B2545" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" rx="16" fill="url(#bg4)"/>
+  <!-- Precision Telemetry Rings -->
+  <circle cx="320" cy="240" r="146" fill="none" stroke="#1F81C2" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="320" cy="240" r="110" fill="none" stroke="#69B531" stroke-opacity="0.38" stroke-width="3" stroke-dasharray="18 8"/>
+  <!-- Telemetry Card -->
+  <g filter="url(#sh4)">
+    <rect x="148" y="138" width="344" height="204" rx="20" fill="#FFFFFF" stroke="#1F81C2" stroke-opacity="0.25"/>
+    <rect x="176" y="166" width="96" height="12" rx="6" fill="#0B2545"/>
+    <circle cx="456" cy="172" r="8" fill="#69B531"/>
+    <!-- Smooth AI / ALM Telemetry Wave -->
+    <path d="M176 286 C216 286, 232 216, 272 224 C312 232, 330 278, 368 242 C406 206, 424 198, 464 210" fill="none" stroke="#1F81C2" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M176 296 C224 296, 248 252, 290 258 C332 264, 354 292, 396 266 C428 246, 444 242, 464 248" fill="none" stroke="#69B531" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="368" cy="242" r="7" fill="#69B531"/>
+    <circle cx="272" cy="224" r="6" fill="#1F81C2"/>
+  </g>
+</svg>

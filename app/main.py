@@ -1,6 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import os
@@ -16,7 +17,8 @@ from app.routers import (
     sap_clean_core,
     global_ops,
     advisory,
-    portal
+    portal,
+    admin
 )
 
 @asynccontextmanager
@@ -31,6 +33,9 @@ app = FastAPI(
     version=settings.APP_VERSION,
     lifespan=lifespan
 )
+
+# GZip compression for HTML, CSS, JS, JSON (cuts text payload ~75%)
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 # CORS configuration
 app.add_middleware(
@@ -50,7 +55,33 @@ async def add_security_headers(request: Request, call_next):
     response.headers["X-XSS-Protection"] = "1; mode=block"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    if request.url.path.startswith("/static/"):
+        response.headers.setdefault("Cache-Control", "public, max-age=86400")
     return response
+
+
+@app.middleware("http")
+async def under_construction_middleware(request: Request, call_next):
+    path = request.url.path
+    if not (path.startswith("/admin") or path.startswith("/static") or path.startswith("/api") or path == "/favicon.ico"):
+        from app.database import SessionLocal
+        from app.models.db_models import SiteSetting
+        db = SessionLocal()
+        try:
+            uc = db.query(SiteSetting).filter(SiteSetting.key == "under_construction").first()
+            if uc and uc.value == "true":
+                if not admin.verify_session_cookie(request.cookies.get(admin.SESSION_COOKIE)):
+                    msg_row = db.query(SiteSetting).filter(SiteSetting.key == "maintenance_message").first()
+                    msg = msg_row.value if msg_row else "Scheduled maintenance in progress."
+                    return templates.TemplateResponse(
+                        request=request,
+                        name="admin/maintenance.html",
+                        context={"message": msg},
+                        status_code=503,
+                    )
+        finally:
+            db.close()
+    return await call_next(request)
 
 # Mount static files
 static_dir = os.path.join(os.path.dirname(__file__), "static")
@@ -61,6 +92,9 @@ if not os.path.exists(static_dir):
 
 app.mount("/static", StaticFiles(directory=static_dir), name="static")
 templates = Jinja2Templates(directory=templates_dir)
+
+# Register Admin Console Router
+app.include_router(admin.router)
 
 # Register Web Pages Router (HTML routes for all corporate pages, sitemap, robots)
 app.include_router(web_pages.router)

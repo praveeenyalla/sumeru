@@ -1,0 +1,38 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Posts & Drafts{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Posts, Portfolios &amp; Drafts</h1>
+</div>
+<div class="card" style="margin-bottom:20px;">
+  <h2>Add New Post / Draft</h2>
+  <form method="post" action="/admin/quick-draft" style="display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:start;">
+    <input type="text" name="title" class="input" required placeholder="Title" style="margin-bottom:0;"/>
+    <select name="post_type" class="input" style="margin-bottom:0;">
+      <option value="post">Post</option>
+      <option value="portfolio">Portfolio</option>
+      <option value="page">Page</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Save Draft</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Title</th><th>Type</th><th>Author</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for p in posts %}
+      <tr>
+        <td><strong>{{ p.title }}</strong><br><small style="color:#64748B;">{{ p.slug }}</small></td>
+        <td>{{ p.post_type }}</td>
+        <td>{{ p.author }}</td>
+        <td><span class="badge {{ 'badge-ok' if p.status == 'published' else 'badge-warn' }}">{{ p.status }}</span></td>
+        <td style="display:flex;gap:8px;">
+          <form method="post" action="/admin/posts/{{ p.id }}/toggle"><button class="btn btn-green" type="submit">{{ 'Unpublish' if p.status == 'published' else 'Publish' }}</button></form>
+          <form method="post" action="/admin/posts/{{ p.id }}/delete"><button class="btn btn-danger" type="submit">Delete</button></form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

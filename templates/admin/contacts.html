@@ -1,0 +1,45 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Contact Inquiries{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Contact &amp; Advisory Inquiries</h1>
+</div>
+<div class="card" style="margin-bottom:20px;">
+  <h2>Corporate Contact Inquiries ({{ inquiries|length }})</h2>
+  <table>
+    <thead><tr><th>Name &amp; Company</th><th>Email / Phone</th><th>Service</th><th>Message</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for c in inquiries %}
+      <tr>
+        <td><strong>{{ c.full_name }}</strong><br><small>{{ c.company }}</small></td>
+        <td>{{ c.business_email }}<br><small>{{ c.phone or '' }}</small></td>
+        <td><span class="badge badge-ok">{{ c.service_interested_in }}</span></td>
+        <td>{{ c.message }}</td>
+        <td>{{ c.created_at.strftime('%Y-%m-%d %H:%M') if c.created_at else '' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="color:#64748B;">No contact inquiries yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="card">
+  <h2>Architectural Advisory Requests ({{ advisories|length }})</h2>
+  <table>
+    <thead><tr><th>Ticket</th><th>Executive &amp; Org</th><th>Practice</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+      {% for a in advisories %}
+      <tr>
+        <td><code>{{ a.ticket_id }}</code></td>
+        <td><strong>{{ a.executive_name }}</strong><br><small>{{ a.organization }}</small></td>
+        <td>{{ a.focus_practice }}</td>
+        <td><span class="badge badge-warn">{{ a.status }}</span></td>
+        <td>{{ a.created_at.strftime('%Y-%m-%d %H:%M') if a.created_at else '' }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" style="color:#64748B;">No advisory requests yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

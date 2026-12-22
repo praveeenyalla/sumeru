@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EEF6FC"/>
+      <stop offset="100%" stop-color="#DCEEFB"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F81C2"/>
+      <stop offset="100%" stop-color="#0B2545"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8CE04B"/>
+      <stop offset="100%" stop-color="#5AA127"/>
+    </linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0B2545" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+  <rect width="640" height="480" rx="16" fill="url(#bg)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#1F81C2" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="120" x2="640" y2="120"/><line x1="0" y1="240" x2="640" y2="240"/><line x1="0" y1="360" x2="640" y2="360"/>
+    <line x1="160" y1="0" x2="160" y2="480"/><line x1="320" y1="0" x2="320" y2="480"/><line x1="480" y1="0" x2="480" y2="480"/>
+  </g>
+  <!-- Orbital RISE rings -->
+  <ellipse cx="320" cy="240" rx="175" ry="96" fill="none" stroke="#1F81C2" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="8 6" transform="rotate(-14 320 240)"/>
+  <ellipse cx="320" cy="240" rx="135" ry="74" fill="none" stroke="#69B531" stroke-opacity="0.45" stroke-width="2.5" transform="rotate(12 320 240)"/>
+  <!-- Central Cloud ERP Core -->
+  <g filter="url(#shadow)">
+    <rect x="242" y="168" width="156" height="144" rx="26" fill="url(#blueGrad)"/>
+    <rect x="256" y="182" width="128" height="116" rx="18" fill="none" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1.5"/>
+    <!-- Modular isometric core cubes -->
+    <polygon points="320,198 358,218 320,238 282,218" fill="#8CE04B"/>
+    <polygon points="282,218 320,238 320,280 282,260" fill="#1F81C2"/>
+    <polygon points="358,218 320,238 320,280 358,260" fill="#38BDF8"/>
+  </g>
+  <!-- Orbiting Responsibility Nodes -->
+  <g filter="url(#shadow)">
+    <rect x="108" y="128" width="96" height="58" rx="12" fill="#FFFFFF" stroke="#1F81C2" stroke-opacity="0.3"/>
+    <circle cx="132" cy="157" r="10" fill="url(#greenGrad)"/>
+    <rect x="150" y="149" width="40" height="6" rx="3" fill="#0B2545" fill-opacity="0.75"/>
+    <rect x="150" y="161" width="28" height="5" rx="2.5" fill="#64748B" fill-opacity="0.5"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="436" y="114" width="102" height="58" rx="12" fill="#FFFFFF" stroke="#1F81C2" stroke-opacity="0.3"/>
+    <circle cx="460" cy="143" r="10" fill="url(#blueGrad)"/>
+    <rect x="478" y="135" width="44" height="6" rx="3" fill="#0B2545" fill-opacity="0.75"/>
+    <rect x="478" y="147" width="32" height="5" rx="2.5" fill="#64748B" fill-opacity="0.5"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="424" y="302" width="104" height="58" rx="12" fill="#FFFFFF" stroke="#69B531" stroke-opacity="0.45"/>
+    <circle cx="448" cy="331" r="10" fill="url(#greenGrad)"/>
+    <rect x="466" y="323" width="46" height="6" rx="3" fill="#0B2545" fill-opacity="0.75"/>
+    <rect x="466" y="335" width="34" height="5" rx="2.5" fill="#64748B" fill-opacity="0.5"/>
+  </g>
+</svg>

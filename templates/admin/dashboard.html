@@ -1,0 +1,91 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <h1>Dashboard</h1>
+  <a href="/" target="_blank" class="btn btn-primary">Visit Live Site &rarr;</a>
+</div>
+
+<div class="grid-4">
+  <div class="card">
+    <div class="stat-lbl">Contact Inquiries</div>
+    <div class="stat-num">{{ contacts_count }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-lbl">Advisory Requests</div>
+    <div class="stat-num">{{ advisory_count }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-lbl">Posts &amp; Pages</div>
+    <div class="stat-num">{{ posts_count }}</div>
+  </div>
+  <div class="card">
+    <div class="stat-lbl">Media Assets</div>
+    <div class="stat-num">{{ media_count }}</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <!-- Recently Edited -->
+  <div class="card">
+    <h2>Recently Edited</h2>
+    <table>
+      <thead>
+        <tr><th>Title</th><th>Type</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for p in recent_posts %}
+        <tr>
+          <td><strong>{{ p.title }}</strong><br><small style="color:#64748B;">{{ p.slug }}</small></td>
+          <td>{{ p.post_type }}</td>
+          <td><span class="badge {{ 'badge-ok' if p.status == 'published' else 'badge-warn' }}">{{ p.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Quick Draft -->
+  <div class="card">
+    <h2>Quick Draft</h2>
+    <form method="post" action="/admin/quick-draft">
+      <input type="text" name="title" class="input" required placeholder="Title"/>
+      <select name="post_type" class="input">
+        <option value="post">Blog / Insight Post</option>
+        <option value="portfolio">SAP Portfolio Case Study</option>
+        <option value="page">Site Page</option>
+      </select>
+      <textarea name="content" rows="4" class="input" placeholder="What's on your mind?"></textarea>
+      <button type="submit" class="btn btn-primary">Save Draft</button>
+    </form>
+  </div>
+</div>
+
+<!-- Live Login Detection / Who Is Logging In -->
+<div class="card">
+  <h2>Login Detection &amp; Audit Trail (Who Is Logging In)</h2>
+  <table>
+    <thead>
+      <tr><th>Username</th><th>Status</th><th>IP Address</th><th>Note</th><th>Time (UTC)</th></tr>
+    </thead>
+    <tbody>
+      {% for l in recent_logins %}
+      <tr>
+        <td><strong>{{ l.username_attempted }}</strong></td>
+        <td>
+          {% if l.success %}
+            <span class="badge badge-ok">SUCCESS</span>
+          {% else %}
+            <span class="badge badge-err">FAILED</span>
+          {% endif %}
+        </td>
+        <td>{{ l.ip_address }}</td>
+        <td>{{ l.note }}</td>
+        <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') if l.created_at else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

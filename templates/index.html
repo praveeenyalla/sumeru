@@ -1,97 +1,77 @@
 {% extends "base.html" %}
 
 {% block content %}
+<!-- Continuous Full-Page SAP Clean Core & BTP Architecture Flow Background -->
+<canvas id="sap-ambient-flow-canvas" class="sap-ambient-flow-canvas" aria-hidden="true"></canvas>
+
 <!-- =======================================================================
-     HERO SECTION (Delta-inspired clean corporate clarity with Ambient Overlay)
+     HERO SECTION (Live Animated SAP Clean Core & Enterprise Architecture)
      ======================================================================= -->
-<section class="hero-corporate" aria-label="Overview Hero" style="position: relative; overflow: hidden;">
-  <div class="hero-ambient-mesh"></div>
-  <div class="radar-sweep-scanner"></div>
-  <div class="sumeru-container" style="position: relative; z-index: 10;">
-    <div class="hero-grid" style="grid-template-columns: 1fr; max-width: 840px;">
-      
-      <!-- Left: Enterprise Messaging & Architectural Governance -->
+<section class="hero-corporate hero-cinematic hero-sap-animated" aria-label="Overview Hero">
+  <!-- Live 60 FPS SAP Clean Core & Mouse Gravitational Architecture Canvas -->
+  <canvas id="hero-sap-canvas" class="hero-sap-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle left-side readability gradient -->
+  <div class="hero-cinematic-scrim" aria-hidden="true"></div>
+
+  <div class="sumeru-container hero-text-layer">
+    <div class="hero-grid" style="grid-template-columns: 1fr; max-width: 640px;">
       <div class="hero-content" style="max-width: 100%;">
-        <div class="hero-pill">
-          <span class="hero-pill-badge">EST. 1994</span>
-          <span>Global Software Services &amp; High-Stakes Systems Integration</span>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          <span>SUMERU TECHNOLOGIES &middot; EST. 1994</span>
         </div>
 
         <h1 class="hero-headline">
-          Technology That <span class="accent">Moves Business Forward.</span>
+          Technology that<br/>moves business<br/><span class="accent">forward.</span>
         </h1>
 
         <p class="hero-supporting">
-          Sumeru Technologies delivers mission-critical consulting, systems integration, SAP Clean Core transitions, and private sovereign AI architectures. We help Fortune 500 and regulated enterprises build, transform, and manage resilient IT estates with single-accountability governance.
+          Enterprise consulting, systems integration, SAP Clean Core, and sovereign AI for organizations modernizing critical systems.
         </p>
 
-        <!-- Left Column Enterprise Engagement Standards Box -->
-        <div class="left-col-lead-box" style="margin-top: 18px; margin-bottom: 22px;">
-          <span class="left-col-lead-title">Enterprise Engagement Standards</span>
-          <p style="font-size: 0.8125rem; color: #475569; line-height: 1.6; margin-top: 4px;">
-            Every deployment is bounded by deterministic SLAs, ISO 27001/SOC 2 verification, zero vendor lock-in, and 24/7/365 follow-the-sun engineering.
-          </p>
-          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; font-size: 0.75rem; font-weight: 600; color: #0b2545;">
-            <div>&check; 99.99% Core Uptime SLA</div>
-            <div>&check; Clean Core Decoupling</div>
-            <div>&check; Zero Cloud Egress AI</div>
-            <div>&check; 15-Min P1 Critical Incident</div>
-          </div>
-        </div>
-
         <div class="hero-actions">
-          <a href="/services" class="btn btn-primary">
-            EXPLORE PRACTICES
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <a href="/#services-overview" class="btn btn-header-green">
+            Explore practices
           </a>
-          <a href="/contact" class="btn btn-secondary">SCHEDULE ARCHITECTURAL ADVISORY</a>
+          <a href="/#contact" class="btn btn-hero-glass">Schedule advisory</a>
         </div>
       </div>
-
     </div>
   </div>
 </section>
 
 <!-- =======================================================================
-     HERO CAPABILITY STRIP (Compact Company Capability Banner)
+     HERO CAPABILITY STRIP (Animated Belt — seamless infinite scroll)
      ======================================================================= -->
-<div class="capability-strip" aria-label="Company Capability Strip">
-  <div class="sumeru-container capability-strip-container">
-    <a href="/services/consulting" class="strip-item"><span class="dot"></span>CONSULTING</a>
-    <a href="/solutions/sap" class="strip-item"><span class="dot"></span>SAP PRACTICE</a>
-    <a href="/services/enterprise-solutions" class="strip-item"><span class="dot"></span>SYSTEMS INTEGRATION</a>
-    <a href="/services/information-management" class="strip-item"><span class="dot"></span>INFORMATION MANAGEMENT</a>
-    <a href="/services/outsourcing" class="strip-item"><span class="dot"></span>OUTSOURCING</a>
-    <a href="/services/professional-services" class="strip-item"><span class="dot"></span>PROFESSIONAL SERVICES</a>
-  </div>
-</div>
-
-<!-- =======================================================================
-     CAPABILITY TICKER (Continuous Horizontal Marquee like Mygo)
-     ======================================================================= -->
-<div class="ticker-wrap" aria-label="Enterprise Capability Marquee">
-  <div class="ticker-track">
-    <span class="ticker-item">CONSULTING <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">SAP PRACTICE <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">ENTERPRISE SOLUTIONS <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">BUSINESS INTELLIGENCE <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">INFORMATION MANAGEMENT <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">INFORMATION SECURITY <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">APPLICATION OUTSOURCING <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">OFFSHORE CENTER <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">PROFESSIONAL SERVICES <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">SYSTEMS INTEGRATION <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <!-- Repeat for seamless infinite loop -->
-    <span class="ticker-item">CONSULTING <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">SAP PRACTICE <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">ENTERPRISE SOLUTIONS <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">BUSINESS INTELLIGENCE <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">INFORMATION MANAGEMENT <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">INFORMATION SECURITY <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">APPLICATION OUTSOURCING <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">OFFSHORE CENTER <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">PROFESSIONAL SERVICES <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
-    <span class="ticker-item">SYSTEMS INTEGRATION <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4"/></svg></span>
+<div class="capability-strip" aria-label="Company Capability Strip" role="marquee">
+  <div class="capability-strip-container" aria-hidden="true">
+    <!-- Set 1 -->
+    <a href="/services/consulting" class="strip-item">CONSULTING</a>
+    <a href="/solutions/sap" class="strip-item">SAP PRACTICE</a>
+    <a href="/services/enterprise-solutions" class="strip-item">SYSTEMS INTEGRATION</a>
+    <a href="/services/information-management" class="strip-item">INFORMATION MANAGEMENT</a>
+    <a href="/services/outsourcing" class="strip-item">OUTSOURCING</a>
+    <a href="/services/professional-services" class="strip-item">PROFESSIONAL SERVICES</a>
+    <a href="/services/consulting" class="strip-item">CONSULTING</a>
+    <a href="/solutions/sap" class="strip-item">SAP PRACTICE</a>
+    <a href="/services/enterprise-solutions" class="strip-item">SYSTEMS INTEGRATION</a>
+    <a href="/services/information-management" class="strip-item">INFORMATION MANAGEMENT</a>
+    <a href="/services/outsourcing" class="strip-item">OUTSOURCING</a>
+    <a href="/services/professional-services" class="strip-item">PROFESSIONAL SERVICES</a>
+    <!-- Set 2 (duplicate for seamless loop) -->
+    <a href="/services/consulting" class="strip-item">CONSULTING</a>
+    <a href="/solutions/sap" class="strip-item">SAP PRACTICE</a>
+    <a href="/services/enterprise-solutions" class="strip-item">SYSTEMS INTEGRATION</a>
+    <a href="/services/information-management" class="strip-item">INFORMATION MANAGEMENT</a>
+    <a href="/services/outsourcing" class="strip-item">OUTSOURCING</a>
+    <a href="/services/professional-services" class="strip-item">PROFESSIONAL SERVICES</a>
+    <a href="/services/consulting" class="strip-item">CONSULTING</a>
+    <a href="/solutions/sap" class="strip-item">SAP PRACTICE</a>
+    <a href="/services/enterprise-solutions" class="strip-item">SYSTEMS INTEGRATION</a>
+    <a href="/services/information-management" class="strip-item">INFORMATION MANAGEMENT</a>
+    <a href="/services/outsourcing" class="strip-item">OUTSOURCING</a>
+    <a href="/services/professional-services" class="strip-item">PROFESSIONAL SERVICES</a>
   </div>
 </div>
 
@@ -208,126 +188,152 @@
       </p>
     </div>
 
-    <div class="services-grid">
+    <div class="services-grid" id="practices-grid">
       
       <!-- 01 CONSULTING -->
-      <div class="service-card enterprise-card-interactive" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="service-card enterprise-card-interactive practice-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <!-- Scroll-reveal image frame (Codrops clip-path + Immersive Garden hover zoom) -->
+        <div class="practice-img-frame" aria-hidden="true">
+          <picture class="practice-img-picture">
+            <img src="/static/images/content/practice-01-consulting.jpg?v=20261222-2"
+                 alt="Enterprise consulting and strategy planning"
+                 class="practice-img"
+                 width="580" height="400"
+                 loading="lazy" decoding="async"/>
+          </picture>
+        </div>
         <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="service-num">01</div>
-            <span class="badge" style="font-size: 0.6875rem;">STRATEGY &amp; ALM</span>
+            <span class="badge practice-badge">STRATEGY &amp; ALM</span>
           </div>
           <div class="service-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
           </div>
           <h3 class="service-title">Consulting &amp; Advisory</h3>
-          <p class="service-desc">
-            Align business strategy and technology architecture through process analysis, system planning, and execution monitoring.
-          </p>
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.75rem; color: #475569;">
+          <p class="service-desc">Align business strategy and technology architecture through process analysis, system planning, and execution monitoring.</p>
+          <div class="practice-bullets">
             <div>&bull; Architectural TCO &amp; Debt Discovery</div>
             <div>&bull; Cloud ERP &amp; RISE Migration Roadmap</div>
           </div>
         </div>
-        <a href="/services/consulting" class="service-explore-link" style="margin-top: 12px;">
-          Explore Practice &rarr;
-        </a>
+        <a href="/services/consulting" class="service-explore-link" style="margin-top:12px;">Explore Practice &rarr;</a>
       </div>
 
-      <!-- 02 ENTERPRISE SOLUTIONS -->
-      <div class="service-card enterprise-card-interactive" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <!-- 02 ENTERPRISE SOLUTIONS / SAP CLEAN CORE -->
+      <div class="service-card enterprise-card-interactive practice-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="practice-img-frame" aria-hidden="true">
+          <picture class="practice-img-picture">
+            <img src="/static/images/content/practice-02-enterprise-sap.jpg"
+                 alt="SAP Clean Core S/4HANA enterprise solutions"
+                 class="practice-img"
+                 width="580" height="400"
+                 loading="lazy" decoding="async"/>
+          </picture>
+        </div>
         <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="service-num">02</div>
-            <span class="badge" style="font-size: 0.6875rem;">SAP CLEAN CORE</span>
+            <span class="badge practice-badge">SAP CLEAN CORE</span>
           </div>
           <div class="service-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
           </div>
           <h3 class="service-title">Enterprise Solutions &amp; SAP</h3>
-          <p class="service-desc">
-            High-transaction ERP deployments including S/4HANA Clean Core migrations, SAP BTP side-by-side extensions, and zero-modification application architectures.
-          </p>
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.75rem; color: #475569;">
+          <p class="service-desc">High-transaction ERP deployments including S/4HANA Clean Core migrations, SAP BTP side-by-side extensions, and zero-modification architectures.</p>
+          <div class="practice-bullets">
             <div>&bull; Brownfield &amp; Selective Data Transition</div>
             <div>&bull; SAP Cloud ALM &amp; Joule AI Copilots</div>
           </div>
         </div>
-        <a href="/services/enterprise-solutions" class="service-explore-link" style="margin-top: 12px;">
-          Explore Practice &rarr;
-        </a>
+        <a href="/services/enterprise-solutions" class="service-explore-link" style="margin-top:12px;">Explore Practice &rarr;</a>
       </div>
 
       <!-- 03 INFORMATION MANAGEMENT -->
-      <div class="service-card enterprise-card-interactive" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="service-card enterprise-card-interactive practice-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="practice-img-frame" aria-hidden="true">
+          <picture class="practice-img-picture">
+            <img src="/static/images/content/practice-03-info-mgmt.jpg"
+                 alt="Information management, MDM and business intelligence"
+                 class="practice-img"
+                 width="580" height="400"
+                 loading="lazy" decoding="async"/>
+          </picture>
+        </div>
         <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="service-num">03</div>
-            <span class="badge" style="font-size: 0.6875rem;">KALIDO / ICEBERG</span>
+            <span class="badge practice-badge">KALIDO / ICEBERG</span>
           </div>
           <div class="service-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
           </div>
           <h3 class="service-title">Information Management &amp; MDM</h3>
-          <p class="service-desc">
-            Master data harmonization in partnership with Kalido and Informatica, Apache Iceberg open lakes, and sovereign vector embedding pipelines.
-          </p>
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.75rem; color: #475569;">
+          <p class="service-desc">Master data harmonization in partnership with Kalido and Informatica, Apache Iceberg open lakes, and sovereign vector embedding pipelines.</p>
+          <div class="practice-bullets">
             <div>&bull; Golden Record Harmonization &amp; Lineage</div>
             <div>&bull; Real-Time Kafka Streaming &amp; CDC Ingest</div>
           </div>
         </div>
-        <a href="/services/information-management" class="service-explore-link" style="margin-top: 12px;">
-          Explore Practice &rarr;
-        </a>
+        <a href="/services/information-management" class="service-explore-link" style="margin-top:12px;">Explore Practice &rarr;</a>
       </div>
 
-      <!-- 04 OUTSOURCING SERVICES -->
-      <div class="service-card enterprise-card-interactive" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <!-- 04 OUTSOURCING -->
+      <div class="service-card enterprise-card-interactive practice-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="practice-img-frame" aria-hidden="true">
+          <picture class="practice-img-picture">
+            <img src="/static/images/content/practice-04-outsourcing.jpg"
+                 alt="Outsourcing and 24/7 offshore delivery center"
+                 class="practice-img"
+                 width="580" height="400"
+                 loading="lazy" decoding="async"/>
+          </picture>
+        </div>
         <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="service-num">04</div>
-            <span class="badge" style="font-size: 0.6875rem;">24/7/365 ODC</span>
+            <span class="badge practice-badge">24/7/365 ODC</span>
           </div>
           <div class="service-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
           </div>
           <h3 class="service-title">Outsourcing &amp; Managed Ops</h3>
-          <p class="service-desc">
-            Continuous follow-the-sun database administration, systems telemetry monitoring, patch compliance, and dedicated offshore excellence centers in India.
-          </p>
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.75rem; color: #475569;">
-            <div>&bull; Guaranteed 15-Minute Critical P1 SLA</div>
+          <p class="service-desc">Continuous follow-the-sun database administration, systems telemetry monitoring, patch compliance, and dedicated offshore excellence centers in India.</p>
+          <div class="practice-bullets">
+            <div>&bull; SLA-Backed Critical Incident Response</div>
             <div>&bull; 24-Hour Continuous Engineering Handoff</div>
           </div>
         </div>
-        <a href="/services/outsourcing" class="service-explore-link" style="margin-top: 12px;">
-          Explore Practice &rarr;
-        </a>
+        <a href="/services/outsourcing" class="service-explore-link" style="margin-top:12px;">Explore Practice &rarr;</a>
       </div>
 
       <!-- 05 PROFESSIONAL SERVICES -->
-      <div class="service-card enterprise-card-interactive" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="service-card enterprise-card-interactive practice-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <div class="practice-img-frame" aria-hidden="true">
+          <picture class="practice-img-picture">
+            <img src="/static/images/content/practice-05-prof-services.jpg?v=20261222-2"
+                 alt="Professional services and senior enterprise architects"
+                 class="practice-img"
+                 width="580" height="400"
+                 loading="lazy" decoding="async"/>
+          </picture>
+        </div>
         <div>
-          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
             <div class="service-num">05</div>
-            <span class="badge" style="font-size: 0.6875rem;">SENIOR TALENT</span>
+            <span class="badge practice-badge">SENIOR TALENT</span>
           </div>
           <div class="service-icon">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           </div>
           <h3 class="service-title">Professional Services</h3>
-          <p class="service-desc">
-            Principal solutions architects, certified SAP BASIS leads, and enterprise cloud specialists deployed for high-stakes transformations and specialized staff augmentation.
-          </p>
-          <div style="margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.06); font-size: 0.75rem; color: #475569;">
-            <div>&bull; Senior Architects Averaging 15+ Yrs</div>
+          <p class="service-desc">Principal solutions architects, certified SAP BASIS leads, and enterprise cloud specialists deployed for high-stakes transformations and specialized staff augmentation.</p>
+          <div class="practice-bullets">
+            <div>&bull; Experienced Enterprise Architects &amp; Specialists</div>
             <div>&bull; Rapid Mission-Critical Deployment</div>
           </div>
         </div>
-        <a href="/services/professional-services" class="service-explore-link" style="margin-top: 12px;">
-          Explore Practice &rarr;
-        </a>
+        <a href="/services/professional-services" class="service-explore-link" style="margin-top:12px;">Explore Practice &rarr;</a>
       </div>
 
     </div>
@@ -406,9 +412,112 @@
 </section>
 
 <!-- =======================================================================
+     INTERACTIVE ARCHITECTURE TREE (SAP & INDUSTRIES) + INLINE DETAIL CARD
+     ======================================================================= -->
+<section class="section-sap-tree" id="sap-architecture" aria-label="SAP and Industry Architecture Tree">
+  <div class="sumeru-container">
+    <div class="sap-tree-header">
+      <div>
+        <div class="sap-tree-eyebrow" id="tree-eyebrow">SAP PRACTICE</div>
+        <h2 class="sap-tree-title" id="tree-title">SAP architecture.</h2>
+        <p class="sap-tree-subtitle" id="tree-subtitle">
+          Explore the path from modernization and Clean Core design to integration and operations.
+        </p>
+      </div>
+      <div class="sap-tree-tabs" role="tablist" aria-label="Architecture Tree Selector">
+        <button type="button" class="sap-tree-tab is-active" data-tree-switch="sap" role="tab" aria-selected="true">SAP Architecture</button>
+        <button type="button" class="sap-tree-tab" data-tree-switch="industries" role="tab" aria-selected="false">Industries</button>
+      </div>
+    </div>
+
+    <!-- Root Pill + Connector Lines -->
+    <div class="sap-tree-root-wrap">
+      <div class="sap-tree-root-pill" id="tree-root-pill">SAP architecture</div>
+    </div>
+    <div class="sap-tree-stem" aria-hidden="true"></div>
+    <div class="sap-tree-bar" aria-hidden="true"></div>
+
+    <!-- SAP 3-Column Tree -->
+    <div class="sap-tree-columns" id="tree-panel-sap">
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Modernization &amp; design</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item" data-inline-node="s4hana">S/4HANA Migration</button>
+          <button type="button" class="sap-tree-item" data-inline-node="clean-core">Clean Core</button>
+          <button type="button" class="sap-tree-item" data-inline-node="functional">Functional Advisory</button>
+        </div>
+      </div>
+
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Extensions &amp; integration</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item" data-inline-node="btp">SAP BTP Extensions</button>
+          <button type="button" class="sap-tree-item" data-inline-node="api-int">API &amp; Integration Design</button>
+          <button type="button" class="sap-tree-item" data-inline-node="joule">SAP AI &amp; Joule</button>
+        </div>
+      </div>
+
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Delivery &amp; operations</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item" data-inline-node="release">Release Readiness</button>
+          <button type="button" class="sap-tree-item" data-inline-node="cloud-alm">SAP Cloud ALM</button>
+          <button type="button" class="sap-tree-item" data-inline-node="rise">RISE with SAP</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Industries 3-Column Tree (hidden until switched) -->
+    <div class="sap-tree-columns" id="tree-panel-industries" hidden>
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Regulated &amp; Energy</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item is-active" data-inline-node="ind-healthcare">Healthcare &amp; Life Sciences</button>
+          <button type="button" class="sap-tree-item" data-inline-node="ind-oilgas">Oil &amp; Gas Infrastructure</button>
+        </div>
+      </div>
+
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Industrial &amp; Supply Chain</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item" data-inline-node="ind-manufacturing">Manufacturing &amp; MES</button>
+          <button type="button" class="sap-tree-item" data-inline-node="ind-logistics">Logistics &amp; 24/7 Ops</button>
+        </div>
+      </div>
+
+      <div class="sap-tree-col">
+        <div class="sap-tree-col-head">Campus &amp; Retail</div>
+        <div class="sap-tree-items">
+          <button type="button" class="sap-tree-item" data-inline-node="ind-education">Education &amp; SAP LMS</button>
+          <button type="button" class="sap-tree-item" data-inline-node="ind-textile">Textile &amp; Apparel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Inline SAP Detail Card (expands only when a tree node is clicked) -->
+    <div class="sap-detail-card" id="sap-inline-card" hidden>
+      <button type="button" id="inline-card-close" class="sap-detail-close" aria-label="Close details">&times;</button>
+      <div class="sap-detail-img-wrap">
+        <img id="inline-card-img" src="/static/images/content/sap-rise-cloud.svg" alt="RISE with SAP" class="sap-detail-img" loading="lazy"/>
+      </div>
+      <div class="sap-detail-body">
+        <h3 id="inline-card-title" class="sap-detail-title">RISE with SAP</h3>
+        <p id="inline-card-desc" class="sap-detail-desc">Plan cloud ERP responsibilities across the customer, SAP, and delivery teams.</p>
+        <ul id="inline-card-bullets" class="sap-detail-bullets">
+          <li>Review operational boundaries, integrations, and service commitments.</li>
+          <li>Align Brownfield or Selective Data Transition with Clean Core governance.</li>
+          <li>Establish 24/7 follow-the-sun BASIS and Cloud ALM telemetry.</li>
+        </ul>
+        <a id="inline-card-link" href="/solutions/sap" class="sap-detail-link">Explore Full Practice &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
      INDUSTRIES WE SERVE SECTION (Real Images & Content)
      ======================================================================= -->
-<section class="section-industries" aria-label="Industries We Serve">
+<section class="section-industries" id="industries" aria-label="Industries We Serve">
   <div class="sumeru-container">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px;">
       <div>
@@ -579,13 +688,69 @@
       <div class="section-tag">GLOBAL DELIVERY</div>
       <h2 class="section-title">Global Expertise. Distributed Delivery. Local Commitment.</h2>
       <p class="section-desc" style="margin: 0 auto;">
-        Our proven delivery model seamlessly links client-facing strategic leadership in the USA and Europe with high-velocity technology centers in India.
+        Our interconnected delivery architecture links our Main HQ in the United States with regional hubs in Canada, the United Kingdom, and 24/7 engineering centers in India.
       </p>
     </div>
 
-    <!-- Interactive World Map Card -->
-    <div class="global-map-card">
-      <img src="/static/images/content/world-delivery-map.svg" alt="Sumeru Technologies Global Delivery Network" style="width: 100%; height: auto;"/>
+    <!-- Cinematic 3D Globe & Live Transmitting Data Network -->
+    <div class="global-globe-stage" id="global-network-stage">
+      <div class="globe-hud-top">
+        <div class="globe-hud-badge">
+          <span class="globe-pulse-dot"></span>
+          <span>LIVE ARCHITECTURE MESH &middot; 4 GLOBAL NODES</span>
+        </div>
+        <div class="globe-hud-telemetry" id="globe-telemetry-readout">
+          TX: US-HQ &harr; CA &harr; UK &harr; IN &middot; ENCRYPTED SYNC ACTIVE
+        </div>
+      </div>
+
+      <div class="globe-canvas-wrap">
+        <canvas id="global-earth-webgl" aria-hidden="true"></canvas>
+        <canvas id="global-globe-canvas" aria-label="Interactive 3D Global Delivery Network Globe"></canvas>
+      </div>
+
+      <!-- 3D Branch Logo Nodes & Interactive Focus Bar -->
+      <div class="globe-branches-bar" role="group" aria-label="Global Branch Network Nodes">
+        <button type="button" class="globe-branch-pill is-active" data-globe-branch="us">
+          <span class="globe-3d-logo-wrap">
+            <img src="/static/images/sumeru/SUMERU_New-mobile.png" alt="" class="globe-3d-logo"/>
+          </span>
+          <span class="globe-branch-meta">
+            <span class="globe-branch-kicker">MAIN BRANCH &middot; HQ</span>
+            <span class="globe-branch-name">United States</span>
+          </span>
+        </button>
+
+        <button type="button" class="globe-branch-pill" data-globe-branch="ca">
+          <span class="globe-3d-logo-wrap">
+            <img src="/static/images/sumeru/SUMERU_New-mobile.png" alt="" class="globe-3d-logo"/>
+          </span>
+          <span class="globe-branch-meta">
+            <span class="globe-branch-kicker">BRANCH 02 &middot; NORTH AMERICA</span>
+            <span class="globe-branch-name">Canada</span>
+          </span>
+        </button>
+
+        <button type="button" class="globe-branch-pill" data-globe-branch="uk">
+          <span class="globe-3d-logo-wrap">
+            <img src="/static/images/sumeru/SUMERU_New-mobile.png" alt="" class="globe-3d-logo"/>
+          </span>
+          <span class="globe-branch-meta">
+            <span class="globe-branch-kicker">BRANCH 03 &middot; EMEA</span>
+            <span class="globe-branch-name">United Kingdom</span>
+          </span>
+        </button>
+
+        <button type="button" class="globe-branch-pill" data-globe-branch="in">
+          <span class="globe-3d-logo-wrap">
+            <img src="/static/images/sumeru/SUMERU_New-mobile.png" alt="" class="globe-3d-logo"/>
+          </span>
+          <span class="globe-branch-meta">
+            <span class="globe-branch-kicker">BRANCH 04 &middot; 24/7 ODC</span>
+            <span class="globe-branch-name">India</span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <!-- Office Location Cards -->
@@ -804,10 +969,98 @@
 </div>
 
 <!-- =======================================================================
-     CONTACT & INQUIRY SECTION (Live Backend Submission)
+     ABOUT SUMERU & ENTERPRISE RESOURCES (Just above Footer -> Separate Pages)
      ======================================================================= -->
-<section class="section-contact" id="contact" aria-label="Contact Sumeru Technologies">
+<section class="section-about-resources" id="about-resources" aria-label="About Sumeru and Enterprise Resources">
   <div class="sumeru-container">
+    <div class="about-res-grid">
+      <!-- About Sumeru Column -->
+      <div class="about-res-panel">
+        <div class="section-tag">ABOUT SUMERU TECHNOLOGIES</div>
+        <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 10px;">Three Decades of Single-Accountability Delivery</h2>
+        <p class="section-desc" style="font-size: 0.94rem; margin-bottom: 20px;">
+          Founded in 1994, Sumeru Technologies delivers mission-critical SAP transformations, systems integration, and 24/7 engineering.
+        </p>
+        <div class="about-res-cards">
+          <a href="/about" class="about-res-card">
+            <span class="about-res-kicker">OUR STORY</span>
+            <strong>About Sumeru (Est. 1994)</strong>
+            <span>Company overview &amp; mission &rarr;</span>
+          </a>
+          <a href="/company/team" class="about-res-card">
+            <span class="about-res-kicker">LEADERSHIP</span>
+            <strong>Architects &amp; Practice Leads</strong>
+            <span>Meet our senior leadership &rarr;</span>
+          </a>
+          <a href="/company/quality" class="about-res-card">
+            <span class="about-res-kicker">GOVERNANCE</span>
+            <strong>Quality &amp; Delivery Credo</strong>
+            <span>Delivery &amp; quality standards &rarr;</span>
+          </a>
+          <a href="/company/partners" class="about-res-card">
+            <span class="about-res-kicker">ECOSYSTEM</span>
+            <strong>Technology Partners</strong>
+            <span>SAP, Microsoft, Informatica &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Enterprise Resources Column -->
+      <div class="about-res-panel">
+        <div class="section-tag">ENTERPRISE RESOURCES</div>
+        <h2 class="section-title" style="font-size: 1.75rem; margin-bottom: 10px;">Architecture Insights, Case Studies &amp; Careers</h2>
+        <p class="section-desc" style="font-size: 0.94rem; margin-bottom: 20px;">
+          Explore technical briefs, SAP Clean Core benchmarks, client outcomes, and open engineering roles across our global centers.
+        </p>
+        <div class="about-res-cards">
+          <a href="/resources" class="about-res-card">
+            <span class="about-res-kicker">HUB</span>
+            <strong>Insights &amp; FAQs</strong>
+            <span>All enterprise resources &rarr;</span>
+          </a>
+          <a href="/resources/insights" class="about-res-card">
+            <span class="about-res-kicker">INSIGHTS</span>
+            <strong>Technical Insights &amp; Briefs</strong>
+            <span>SAP &amp; cloud architecture &rarr;</span>
+          </a>
+          <a href="/resources/downloads" class="about-res-card">
+            <span class="about-res-kicker">DOCUMENTS</span>
+            <strong>Whitepapers &amp; Downloads</strong>
+            <span>Architecture reference guides &rarr;</span>
+          </a>
+          <a href="/careers" class="about-res-card">
+            <span class="about-res-kicker">TALENT</span>
+            <strong>Careers @ Sumeru</strong>
+            <span>Join our global delivery teams &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     CONTACT & ADVISORY FOREST SECTION (Frequency Breathwork pacing)
+     ======================================================================= -->
+<section class="section-contact section-advisory-forest" id="contact" aria-label="Contact Sumeru Technologies">
+  <picture class="advisory-forest-picture" aria-hidden="true">
+    <source type="image/avif"
+      srcset="/static/images/content/advisory-forest-trail-640.avif 640w,
+              /static/images/content/advisory-forest-trail-1024.avif 1024w,
+              /static/images/content/advisory-forest-trail-1376.avif 1376w"
+      sizes="100vw"/>
+    <source type="image/webp"
+      srcset="/static/images/content/advisory-forest-trail-640.webp 640w,
+              /static/images/content/advisory-forest-trail-1024.webp 1024w,
+              /static/images/content/advisory-forest-trail-1376.webp 1376w"
+      sizes="100vw"/>
+    <img src="/static/images/content/advisory-forest-trail.jpg"
+         alt=""
+         class="advisory-forest-img"
+         width="1376" height="768"
+         loading="lazy" decoding="async"/>
+  </picture>
+  <div class="sumeru-container advisory-cta-surface">
     <div class="contact-layout-grid">
       
       <!-- Left info panel -->
@@ -839,22 +1092,22 @@
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="full_name">Full Name *</label>
-              <input type="text" id="full_name" name="full_name" class="form-input" required placeholder="John Doe"/>
+              <input type="text" id="full_name" name="full_name" class="form-input" autocomplete="name" required placeholder="John Doe"/>
             </div>
             <div class="form-group">
               <label class="form-label" for="company">Company Name *</label>
-              <input type="text" id="company" name="company" class="form-input" required placeholder="Enterprise Corp"/>
+              <input type="text" id="company" name="company" class="form-input" autocomplete="organization" required placeholder="Enterprise Corp"/>
             </div>
           </div>
 
           <div class="form-row-2">
             <div class="form-group">
               <label class="form-label" for="business_email">Business Email *</label>
-              <input type="email" id="business_email" name="business_email" class="form-input" required placeholder="jdoe@company.com"/>
+              <input type="email" id="business_email" name="business_email" class="form-input" autocomplete="email" required placeholder="jdoe@company.com"/>
             </div>
             <div class="form-group">
               <label class="form-label" for="phone">Phone Number</label>
-              <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 000-0000"/>
+              <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel" placeholder="+1 (555) 000-0000"/>
             </div>
           </div>
 
@@ -888,4 +1141,5 @@
     </div>
   </div>
 </section>
+
 {% endblock %}

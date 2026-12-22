@@ -67,7 +67,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                         'services at sustainable value over the long '
                                                                         'haul.\n'
                                                                         '\n'
-                                                                        'Over 30+ years, enterprise computing has '
+                                                                        'Over experience since 1994, enterprise computing has '
                                                                         'evolved from on-premise client-server '
                                                                         'environments to global ERP backbones, hybrid '
                                                                         'cloud infrastructures, and autonomous '
@@ -146,7 +146,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                  'Cloud Infrastructure',
                                                                  'Enterprise Architecture',
                                                                  'Clean Core Standards'],
-                                             'title': 'Three Decades of Continuous Enterprise Technology Delivery'},
+                                             'title': 'since 1994 of Continuous Enterprise Technology Delivery'},
                                          {   'badge': 'SIGNATURE METHODOLOGY • 4D LIFECYCLE',
                                              'content': [   {   'body': 'Every successful enterprise technology '
                                                                         'deployment requires a structured balance '
@@ -270,7 +270,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'Architecture',
                                                           'url': '/static/images/content/consulting_new2-580x400.jpg'},
                                              'lastReviewedAt': '2026-10-26T08:00:00Z',
-                                             'lead': 'Three decades of uniting disparate ERP platforms, legacy core '
+                                             'lead': 'since 1994 of uniting disparate ERP platforms, legacy core '
                                                      'banking/manufacturing systems, and modern cloud microservices '
                                                      'into unified operational fabrics.',
                                              'methodology': [   {   'desc': 'Auditing point-to-point links, batch '
@@ -304,7 +304,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 'sourceType': 'official',
                                                                 'title': 'Sumeru Enterprise Integration Practice',
                                                                 'url': 'https://sumerutechnologies.com/services/enterprise-solutions'}],
-                                             'summary': 'Three decades of uniting disparate ERP platforms, legacy core '
+                                             'summary': 'since 1994 of uniting disparate ERP platforms, legacy core '
                                                         'banking/manufacturing systems, and modern cloud microservices '
                                                         'into unified operational fabrics.',
                                              'technologies': [   'MuleSoft',
@@ -479,11 +479,11 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                               'Package Deployment, and Product Development services at sustainable value over the long '
                               'haul.\n'
                               '\n'
-                              'Over three decades, Sumeru has assisted leading global firms with CRM, ERP, Quality '
+                              'since 1994, Sumeru has assisted leading global firms with CRM, ERP, Quality '
                               'Assurance, Business Integration, and Cloud & Infrastructure transformations. We combine '
                               'deep domain expertise, disciplined delivery frameworks, and distributed execution '
                               'across North America, Europe, and India.',
-                  'pillars': [   {   'desc': '30+ years of uninterrupted enterprise engineering and client '
+                  'pillars': [   {   'desc': 'experience since 1994 of uninterrupted enterprise engineering and client '
                                              'relationships across regulated global industries.',
                                      'title': 'Proven Heritage Since 1994'},
                                  {   'desc': 'End-to-end responsibility across hardware sizing, software architecture, '
@@ -874,17 +874,18 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                    'MuleSoft',
                                                                    'AWS/Azure'],
                                                'title': 'Comprehensive Service Portfolio Across 5 Core Practices'}],
-                    'headline': 'A Heritage of Enterprise Technology Excellence',
+                    'headline': 'SAP Enterprise Consulting & Delivery Since 1994',
                     'image': '/static/images/content/about-us-600x578.jpg',
-                    'overview': 'Sumeru Technologies LLC was founded in 1994 as a premier IT consulting, Systems '
-                                'Integration, and software services firm dedicated to discriminating clients '
-                                'worldwide. We combine deep domain expertise, disciplined delivery frameworks, and '
-                                'distributed execution across North America, Europe, and India.\n'
+                    'overview': 'Sumeru Technologies LLC was founded in 1994 as an IT consulting, Systems '
+                                'Integration, and software services firm serving enterprise clients '
+                                'worldwide. Sumeru has recently received approval for SAP vendorship. We combine disciplined delivery frameworks and distributed '
+                                'execution across North America, Europe, and India.\n'
                                 '\n'
-                                'Our mission is to help organizations build, transform, and manage mission-critical '
-                                'technology environments. From high-level strategy and SAP S/4HANA transitions to 24x7 '
-                                'database administration and specialized staffing, Sumeru acts as a single point of '
-                                'accountability for your hardware, software, and systems integration needs.',
+                                'Our focus is helping organizations build, transform, and manage SAP and '
+                                'enterprise technology environments — from SAP S/4HANA transitions, RISE '
+                                'with SAP (Private Edition), GROW with SAP (Public Edition), and Clean Core '
+                                'modernization to 24x7 managed operations and specialized staffing, acting as '
+                                'a single point of accountability.',
                     'section_tag': 'CORPORATE PROFILE',
                     'sections': [   {   'desc': 'The 4D Framework: Discover, Design, Deploy, and Drive.',
                                         'title': 'Our Approach',
@@ -899,7 +900,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                         'title': 'Quality Commitment',
                                         'url': '/company/quality'}],
                     'subhead': 'Building lasting partnerships and delivering mission-critical software solutions '
-                               'across three decades.',
+                               'since 1994.',
                     'title': 'Company Overview | Sumeru Technologies'},
     '/company/partners': {   'breadcrumb': [   {'label': 'Home', 'url': '/'},
                                                {'label': 'Company', 'url': '/company'},
@@ -931,8 +932,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'on-premise Windows/SQL Server '
                                                                                    'landscapes to resilient '
                                                                                    'multi-region Azure environments '
-                                                                                   'with automated CI/CD and zero '
-                                                                                   'downtime.',
+                                                                                   'with automated CI/CD and minimized '
+                                            'downtime.',
                                                                            'heading': 'Strategic Partnership Overview'},
                                                                        {   'body': '• Microsoft Certified Solutions '
                                                                                    'Partner status with certified '
@@ -1006,8 +1007,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Optimization',
                                                                                'step': 'PHASE 04'}],
                                                         'nav_label': 'Microsoft Corporation',
-                                                        'qa': {   'a': 'Sumeru guarantees zero data loss and a 99.99% '
-                                                                       'availability target for migrated enterprise '
+                                                        'qa': {   'a': 'Sumeru designs for data integrity and high '
+                                                                       'availability for migrated enterprise '
                                                                        'workloads. Our certified engineers execute '
                                                                        'shadow testing and live data replication '
                                                                        'before cutover, ensuring production '
@@ -1067,7 +1068,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'governance: all custom business '
                                                                                    'logic architected side-by-side on '
                                                                                    'SAP BTP\n'
-                                                                                   '• Binding 15-minute Sev-1 incident '
+                                                                                   '• Structured Sev-1 incident '
                                                                                    'response time for production ERP '
                                                                                    'outages under 24x7 SLA contracts\n'
                                                                                    '• Dedicated SAP Delivery Center of '
@@ -1181,7 +1182,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'guarantees with automatic failure '
                                                                                    'recovery\n'
                                                                                    '• Automated data quality profiling '
-                                                                                   'enforcing >99.8% field accuracy '
+                                                                                   'enforcing high field-level data quality '
                                                                                    'and regulatory compliance\n'
                                                                                    '• Pre-built connector pipelines '
                                                                                    'for SAP, Oracle, Salesforce, '
@@ -1393,8 +1394,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'Online Patching (ADOP) and RMAN '
                                                                                    'backup automation, Sumeru ensures '
                                                                                    'your core Oracle investments run '
-                                                                                   'at peak performance with zero data '
-                                                                                   'loss.',
+                                                                                   'at peak performance with strong data '
+                                            'integrity.',
                                                                            'heading': 'Strategic Partnership Overview'},
                                                                        {   'body': '• 30-year track record of '
                                                                                    'certified Oracle DBAs and '
@@ -1406,7 +1407,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'deployment and major version '
                                                                                    'upgrades with minimal cutover '
                                                                                    'windows\n'
-                                                                                   '• Binding 15-minute Sev-1 response '
+                                                                                   '• Structured Sev-1 response '
                                                                                    'time for critical database '
                                                                                    'outages\n'
                                                                                    '• Zero-data-loss RMAN backup '
@@ -1466,7 +1467,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                        'systems (run and patch). All patching is '
                                                                        'applied and compiled while the system remains '
                                                                        'fully operational for business users, reducing '
-                                                                       'production downtime to a brief 15-minute '
+                                                                       'production downtime to a planned maintenance '
                                                                        'cutover window.',
                                                                   'q': 'How does Sumeru eliminate downtime during '
                                                                        'Oracle EBS maintenance and patching?'},
@@ -1518,7 +1519,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'Performance, Cost)\n'
                                                                                    '• Guaranteed multi-AZ high '
                                                                                    'availability with automated '
-                                                                                   'failover and sub-15 minute RTO\n'
+                                                                                   'failover and defined recovery-time objectives (RTO)\n'
                                                                                    '• Continuous FinOps cloud cost '
                                                                                    'optimization eliminating idle '
                                                                                    'resource spending\n'
@@ -1640,7 +1641,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                          'principles. We help clients navigate complex migrations from '
                                                          'on-premise Windows/SQL Server landscapes to resilient '
                                                          'multi-region Azure environments with automated CI/CD and '
-                                                         'zero downtime.',
+                                                         'minimized downtime.',
                                                  'id': 'microsoft',
                                                  'lead': 'Official Microsoft Certified Solutions Partner delivering '
                                                          'hybrid enterprise infrastructure, Azure Cloud migrations, '
@@ -1671,8 +1672,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                         'name': '24x7 Azure Ops & Cost Optimization',
                                                                         'step': 'PHASE 04'}],
                                                  'name': 'Microsoft Corporation',
-                                                 'qa': {   'a': 'Sumeru guarantees zero data loss and a 99.99% '
-                                                                'availability target for migrated enterprise '
+                                                 'qa': {   'a': 'Sumeru designs for data integrity and high '
+                                                                'availability for migrated enterprise '
                                                                 'workloads. Our certified engineers execute shadow '
                                                                 'testing and live data replication before cutover, '
                                                                 'ensuring production transitions execute within '
@@ -1696,7 +1697,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                     'Zero-modification core governance: all custom '
                                                                     'business logic architected side-by-side on SAP '
                                                                     'BTP',
-                                                                    'Binding 15-minute Sev-1 incident response time '
+                                                                    'Structured Sev-1 incident response time '
                                                                     'for production ERP outages under 24x7 SLA '
                                                                     'contracts',
                                                                     'Dedicated SAP Delivery Center of Excellence in '
@@ -1713,7 +1714,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'Support'],
                                                  'desc': 'Sumeru Technologies has delivered high-impact SAP solutions '
                                                          'since 1994, guiding Fortune 500 corporations and mid-market '
-                                                         'enterprises through ECC 6.0 implementations, S/4HANA '
+                                                         'enterprises through legacy ECC 6.0 migrations (mainstream maintenance ends Dec 2027 for EHP6-8), S/4HANA '
                                                          'transformations, and cloud modernizations.\n'
                                                          '\n'
                                                          "Our SAP practice champions the 'Clean Core' paradigm: "
@@ -1917,7 +1918,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                     'performance tuning and index optimization',
                                                                     'Non-disruptive ADOP patch deployment and major '
                                                                     'version upgrades with minimal cutover windows',
-                                                                    'Binding 15-minute Sev-1 response time for '
+                                                                    'Structured Sev-1 response time for '
                                                                     'critical database outages',
                                                                     'Zero-data-loss RMAN backup automation and '
                                                                     'cross-region Data Guard failover testing'],
@@ -1938,7 +1939,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                          'From high-concurrency database deadlocks and RAC clustering '
                                                          'to non-disruptive Application DBA Online Patching (ADOP) and '
                                                          'RMAN backup automation, Sumeru ensures your core Oracle '
-                                                         'investments run at peak performance with zero data loss.',
+                                                         'investments run at peak performance with strong data integrity and backup validation.',
                                                  'id': 'oracle',
                                                  'lead': 'End-to-end lifecycle implementation, database '
                                                          'administration, high-availability RAC clustering, and '
@@ -1973,7 +1974,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 'and patch). All patching is applied and compiled '
                                                                 'while the system remains fully operational for '
                                                                 'business users, reducing production downtime to a '
-                                                                'brief 15-minute cutover window.',
+                                                                'planned maintenance cutover window.',
                                                            'q': 'How does Sumeru eliminate downtime during Oracle EBS '
                                                                 'maintenance and patching?'},
                                                  'tag': 'Enterprise Database & Applications Partner',
@@ -1991,10 +1992,10 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                     'Framework (Security, Reliability, Performance, '
                                                                     'Cost)',
                                                                     'Guaranteed multi-AZ high availability with '
-                                                                    'automated failover and sub-15 minute RTO',
+                                                                    'automated failover and defined recovery-time objectives (RTO)',
                                                                     'Continuous FinOps cloud cost optimization '
                                                                     'eliminating idle resource spending',
-                                                                    'SOC 2, ISO 27001, and HIPAA compliance mapping '
+                                                                    'governance aligned to client security and regulatory controls (e.g., SOC 2, ISO 27001, HIPAA) '
                                                                     'for regulated client workloads'],
                                                  'deliverables': [   'AWS Enterprise Landing Zone & Multi-Account '
                                                                      'Architecture',
@@ -2066,7 +2067,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                               {'label': 'Company', 'url': '/company'},
                                               {'label': 'Quality', 'url': '/company/quality'}],
                             'canonical': 'https://sumerutechnologies.com/company/quality',
-                            'cards': [   {   'desc': 'A culture of zero defect engineering, peer-reviewed '
+                            'cards': [   {   'desc': 'A culture of defect-prevention engineering, peer-reviewed '
                                                      'architecture, and automated regression testing across all '
                                                      'delivery streams.',
                                              'title': 'QUALITY'},
@@ -2526,7 +2527,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                           'American and European production databases.',
                                                                   'heading': 'Follow-the-Sun Operations'}],
                                                'contentStatus': 'reviewed',
-                                               'deliverables': [   '15-Minute Sev-1 SLA Response',
+                                               'deliverables': [   'Structured Sev-1 Incident Response',
                                                                    'Proactive Patch Management',
                                                                    'Continuous Health Monitoring'],
                                                'id': 'office-bangalore-hub',
@@ -2707,7 +2708,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'heading': 'Critical Energy Value Chain'},
                                                                  {   'body': 'Energy assets operate 24x7x365 in remote '
                                                                              'environments. We engineer fault-tolerant '
-                                                                             'systems with 100% uptime, ensuring '
+                                                                             'systems designed for high availability, supporting '
                                                                              'continuous production metering, '
                                                                              'joint-venture accounting, and regulatory '
                                                                              'compliance.',
@@ -2765,7 +2766,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                   'summary': 'Integrated enterprise systems supporting exploration, '
                                                              'production, pipeline transmission, refining, and retail '
                                                              'distribution with continuous uptime and asset tracking.',
-                                                  'technologies': [   'SAP Oil & Gas (IS-Oil)',
+                                                  'technologies': [   'SAP S/4HANA Oil, Gas, and Energy (incl. legacy IS-Oil)',
                                                                       'SCADA / OPC-UA Telemetry',
                                                                       'Oracle Financials',
                                                                       'Real-Time Production Metering',
@@ -2846,7 +2847,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                   'qa': {   'a': 'We deploy edge event streaming (MQTT/Kafka) that '
                                                                  'captures barcode scans and PLC triggers at the '
                                                                  'assembly station, posting material backflush '
-                                                                 'transactions to the ERP in sub-second intervals to '
+                                                                 'transactions to the ERP in low-latency intervals to '
                                                                  'keep inventory 100% accurate.',
                                                             'q': 'How does Sumeru address the latency between shop '
                                                                  'floor part completion and ERP stock updates?'},
@@ -3052,7 +3053,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                              'covering spinning, weaving, garmenting, lot tracking, '
                                                              'and fashion retail.',
                                                   'technologies': [   'SAP S/4HANA for Fashion & Vertical Business',
-                                                                      'SAP AFS Pre-Configurations',
+                                                                      'SAP S/4HANA for Fashion and Vertical Business (incl. legacy AFS/FMS transitions)',
                                                                       'Apparel Matrix Engine',
                                                                       'Dye-Lot Tracking',
                                                                       'Export Compliance EDI'],
@@ -3083,8 +3084,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                  {   'body': 'Sumeru executes all mandates through our '
                                                                              '4D Business Approach (Discover, Design, '
                                                                              'Deploy, Drive), ensuring predictable '
-                                                                             'project milestones and zero unexpected '
-                                                                             'cost expansions.',
+                                                                             'project milestones and transparent '
+                                            'cost governance.',
                                                                      'heading': 'Delivery Governance & Rigor'}],
                                                   'contentStatus': 'reviewed',
                                                   'deliverables': [   'WMS-to-ERP Real-Time Integration Architecture',
@@ -3632,8 +3633,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Approach (Discover, Design, '
                                                                                        'Deploy, Drive), ensuring '
                                                                                        'predictable project milestones '
-                                                                                       'and zero unexpected cost '
-                                                                                       'expansions.',
+                                                                                       'and transparent cost '
+                                            'governance.',
                                                                                'heading': 'Delivery Governance & '
                                                                                           'Rigor'}],
                                                             'contentStatus': 'reviewed',
@@ -3753,8 +3754,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Approach (Discover, Design, '
                                                                                        'Deploy, Drive), ensuring '
                                                                                        'predictable project milestones '
-                                                                                       'and zero unexpected cost '
-                                                                                       'expansions.',
+                                                                                       'and transparent cost '
+                                            'governance.',
                                                                                'heading': 'Delivery Governance & '
                                                                                           'Rigor'}],
                                                             'contentStatus': 'reviewed',
@@ -3977,7 +3978,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                '(MQTT/Kafka) that captures barcode '
                                                                                'scans and PLC triggers at the assembly '
                                                                                'station, posting material backflush '
-                                                                               'transactions to the ERP in sub-second '
+                                                                               'transactions to the ERP in low-latency '
                                                                                'intervals to keep inventory 100% '
                                                                                'accurate.',
                                                                           'q': 'How does Sumeru address the latency '
@@ -4050,7 +4051,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                          {   'body': 'Energy assets operate 24x7x365 '
                                                                                      'in remote environments. We '
                                                                                      'engineer fault-tolerant systems '
-                                                                                     'with 100% uptime, ensuring '
+                                                                                     'designed for high availability, supporting '
                                                                                      'continuous production metering, '
                                                                                      'joint-venture accounting, and '
                                                                                      'regulatory compliance.',
@@ -4118,7 +4119,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'exploration, production, pipeline transmission, '
                                                                      'refining, and retail distribution with '
                                                                      'continuous uptime and asset tracking.',
-                                                          'technologies': [   'SAP Oil & Gas (IS-Oil)',
+                                                          'technologies': [   'SAP S/4HANA Oil, Gas, and Energy (incl. legacy IS-Oil)',
                                                                               'SCADA / OPC-UA Telemetry',
                                                                               'Oracle Financials',
                                                                               'Real-Time Production Metering',
@@ -4204,7 +4205,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                           'nav_label': 'Asset Lifecycle & Maintenance',
                                                           'qa': {   'a': 'Clients typically realize a 20% to 35% '
                                                                          'reduction in unscheduled asset downtime and '
-                                                                         'a 15% reduction in overall maintenance '
+                                                                         'lower overall maintenance '
                                                                          'expenditures through optimized spare parts '
                                                                          'inventory and timely component '
                                                                          'refurbishment.',
@@ -4243,7 +4244,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                          {   'label': 'Textile & Apparel',
                                                              'url': '/industries/textile-apparel'}],
                                        'canonical': 'https://sumerutechnologies.com/industries/textile-apparel',
-                                       'capabilities': [   'Pre-Configured SAP AFS / Fashion Management Solution',
+                                       'capabilities': [   'SAP S/4HANA for Fashion and Vertical Business (incl. legacy AFS/FMS migrations)',
                                                            'Lot, Batch, and Shade Tracking Across Spinning & Weaving',
                                                            'Garment Manufacturing & Cutting Order Management',
                                                            'Apparel Matrix (Size, Color, Fit) Inventory Control',
@@ -4383,7 +4384,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                              'tracking, and fashion retail.',
                                                                   'technologies': [   'SAP S/4HANA for Fashion & '
                                                                                       'Vertical Business',
-                                                                                      'SAP AFS Pre-Configurations',
+                                                                                      'SAP S/4HANA for Fashion and Vertical Business (incl. legacy AFS/FMS transitions)',
                                                                                       'Apparel Matrix Engine',
                                                                                       'Dye-Lot Tracking',
                                                                                       'Export Compliance EDI'],
@@ -4535,7 +4536,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                  'image': {   'alt': 'SAP Clean Core Guide',
                                                               'caption': 'Side-by-Side BTP Decoupling & Clean Core '
                                                                          'Governance',
-                                                              'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                              'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                  'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                  'lead': 'Moving from legacy ABAP modifications to side-by-side BTP '
                                                          'microservices, preserving standard S/4HANA upgradeability '
@@ -4676,7 +4677,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                            'format': 'PDF Blueprint',
                                            'title': 'Sumeru 4D Delivery Methodology Framework'},
                                        {   'desc': 'Technical checklist for auditing custom ABAP modifications, BTP '
-                                                   'extension boundaries, and near-zero-downtime cutover planning.',
+                                                   'extension boundaries, and minimized-downtime cutover planning.',
                                            'file': 'Sumeru_Clean_Core_Checklist.pdf',
                                            'format': 'Architectural Guide',
                                            'title': 'SAP Clean Core & S/4HANA Migration Checklist'},
@@ -4699,9 +4700,9 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                            '1-3 application support, performance tuning, and staff training to ensure '
                                            'sustainable operational continuity.',
                                       'q': 'How does the 4D methodology operate after the Deploy phase?'},
-                                  {   'a': 'Our standard enterprise SLAs include a 15-minute response time for '
-                                           'Severity 1 production outages, 2-hour response for Severity 2 operational '
-                                           'degradation, and guaranteed 99.9% uptime for managed client environments.',
+                                  {   'a': 'Our standard enterprise SLAs define response targets for '
+                                           'Severity 1 production outages, Severity 2 operational '
+                                           'degradation, and availability targets tailored to managed client environments.',
                                       'q': 'What operational SLAs does Sumeru provide for remote database and systems '
                                            'administration?'},
                                   {   'a': 'Sumeru operates corporate headquarters in Warrenville, Illinois (USA), a '
@@ -4729,7 +4730,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                          'Elimination of runaway consulting and '
                                                                          'change-order costs through fixed scope '
                                                                          'boundaries',
-                                                                         'Binding 15-minute response SLA for Severity '
+                                                                         'Structured response SLA for Severity '
                                                                          '1 production transactional outages',
                                                                          'Continuous quarterly architectural reviews '
                                                                          'ensuring long-term operational health'],
@@ -4837,7 +4838,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                          'for automated upgrades.',
                                                                             'phase': 'Clean Core Decoupling Strategy'},
                                                                         {   'operation': 'Our migration methodology '
-                                                                                         'employs near-zero-downtime '
+                                                                                         'employs minimized-downtime '
                                                                                          '(NZDT) data synchronization, '
                                                                                          'ensuring supply chain '
                                                                                          'transactions and customer '
@@ -5011,8 +5012,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                {   'body': 'Sumeru executes all mandates through our '
                                                                            '4D Business Approach (Discover, Design, '
                                                                            'Deploy, Drive), ensuring predictable '
-                                                                           'project milestones and zero unexpected '
-                                                                           'cost expansions.',
+                                                                           'project milestones and transparent '
+                                            'cost governance.',
                                                                    'heading': 'Delivery Governance & Rigor'}],
                                                 'contentStatus': 'reviewed',
                                                 'deliverables': [   '3-to-5 Year Strategic IT Masterplan',
@@ -5111,7 +5112,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                 'id': 'sap-practice-core',
                                                 'image': {   'alt': 'SAP Practice',
                                                              'caption': 'SAP Practice & Clean Core Architecture',
-                                                             'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                             'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                 'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                 'lead': 'Full lifecycle SAP implementation, ECC to S/4HANA migration, '
                                                         'Clean Core decoupling on SAP BTP, and pre-configured industry '
@@ -5124,7 +5125,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                'using CAP and OData APIs.',
                                                                        'name': 'BTP Extension Architecture',
                                                                        'step': 'PHASE 02'},
-                                                                   {   'desc': 'Executing near-zero-downtime data '
+                                                                   {   'desc': 'Executing minimized-downtime data '
                                                                                'migration during planned maintenance '
                                                                                'windows.',
                                                                        'name': 'Cutover Execution',
@@ -5242,8 +5243,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                {   'body': 'Sumeru executes all mandates through our '
                                                                            '4D Business Approach (Discover, Design, '
                                                                            'Deploy, Drive), ensuring predictable '
-                                                                           'project milestones and zero unexpected '
-                                                                           'cost expansions.',
+                                                                           'project milestones and transparent '
+                                            'cost governance.',
                                                                    'heading': 'Delivery Governance & Rigor'}],
                                                 'contentStatus': 'reviewed',
                                                 'deliverables': [   '24x7 Systems Administration & Escalation Runbook',
@@ -5251,7 +5252,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                     'Report',
                                                                     'Monthly Capacity Planning & Database Health '
                                                                     'Scorecard',
-                                                                    'Binding 15-Minute Sev-1 Incident Resolution '
+                                                                    'Structured Sev-1 Incident Resolution '
                                                                     'Commitment'],
                                                 'id': 'remote-administration',
                                                 'image': {   'alt': '24x7 Remote Database & Infrastructure '
@@ -5286,8 +5287,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                        'name': 'Continuous Optimization & Reporting',
                                                                        'step': 'PHASE 04'}],
                                                 'nav_label': 'Remote Administration',
-                                                'qa': {   'a': 'Our standard enterprise SLAs guarantee a 15-minute '
-                                                               'response time for Severity 1 production outages '
+                                                'qa': {   'a': 'Our standard enterprise SLAs define structured '
+                                                               'response targets for Severity 1 production outages '
                                                                '(complete system downtime), a 2-hour response for '
                                                                'Severity 2 degradation (loss of non-critical '
                                                                'functionality), and 24-hour resolution for routine '
@@ -5337,8 +5338,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                {   'body': 'Sumeru executes all mandates through our '
                                                                            '4D Business Approach (Discover, Design, '
                                                                            'Deploy, Drive), ensuring predictable '
-                                                                           'project milestones and zero unexpected '
-                                                                           'cost expansions.',
+                                                                           'project milestones and transparent '
+                                            'cost governance.',
                                                                    'heading': 'Delivery Governance & Rigor'}],
                                                 'contentStatus': 'reviewed',
                                                 'deliverables': [   'Technical Mandate Assessment & Candidate '
@@ -5459,8 +5460,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'Approach (Discover, Design, '
                                                                                       'Deploy, Drive), ensuring '
                                                                                       'predictable project milestones '
-                                                                                      'and zero unexpected cost '
-                                                                                      'expansions.',
+                                                                                      'and transparent cost '
+                                            'governance.',
                                                                               'heading': 'Delivery Governance & '
                                                                                          'Rigor'}],
                                                            'contentStatus': 'reviewed',
@@ -5580,8 +5581,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'Approach (Discover, Design, '
                                                                                       'Deploy, Drive), ensuring '
                                                                                       'predictable project milestones '
-                                                                                      'and zero unexpected cost '
-                                                                                      'expansions.',
+                                                                                      'and transparent cost '
+                                            'governance.',
                                                                               'heading': 'Delivery Governance & '
                                                                                          'Rigor'}],
                                                            'contentStatus': 'reviewed',
@@ -5698,8 +5699,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'Approach (Discover, Design, '
                                                                                       'Deploy, Drive), ensuring '
                                                                                       'predictable project milestones '
-                                                                                      'and zero unexpected cost '
-                                                                                      'expansions.',
+                                                                                      'and transparent cost '
+                                            'governance.',
                                                                               'heading': 'Delivery Governance & '
                                                                                          'Rigor'}],
                                                            'contentStatus': 'reviewed',
@@ -5820,8 +5821,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'Approach (Discover, Design, '
                                                                                       'Deploy, Drive), ensuring '
                                                                                       'predictable project milestones '
-                                                                                      'and zero unexpected cost '
-                                                                                      'expansions.',
+                                                                                      'and transparent cost '
+                                            'governance.',
                                                                               'heading': 'Delivery Governance & '
                                                                                          'Rigor'}],
                                                            'contentStatus': 'reviewed',
@@ -5935,8 +5936,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'Approach (Discover, Design, '
                                                                                       'Deploy, Drive), ensuring '
                                                                                       'predictable project milestones '
-                                                                                      'and zero unexpected cost '
-                                                                                      'expansions.',
+                                                                                      'and transparent cost '
+                                            'governance.',
                                                                               'heading': 'Delivery Governance & '
                                                                                          'Rigor'}],
                                                            'contentStatus': 'reviewed',
@@ -6110,7 +6111,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'image': {   'alt': 'SAP Practice',
                                                                                   'caption': 'SAP Practice & Clean '
                                                                                              'Core Architecture',
-                                                                                  'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                                                  'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                                      'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                                      'lead': 'Full lifecycle SAP implementation, ECC '
                                                                              'to S/4HANA migration, Clean Core '
@@ -6132,7 +6133,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                     'Architecture',
                                                                                             'step': 'PHASE 02'},
                                                                                         {   'desc': 'Executing '
-                                                                                                    'near-zero-downtime '
+                                                                                                    'minimized-downtime '
                                                                                                     'data migration '
                                                                                                     'during planned '
                                                                                                     'maintenance '
@@ -6220,8 +6221,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                 'Deploy, Drive), '
                                                                                                 'ensuring predictable '
                                                                                                 'project milestones '
-                                                                                                'and zero unexpected '
-                                                                                                'cost expansions.',
+                                                                                                'and transparent '
+                                            'cost governance.',
                                                                                         'heading': 'Delivery '
                                                                                                    'Governance & '
                                                                                                    'Rigor'}],
@@ -6242,7 +6243,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                              'Practice: ERP '
                                                                                              'Modernization & '
                                                                                              'Full-Lifecycle Support',
-                                                                                  'url': '/static/images/content/Oracle-Applications-1-580x400.jpg'},
+                                                                                  'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                                      'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                                      'lead': 'End-to-end lifecycle implementation, '
                                                                              'customization, upgrade, and maintenance '
@@ -6361,7 +6362,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                 'queues (Kafka, IBM '
                                                                                                 'MQ, RabbitMQ) to '
                                                                                                 'ensure guaranteed '
-                                                                                                'sub-second order '
+                                                                                                'low-latency order '
                                                                                                 'processing and '
                                                                                                 'financial ledger '
                                                                                                 'consistency.',
@@ -6374,8 +6375,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                 'Deploy, Drive), '
                                                                                                 'ensuring predictable '
                                                                                                 'project milestones '
-                                                                                                'and zero unexpected '
-                                                                                                'cost expansions.',
+                                                                                                'and transparent '
+                                            'cost governance.',
                                                                                         'heading': 'Delivery '
                                                                                                    'Governance & '
                                                                                                    'Rigor'}],
@@ -6400,7 +6401,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'lead': 'Architectural tuning for '
                                                                              'mission-critical transactional platforms '
                                                                              'requiring high throughput, low latency, '
-                                                                             'and zero data loss.',
+                                                                             'and strong data integrity and backup validation.',
                                                                      'methodology': [   {   'desc': 'Analyzing '
                                                                                                     'database wait '
                                                                                                     'events, row-level '
@@ -6456,8 +6457,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                     'transactions are safely buffered, '
                                                                                     'queued, and processed in '
                                                                                     'guaranteed chronological order.',
-                                                                               'q': 'How does Sumeru ensure zero data '
-                                                                                    'loss during high-volume '
+                                                                               'q': 'How does Sumeru ensure strong data '
+                                            'integrity during high-volume '
                                                                                     'transaction spikes?'},
                                                                      'slug': 'transaction-processing',
                                                                      'sources': [   {   'retrievedAt': '2026-10-26',
@@ -6469,7 +6470,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'summary': 'Architectural tuning for '
                                                                                 'mission-critical transactional '
                                                                                 'platforms requiring high throughput, '
-                                                                                'low latency, and zero data loss.',
+                                                                                'low latency, and strong data integrity and backup validation.',
                                                                      'technologies': [   'Oracle RAC',
                                                                                          'SAP HANA',
                                                                                          'Apache Kafka',
@@ -6530,8 +6531,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                 'Deploy, Drive), '
                                                                                                 'ensuring predictable '
                                                                                                 'project milestones '
-                                                                                                'and zero unexpected '
-                                                                                                'cost expansions.',
+                                                                                                'and transparent '
+                                            'cost governance.',
                                                                                         'heading': 'Delivery '
                                                                                                    'Governance & '
                                                                                                    'Rigor'}],
@@ -6639,7 +6640,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'title': 'Enterprise Systems Integration (EAI) & '
                                                                               'Middleware Architecture'}],
                                           'headline': 'Enterprise Applications & Systems Integration',
-                                          'image': '/static/images/content/SAP-Solutions-1-580x400.jpg',
+                                          'image': '/static/images/content/practice-02-enterprise-sap.jpg',
                                           'overview': 'Enterprise solutions are software applications that allow '
                                                       'organizations to access and manage real-time information and '
                                                       'transaction processes across all business units. Sumeru '
@@ -6662,7 +6663,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                   {   'desc': 'Architectural tuning for '
                                                                               'mission-critical transactional '
                                                                               'platforms requiring high throughput, '
-                                                                              'low latency, and zero data loss.',
+                                                                              'low latency, and strong data integrity and backup validation.',
                                                                       'title': 'Transaction Processing Optimization'},
                                                                   {   'desc': 'Connecting disparate on-premise and '
                                                                               'cloud enterprise systems using robust '
@@ -6815,8 +6816,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   'active databases '
                                                                                                   'with cost-effective '
                                                                                                   'cold archiving, all '
-                                                                                                  'while ensuring zero '
-                                                                                                  'data loss and '
+                                                                                                  'while ensuring strong '
+                                            'data integrity and '
                                                                                                   'multi-site disaster '
                                                                                                   'recovery.\n'
                                                                                                   '\n'
@@ -6854,9 +6855,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   'Design, Deploy, '
                                                                                                   'Drive), ensuring '
                                                                                                   'predictable project '
-                                                                                                  'milestones and zero '
-                                                                                                  'unexpected cost '
-                                                                                                  'expansions.',
+                                                                                                  'milestones and transparent '
+                                            'cost governance.',
                                                                                           'heading': 'Delivery '
                                                                                                      'Governance & '
                                                                                                      'Rigor'}],
@@ -6939,8 +6939,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                       'databases, Sumeru engineers '
                                                                                       'synchronous storage replication '
                                                                                       'across dual data centers '
-                                                                                      'achieving near-zero RPO (zero '
-                                                                                      'data loss) and sub-15-minute '
+                                                                                      'achieving near-zero RPO (strong '
+                                            'data integrity) and defined '
                                                                                       'RTO. For secondary tiers, '
                                                                                       'asynchronous snapshots provide '
                                                                                       'hourly recovery points with '
@@ -6997,12 +6997,12 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   '\n'
                                                                                                   "Sumeru's Master "
                                                                                                   'Data Management '
-                                                                                                  'practice leverages '
-                                                                                                  'long-standing '
-                                                                                                  'alliances with '
-                                                                                                  'Kalido and '
-                                                                                                  'Informatica to '
-                                                                                                  'design adaptive MDM '
+                                                                                                  'practice designs '
+                                                                                                  'enterprise MDM '
+                                                                                                  'architectures '
+                                                                                                  'grounded in SAP MDG '
+                                                                                                  'and SAP Datasphere '
+                                                                                                  'for governed data '
                                                                                                   'ecosystems. We '
                                                                                                   'implement automated '
                                                                                                   'deduplication, '
@@ -7025,9 +7025,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   'Design, Deploy, '
                                                                                                   'Drive), ensuring '
                                                                                                   'predictable project '
-                                                                                                  'milestones and zero '
-                                                                                                  'unexpected cost '
-                                                                                                  'expansions.',
+                                                                                                  'milestones and transparent '
+                                            'cost governance.',
                                                                                           'heading': 'Delivery '
                                                                                                      'Governance & '
                                                                                                      'Rigor'}],
@@ -7348,8 +7347,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Approach (Discover, Design, '
                                                                                        'Deploy, Drive), ensuring '
                                                                                        'predictable project milestones '
-                                                                                       'and zero unexpected cost '
-                                                                                       'expansions.',
+                                                                                       'and transparent cost '
+                                            'governance.',
                                                                                'heading': 'Delivery Governance & '
                                                                                           'Rigor'}],
                                                             'contentStatus': 'reviewed',
@@ -7359,7 +7358,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                 'Recovery SLA Report',
                                                                                 'Monthly Capacity Planning & Database '
                                                                                 'Health Scorecard',
-                                                                                'Binding 15-Minute Sev-1 Incident '
+                                                                                'Structured Sev-1 Incident '
                                                                                 'Resolution Commitment'],
                                                             'id': 'remote-administration',
                                                             'image': {   'alt': '24x7 Remote Database & Infrastructure '
@@ -7406,7 +7405,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                    'step': 'PHASE 04'}],
                                                             'nav_label': 'Remote Administration',
                                                             'qa': {   'a': 'Our standard enterprise SLAs guarantee a '
-                                                                           '15-minute response time for Severity 1 '
+                                                                           'structured response targets for Severity 1 '
                                                                            'production outages (complete system '
                                                                            'downtime), a 2-hour response for Severity '
                                                                            '2 degradation (loss of non-critical '
@@ -7467,8 +7466,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Approach (Discover, Design, '
                                                                                        'Deploy, Drive), ensuring '
                                                                                        'predictable project milestones '
-                                                                                       'and zero unexpected cost '
-                                                                                       'expansions.',
+                                                                                       'and transparent cost '
+                                            'governance.',
                                                                                'heading': 'Delivery Governance & '
                                                                                           'Rigor'}],
                                                             'contentStatus': 'reviewed',
@@ -7585,8 +7584,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'Approach (Discover, Design, '
                                                                                        'Deploy, Drive), ensuring '
                                                                                        'predictable project milestones '
-                                                                                       'and zero unexpected cost '
-                                                                                       'expansions.',
+                                                                                       'and transparent cost '
+                                            'governance.',
                                                                                'heading': 'Delivery Governance & '
                                                                                           'Rigor'}],
                                                             'contentStatus': 'reviewed',
@@ -7647,7 +7646,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                            'desktop environments. Sumeru operates '
                                                                            'under binding US-governed non-disclosure '
                                                                            'and IP assignment agreements, fully '
-                                                                           'complying with SOC 2, HIPAA, and ISO '
+                                                                           'aligned with client security and regulatory controls including SOC 2, HIPAA, and ISO '
                                                                            'security standards.',
                                                                       'q': 'How is intellectual property and data '
                                                                            'privacy protected in your offshore '
@@ -7680,7 +7679,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                        'SLAs backed by formal '
                                                                                        'credits:\n'
                                                                                        '- Severity 1 (Critical '
-                                                                                       'Outage): 15-minute response, '
+                                                                                       'Outage): structured response target, '
                                                                                        '24x7 continuous engineer '
                                                                                        'engagement.\n'
                                                                                        '- Severity 2 (Major '
@@ -7718,7 +7717,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                     'Incident Triage',
                                                                          'url': '/static/images/content/Remote-Administration-Services-1-580x400.jpg'},
                                                             'lastReviewedAt': '2026-10-26T08:00:00Z',
-                                                            'lead': 'Binding 15-minute Sev-1 response commitments, '
+                                                            'lead': 'Structured Sev-1 response commitments, '
                                                                     'ITIL v4 incident triage, and transparent weekly '
                                                                     'burndown reporting for enterprise systems.',
                                                             'methodology': [   {   'desc': 'Aligning incident '
@@ -7760,7 +7759,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                'title': 'Sumeru Managed Operations '
                                                                                         'Charter',
                                                                                'url': 'https://sumerutechnologies.com/services/outsourcing'}],
-                                                            'summary': 'Binding 15-minute Sev-1 response commitments, '
+                                                            'summary': 'Structured Sev-1 response commitments, '
                                                                        'ITIL v4 incident triage, and transparent '
                                                                        'weekly burndown reporting for enterprise '
                                                                        'systems.',
@@ -7863,8 +7862,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                  'Deploy, Drive), '
                                                                                                  'ensuring predictable '
                                                                                                  'project milestones '
-                                                                                                 'and zero unexpected '
-                                                                                                 'cost expansions.',
+                                                                                                 'and transparent '
+                                            'cost governance.',
                                                                                          'heading': 'Delivery '
                                                                                                     'Governance & '
                                                                                                     'Rigor'}],
@@ -8314,7 +8313,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                  'id': 'sap-practice-core',
                                                  'image': {   'alt': 'SAP Practice',
                                                               'caption': 'SAP Practice & Clean Core Architecture',
-                                                              'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                              'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                  'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                  'lead': 'Full lifecycle SAP implementation, ECC to S/4HANA migration, '
                                                          'Clean Core decoupling on SAP BTP, and pre-configured '
@@ -8327,7 +8326,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                 'using CAP and OData APIs.',
                                                                         'name': 'BTP Extension Architecture',
                                                                         'step': 'PHASE 02'},
-                                                                    {   'desc': 'Executing near-zero-downtime data '
+                                                                    {   'desc': 'Executing minimized-downtime data '
                                                                                 'migration during planned maintenance '
                                                                                 'windows.',
                                                                         'name': 'Cutover Execution',
@@ -8375,15 +8374,15 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                             'connection pooling, partition '
                                                                             'high-frequency tables, and implement '
                                                                             'resilient message queues (Kafka, IBM MQ, '
-                                                                            'RabbitMQ) to ensure guaranteed sub-second '
+                                                                            'RabbitMQ) to ensure guaranteed low-latency '
                                                                             'order processing and financial ledger '
                                                                             'consistency.',
                                                                     'heading': 'Executive Overview & Technical Depth'},
                                                                 {   'body': 'Sumeru executes all mandates through our '
                                                                             '4D Business Approach (Discover, Design, '
                                                                             'Deploy, Drive), ensuring predictable '
-                                                                            'project milestones and zero unexpected '
-                                                                            'cost expansions.',
+                                                                            'project milestones and transparent '
+                                            'cost governance.',
                                                                     'heading': 'Delivery Governance & Rigor'}],
                                                  'contentStatus': 'reviewed',
                                                  'deliverables': [   'Transaction Throughput & Latency Benchmark '
@@ -8399,8 +8398,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                               'url': '/static/images/content/sumeru_enterprise_hero_bg.jpg'},
                                                  'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                  'lead': 'Architectural tuning for mission-critical transactional '
-                                                         'platforms requiring high throughput, low latency, and zero '
-                                                         'data loss.',
+                                                         'platforms requiring high throughput, low latency, and strong '
+                                            'data integrity.',
                                                  'methodology': [   {   'desc': 'Analyzing database wait events, '
                                                                                 'row-level contention, and distributed '
                                                                                 'transaction bottlenecks under peak '
@@ -8433,7 +8432,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 'traffic surges, transactions are safely buffered, '
                                                                 'queued, and processed in guaranteed chronological '
                                                                 'order.',
-                                                           'q': 'How does Sumeru ensure zero data loss during '
+                                                           'q': 'How does Sumeru ensure strong data integrity and backup validation during '
                                                                 'high-volume transaction spikes?'},
                                                  'slug': 'transaction-processing',
                                                  'sources': [   {   'retrievedAt': '2026-10-26',
@@ -8443,7 +8442,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                     'url': 'https://sumerutechnologies.com/'}],
                                                  'summary': 'Architectural tuning for mission-critical transactional '
                                                             'platforms requiring high throughput, low latency, and '
-                                                            'zero data loss.',
+                                                            'strong data integrity and backup validation.',
                                                  'technologies': [   'Oracle RAC',
                                                                      'SAP HANA',
                                                                      'Apache Kafka',
@@ -8526,9 +8525,10 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                             'financial reports fail reconciliation.\n'
                                                                             '\n'
                                                                             "Sumeru's Master Data Management practice "
-                                                                            'leverages long-standing alliances with '
-                                                                            'Kalido and Informatica to design adaptive '
-                                                                            'MDM ecosystems. We implement automated '
+                                                                            'designs enterprise Master Data Management '
+                                                                            'architectures grounded in SAP Master Data '
+                                                                            'Governance (MDG), SAP Datasphere, and SAP '
+                                                                            'Integration Suite. We implement automated '
                                                                             'deduplication, entity matching '
                                                                             'algorithms, and data stewardship '
                                                                             'workflows that continuously create, '
@@ -8538,8 +8538,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 {   'body': 'Sumeru executes all mandates through our '
                                                                             '4D Business Approach (Discover, Design, '
                                                                             'Deploy, Drive), ensuring predictable '
-                                                                            'project milestones and zero unexpected '
-                                                                            'cost expansions.',
+                                                                            'project milestones and transparent '
+                                            'cost governance.',
                                                                     'heading': 'Delivery Governance & Rigor'}],
                                                  'contentStatus': 'reviewed',
                                                  'deliverables': [   'Enterprise Master Data Governance Charter',
@@ -8632,8 +8632,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 {   'body': 'Sumeru executes all mandates through our '
                                                                             '4D Business Approach (Discover, Design, '
                                                                             'Deploy, Drive), ensuring predictable '
-                                                                            'project milestones and zero unexpected '
-                                                                            'cost expansions.',
+                                                                            'project milestones and transparent '
+                                            'cost governance.',
                                                                     'heading': 'Delivery Governance & Rigor'}],
                                                  'contentStatus': 'reviewed',
                                                  'deliverables': [   '24x7 Systems Administration & Escalation Runbook',
@@ -8641,7 +8641,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                      'Report',
                                                                      'Monthly Capacity Planning & Database Health '
                                                                      'Scorecard',
-                                                                     'Binding 15-Minute Sev-1 Incident Resolution '
+                                                                     'Structured Sev-1 Incident Resolution '
                                                                      'Commitment'],
                                                  'id': 'remote-administration',
                                                  'image': {   'alt': '24x7 Remote Database & Infrastructure '
@@ -8677,8 +8677,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                         'name': 'Continuous Optimization & Reporting',
                                                                         'step': 'PHASE 04'}],
                                                  'nav_label': 'Remote Administration',
-                                                 'qa': {   'a': 'Our standard enterprise SLAs guarantee a 15-minute '
-                                                                'response time for Severity 1 production outages '
+                                                 'qa': {   'a': 'Our standard enterprise SLAs define structured '
+                                                                'response targets for Severity 1 production outages '
                                                                 '(complete system downtime), a 2-hour response for '
                                                                 'Severity 2 degradation (loss of non-critical '
                                                                 'functionality), and 24-hour resolution for routine '
@@ -8886,12 +8886,12 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   '\n'
                                                                                                   "Sumeru's Master "
                                                                                                   'Data Management '
-                                                                                                  'practice leverages '
-                                                                                                  'long-standing '
-                                                                                                  'alliances with '
-                                                                                                  'Kalido and '
-                                                                                                  'Informatica to '
-                                                                                                  'design adaptive MDM '
+                                                                                                  'practice designs '
+                                                                                                  'enterprise MDM '
+                                                                                                  'architectures '
+                                                                                                  'grounded in SAP MDG '
+                                                                                                  'and SAP Datasphere '
+                                                                                                  'for governed data '
                                                                                                   'ecosystems. We '
                                                                                                   'implement automated '
                                                                                                   'deduplication, '
@@ -8914,9 +8914,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                   'Design, Deploy, '
                                                                                                   'Drive), ensuring '
                                                                                                   'predictable project '
-                                                                                                  'milestones and zero '
-                                                                                                  'unexpected cost '
-                                                                                                  'expansions.',
+                                                                                                  'milestones and transparent '
+                                            'cost governance.',
                                                                                           'heading': 'Delivery '
                                                                                                      'Governance & '
                                                                                                      'Rigor'}],
@@ -9248,12 +9247,12 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                  '\n'
                                                                                                  "Sumeru's Master Data "
                                                                                                  'Management practice '
-                                                                                                 'leverages '
-                                                                                                 'long-standing '
-                                                                                                 'alliances with '
-                                                                                                 'Kalido and '
-                                                                                                 'Informatica to '
-                                                                                                 'design adaptive MDM '
+                                                                                                 'designs '
+                                                                                                 'enterprise MDM '
+                                                                                                 'architectures '
+                                                                                                 'grounded in SAP MDG '
+                                                                                                 'and SAP Datasphere '
+                                                                                                 'for governed data '
                                                                                                  'ecosystems. We '
                                                                                                  'implement automated '
                                                                                                  'deduplication, '
@@ -9276,8 +9275,8 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                                  'Deploy, Drive), '
                                                                                                  'ensuring predictable '
                                                                                                  'project milestones '
-                                                                                                 'and zero unexpected '
-                                                                                                 'cost expansions.',
+                                                                                                 'and transparent '
+                                            'cost governance.',
                                                                                          'heading': 'Delivery '
                                                                                                     'Governance & '
                                                                                                     'Rigor'}],
@@ -9551,7 +9550,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                          'and intellectual property data.',
                                                                  'title': 'Data Loss Prevention (DLP)'},
                                                              {   'desc': 'Rigorous security assessments mapping '
-                                                                         'systems to HIPAA, SOC 2, ISO 27001, and '
+                                                                         'systems aligned with client regulatory controls including HIPAA, SOC 2, ISO 27001, and '
                                                                          'regional data protection frameworks.',
                                                                  'title': 'Audit & Compliance Readiness'}],
                                            'image': '/static/images/content/Information-Security-580x400.jpg',
@@ -9598,7 +9597,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                 'our 4D Business Approach (Discover, '
                                                                                 'Design, Deploy, Drive), ensuring '
                                                                                 'predictable project milestones and '
-                                                                                'zero unexpected cost expansions.',
+                                                                                'transparent cost governance.',
                                                                         'heading': 'Delivery Governance & Rigor'}],
                                                      'contentStatus': 'reviewed',
                                                      'deliverables': [   'Clean Core Architecture Assessment',
@@ -9610,7 +9609,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                          'BTP Extensions',
                                                                   'caption': 'SAP Clean Core Architecture & '
                                                                              'Side-by-Side BTP Extensions',
-                                                                  'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                                  'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                      'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                      'lead': 'Preserving the standard ERP kernel while delivering '
                                                              'rapid custom innovation through decoupled APIs and SAP '
@@ -9692,7 +9691,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                                 'our 4D Business Approach (Discover, '
                                                                                 'Design, Deploy, Drive), ensuring '
                                                                                 'predictable project milestones and '
-                                                                                'zero unexpected cost expansions.',
+                                                                                'transparent cost governance.',
                                                                         'heading': 'Delivery Governance & Rigor'}],
                                                      'contentStatus': 'reviewed',
                                                      'deliverables': [   'RISE with SAP Strategic Migration Roadmap',
@@ -9704,7 +9703,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                          'Service (BTaaS)',
                                                                   'caption': 'RISE with SAP: Business Transformation '
                                                                              'as a Service (BTaaS)',
-                                                                  'url': '/static/images/content/SAP-Solutions-1-580x400.jpg'},
+                                                                  'url': '/static/images/content/practice-02-enterprise-sap.jpg'},
                                                      'lastReviewedAt': '2026-10-26T08:00:00Z',
                                                      'lead': 'Strategic guidance for transitioning from on-premise ECC '
                                                              'to SAP S/4HANA Cloud under unified SLA and cloud '
@@ -9849,7 +9848,7 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                                                 'covering spinning, weaving, garmenting, lot tracking, '
                                                                 'and fashion retail.',
                                                      'technologies': [   'SAP S/4HANA for Fashion & Vertical Business',
-                                                                         'SAP AFS Pre-Configurations',
+                                                                         'SAP S/4HANA for Fashion and Vertical Business (incl. legacy AFS/FMS transitions)',
                                                                          'Apparel Matrix Engine',
                                                                          'Dye-Lot Tracking',
                                                                          'Export Compliance EDI'],
@@ -9976,11 +9975,19 @@ PAGES_DATA: Dict[str, Dict[str, Any]] = {   '/': {   'breadcrumb': [{'label': 'H
                                             {   'desc': 'Continuous monitoring, patching, performance tuning, and user '
                                                         'support from our certified offshore centers.',
                                                 'title': '24x7 SAP BASIS & Functional Support'}],
-                          'image': '/static/images/content/SAP-Solutions-1-580x400.jpg',
+                          'image': '/static/images/content/practice-02-enterprise-sap.jpg',
                           'overview': "Sumeru's dedicated SAP practice brings senior consultants, industry-specific "
-                                      'pre-configured packages, and a disciplined approach to ERP implementation. We '
-                                      'guide enterprises through S/4HANA transitions, evaluate SaaS models like RISE '
-                                      'with SAP, and maintain Clean Core architectures to prevent technical debt.',
+                                      'pre-configured packages, and a disciplined approach to ERP implementation. '
+                                      'Sumeru Technologies has recently received approval for SAP vendorship. We guide enterprises through S/4HANA transitions, helping '
+                                      'distinguish RISE with SAP (SAP S/4HANA Cloud Private Edition — single-tenant '
+                                      'environment supporting brownfield or greenfield migrations with high '
+                                      'flexibility) from GROW with SAP (SAP S/4HANA Cloud Public Edition — '
+                                      'multi-tenant SaaS starting greenfield on standardized best practices), and '
+                                      'maintain Clean Core architectures (ABAP Cloud on-stack and SAP BTP '
+                                      'side-by-side extensibility, aligned with SAP Clean Core Levels A–D). Official '
+                                      'SAP guidance: https://www.sap.com/products/erp/rise.html | '
+                                      'https://www.sap.com/products/erp/grow.html | '
+                                      'https://help.sap.com (Clean Core Extensibility & SAP Cloud ALM transition).',
                           'section_tag': 'ENTERPRISE SUITE',
                           'subhead': 'Where proven enterprise technology meets tailored implementation methodologies '
                                      'to drive organizational transformation.',

@@ -1,0 +1,39 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Tools & Backups{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Tools, Maintenance &amp; Backups</h1>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Under Construction Mode</h2>
+    <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
+      Current Status: <strong>{{ 'ENABLED (Visitors see maintenance screen)' if under_construction else 'DISABLED (Site is live)' }}</strong>
+    </p>
+    <form method="post" action="/admin/toggle-maintenance" style="margin-bottom:18px;">
+      <button type="submit" class="btn {{ 'btn-danger' if not under_construction else 'btn-green' }}">
+        {{ 'Enable Under Construction' if not under_construction else 'Disable Under Construction (Go Live)' }}
+      </button>
+    </form>
+    <form method="post" action="/admin/maintenance-message">
+      <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:6px;">Maintenance Message</label>
+      <textarea name="maintenance_message" rows="3" class="input">{{ maintenance_message }}</textarea>
+      <button type="submit" class="btn btn-primary">Save Message</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Cache &amp; Database Backup (UpdraftPlus Equivalent)</h2>
+    <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
+      Current Cache Version: <code>v{{ cache_version }}</code>
+    </p>
+    <form method="post" action="/admin/delete-cache" style="margin-bottom:16px;">
+      <button type="submit" class="btn btn-primary">Delete Cache Now</button>
+    </form>
+    <hr style="border:none;border-top:1px solid #E2E8F0;margin:18px 0;"/>
+    <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
+      Download a full snapshot of <code>sumeru_enterprise.db</code> (inquiries, advisories, users, login logs, and posts).
+    </p>
+    <a href="/admin/backup-db" class="btn btn-green">Download SQLite Backup (.db)</a>
+  </div>
+</div>
+{% endblock %}

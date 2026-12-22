@@ -1,0 +1,22 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Pages{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Site Pages</h1>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Page Title</th><th>Route</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+      {% for pg in site_pages %}
+      <tr>
+        <td><strong>{{ pg.title }}</strong></td>
+        <td><code>{{ pg.url }}</code></td>
+        <td><span class="badge badge-ok">{{ pg.status }}</span></td>
+        <td><a href="{{ pg.url }}" target="_blank" class="btn btn-primary">View Page &rarr;</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

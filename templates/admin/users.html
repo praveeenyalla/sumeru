@@ -1,0 +1,55 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Users & Login Audit{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>Users &amp; Login Detection</h1>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Admin Users</h2>
+    <table>
+      <thead><tr><th>Username</th><th>Role</th><th>Last Login</th><th>Last IP</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td><strong>{{ u.username }}</strong><br><small>{{ u.display_name }}</small></td>
+          <td><span class="badge badge-ok">{{ u.role }}</span></td>
+          <td>{{ u.last_login_at.strftime('%Y-%m-%d %H:%M') if u.last_login_at else 'Never' }}</td>
+          <td>{{ u.last_login_ip or '-' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Add New User</h2>
+    <form method="post" action="/admin/users/create">
+      <input type="text" name="username" class="input" required placeholder="Username"/>
+      <input type="text" name="display_name" class="input" required placeholder="Display Name"/>
+      <select name="role" class="input">
+        <option value="Administrator">Administrator</option>
+        <option value="Editor">Editor</option>
+      </select>
+      <input type="password" name="password" class="input" required placeholder="Password"/>
+      <button type="submit" class="btn btn-primary">Create User</button>
+    </form>
+  </div>
+</div>
+<div class="card">
+  <h2>Full Login Detection Log (Last 30 Attempts)</h2>
+  <table>
+    <thead><tr><th>Username</th><th>Result</th><th>IP Address</th><th>User Agent</th><th>Time (UTC)</th></tr></thead>
+    <tbody>
+      {% for l in logs %}
+      <tr>
+        <td><strong>{{ l.username_attempted }}</strong></td>
+        <td><span class="badge {{ 'badge-ok' if l.success else 'badge-err' }}">{{ 'SUCCESS' if l.success else 'FAILED' }}</span></td>
+        <td>{{ l.ip_address }}</td>
+        <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ l.user_agent }}</td>
+        <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') if l.created_at else '' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

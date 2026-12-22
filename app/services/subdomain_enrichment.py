@@ -62,7 +62,7 @@ DOMAIN_ENRICHMENTS: Dict[str, Dict[str, Any]] = {
                 "stat_value": "500,000+ Enrolled Learners"
             },
             {
-                "image": "/static/images/content/SAP-Solutions-1-580x400.jpg",
+                "image": "/static/images/content/practice-02-enterprise-sap.jpg",
                 "badge": "SAP S/4HANA & BTP INTEGRATION",
                 "title": "SAP SuccessFactors Learning & Clean Core Extensibility",
                 "caption": "Side-by-side cloud extensibility keeping academic ERP cores pristine while providing seamless SCORM/AICC compliance and micro-service integrations.",
@@ -238,7 +238,7 @@ DOMAIN_ENRICHMENTS: Dict[str, Dict[str, Any]] = {
                 "stat_value": "< 10ms Industrial Bus"
             },
             {
-                "image": "/static/images/content/SAP-Solutions-1-580x400.jpg",
+                "image": "/static/images/content/practice-02-enterprise-sap.jpg",
                 "badge": "SAP FOR OIL & GAS (IS-OIL)",
                 "title": "SAP IS-Oil Hydrocarbon Supply Chain & PRA",
                 "caption": "Specialized Petroleum Revenue Accounting (PRA), Joint Venture Accounting (JVA), and Terminal Automation System (TAS) integration.",
@@ -322,7 +322,7 @@ DOMAIN_ENRICHMENTS: Dict[str, Dict[str, Any]] = {
                 "stat_value": "420+ Machine Hours / Yr"
             },
             {
-                "image": "/static/images/content/SAP-Solutions-1-580x400.jpg",
+                "image": "/static/images/content/practice-02-enterprise-sap.jpg",
                 "badge": "SAP MANUFACTURING CLOUD",
                 "title": "SAP S/4HANA Manufacturing & Digital Supply Chain",
                 "caption": "Comprehensive implementation of SAP Production Planning (PP), Plant Maintenance (PM), and Integrated Business Planning (IBP).",
@@ -406,7 +406,7 @@ DOMAIN_ENRICHMENTS: Dict[str, Dict[str, Any]] = {
                 "stat_value": "99.98% Accuracy"
             },
             {
-                "image": "/static/images/content/SAP-Solutions-1-580x400.jpg",
+                "image": "/static/images/content/practice-02-enterprise-sap.jpg",
                 "badge": "ERP INTEGRATION",
                 "title": "SAP S/4HANA for Fashion & Vertical Integration",
                 "caption": "Connecting yarn spinning mills, dye-houses, sewing facilities, and retail brand stores into a single harmonized database.",
@@ -642,7 +642,7 @@ DOMAIN_ENRICHMENTS: Dict[str, Dict[str, Any]] = {
         },
         "rail_image_cards": [
             {
-                "image": "/static/images/content/SAP-Solutions-1-580x400.jpg",
+                "image": "/static/images/content/practice-02-enterprise-sap.jpg",
                 "badge": "SAP PRACTICE LEADERSHIP",
                 "title": "SAP S/4HANA Enterprise Migration & Modernization",
                 "caption": "Comprehensive brownfield, greenfield, and selective data transition (SDT) pathways migrating complex legacy ECC 6.0 environments to S/4HANA Cloud.",
@@ -701,7 +701,7 @@ def build_default_enrichment(path: str, page_data: Dict[str, Any]) -> Dict[str, 
         card_img_2 = "/static/images/content/Professional-Services-580x400.jpg"
         card_img_3 = "/static/images/content/Application-Outsourcing-1-580x400.jpg"
     elif "solutions" in path:
-        card_img_1 = "/static/images/content/SAP-Solutions-1-580x400.jpg"
+        card_img_1 = "/static/images/content/practice-02-enterprise-sap.jpg"
         card_img_2 = "/static/images/content/Oracle-Applications-1-580x400.jpg"
         card_img_3 = "/static/images/content/Information-Security-580x400.jpg"
     elif "industries" in path:
@@ -709,127 +709,139 @@ def build_default_enrichment(path: str, page_data: Dict[str, Any]) -> Dict[str, 
         card_img_2 = "/static/images/content/Manufacturing.jpg"
         card_img_3 = "/static/images/content/Healthcare.jpg"
 
+    # Do not inject templated roadmap copy or unverified numeric/certification claims
+    # on general corporate pages (e.g., /company, /about, /contact, /careers, /resources).
+    # Templates still render the verified sidebar CTA, service/vertical links, and HQ snapshot.
     return {
-        "future_developments": {
-            "badge": "2026 - 2028 INNOVATION HORIZON",
-            "headline": f"Future Developments & Next-Gen Roadmap: {headline}",
-            "lead": f"As organizations scale across hybrid cloud and global operations, Sumeru's Center of Excellence is actively engineering future developments in {headline} to maximize agility and minimize architectural risk:",
-            "developments": [
-                {
-                    "title": "Autonomous Agentic Workflows & Enterprise AI Copilots",
-                    "horizon": "DEPLOYING 2026",
-                    "badge_color": "#1F81C2",
-                    "desc": "Embedding domain-specific AI agents directly into operational workflows, automating repetitive reconciliation, data quality anomaly detection, and cross-system orchestration.",
-                    "tech_stack": ["Enterprise AI Foundation", "FastAPI Orchestration", "Vector Mesh", "Kafka"],
-                    "impact": "4.5x Acceleration in Workflow Velocity"
-                },
-                {
-                    "title": "Decoupled Clean Core Modernization & Zero-Downtime Architecture",
-                    "horizon": "PILOT PHASE",
-                    "badge_color": "#69B531",
-                    "desc": "Transforming legacy monoliths into cloud-native microservices with strict API boundaries, eliminating technical debt and enabling continuous feature deployments.",
-                    "tech_stack": ["Kubernetes", "BTP Cloud", "Zero Trust Mesh", "RESTful APIs"],
-                    "impact": "100% Zero-Downtime Rollouts"
-                },
-                {
-                    "title": "Sovereign Cloud Data Governance & Real-Time Lakehouse Mesh",
-                    "horizon": "HORIZON 2027",
-                    "badge_color": "#C59B27",
-                    "desc": "Enforcing continuous compliance and cryptographic data governance across multi-regional cloud footprints while delivering sub-second business intelligence query latencies.",
-                    "tech_stack": ["Open Data Fabric", "Differential Privacy", "Iceberg", "Snowflake / BigQuery"],
-                    "impact": "Sub-50ms Query Latency Across Billions of Records"
-                },
-                {
-                    "title": "Predictive Telemetry & Autonomous Anomaly Self-Healing",
-                    "horizon": "ACTIVE CO-LAB",
-                    "badge_color": "#0B2545",
-                    "desc": "Continuous machine telemetry and synthetic transaction monitoring that identifies system bottlenecks and executes automated remediation before end-users experience degradation.",
-                    "tech_stack": ["OpenTelemetry", "Prometheus", "FastAPI Daemon", "Alert Engine"],
-                    "impact": "99.99% Availability Guaranteed by SLA"
-                }
-            ]
-        },
-        "rail_image_cards": [
-            {
-                "image": card_img_1,
-                "badge": f"{section_tag} • SPOTLIGHT",
-                "title": f"Enterprise Delivery & Architectural Excellence",
-                "caption": f"Field-proven methodologies, certified architects, and dedicated Centers of Excellence delivering mission-critical outcomes for {headline}.",
-                "stat_label": "ENTERPRISE UPTIME",
-                "stat_value": "99.99% Availability"
-            },
-            {
-                "image": card_img_2,
-                "badge": "SYSTEMS INTEGRATION",
-                "title": "Cloud-Native Infrastructure & API Frameworks",
-                "caption": "Resilient, scalable architecture engineered for extreme throughput, low latency, and zero data leakage across global footprints.",
-                "stat_label": "DEPLOYMENT SPEED",
-                "stat_value": "4-6 Weeks Pilot Velocity"
-            },
-            {
-                "image": card_img_3,
-                "badge": "ANALYTICS & GOVERNANCE",
-                "title": "Continuous Telemetry & Compliance Assurance",
-                "caption": "Full-stack observability and compliance frameworks meeting international regulatory mandates including SOC-2, ISO 27001, and HIPAA.",
-                "stat_label": "AUDIT GRADE",
-                "stat_value": "SOC-2 Type II Certified"
-            }
-        ],
-        "compliance_standards": {
-            "title": "Enterprise Compliance & Governance Standards",
-            "standards": [
-                {"name": "SOC-2 Type II Certified", "desc": "Audited operational controls ensuring maximum security, availability, and confidentiality."},
-                {"name": "ISO 27001 Information Security", "desc": "International standard governing enterprise risk management and cryptographic protection."},
-                {"name": "TOGAF 10 Architecture Compliance", "desc": "Standardized enterprise architecture governance and blueprint verification."},
-                {"name": "Sumeru 4D Execution Framework", "desc": "Proprietary quality assurance gates with rigorous sign-offs at each delivery milestone."},
-                {"name": "GDPR / CCPA Data Privacy", "desc": "Strict user privacy controls, consent logging, and data residency boundary enforcement."}
-            ]
-        },
-        "telemetry_metrics": [
-            {"label": "Enterprise System Availability", "value": "99.99%", "status": "nominal"},
-            {"label": "Telemetry Health Score", "value": "100 / 100", "status": "nominal"},
-            {"label": "Security Vulnerability Index", "value": "0 High/Critical", "status": "certified"},
-            {"label": "Response Time Guarantee", "value": "< 15 Mins", "status": "active"}
-        ]
+        "future_developments": None,
+        "rail_image_cards": None,
+        "compliance_standards": None,
+        "telemetry_metrics": None,
     }
+
+# Restrained, factual contextual sidebar strictly for /solutions/sap.
+# Grounded in existing /solutions/sap content and official SAP documentation.
+# No invented metrics, client counts, certifications, or unverified claims.
+SAP_CONTEXTUAL_SIDEBAR: Dict[str, Any] = {
+    "on_this_page": {
+        "eyebrow": "ON THIS PAGE",
+        "title": "SAP Practice Sections",
+        "links": [
+            {"label": "SAP Clean Core & BTP", "href": "#sap-clean-core"},
+            {"label": "RISE with SAP Advisory", "href": "#rise-with-sap"},
+            {"label": "From Fiber to Fashion", "href": "#fiber-to-fashion"},
+            {"label": "Education as a Service in SAP", "href": "#sap-learning-solutions"},
+        ],
+    },
+    "planning_checklist": {
+        "eyebrow": "PLANNING TOPICS",
+        "title": "Migration & Clean Core Checklist",
+        "lead": "Core scoping areas to evaluate before finalizing an S/4HANA target architecture or cutover plan:",
+        "entries": [
+            {
+                "title": "Custom Code Remediation",
+                "desc": "Inventory legacy Z-programs and modifications using the Custom Code Migration Worklist; plan extensions via ABAP Cloud or side-by-side on SAP BTP.",
+                "href": "#sap-clean-core",
+                "link_label": "Clean Core guidance",
+            },
+            {
+                "title": "Data Cleansing & Archiving",
+                "desc": "Separate active master and transactional data from historical records that can remain archived outside the target ERP core.",
+                "href": "/services/information-management",
+                "link_label": "Information Management",
+            },
+            {
+                "title": "Integration & API Strategy",
+                "desc": "Replace point-to-point custom links with released OData APIs, business events, and managed integration layers.",
+                "href": "#sap-clean-core",
+                "link_label": "API & BTP decoupling",
+            },
+            {
+                "title": "Process & Readiness Review",
+                "desc": "Review simplification items, license conversion scope, and process variants before locking infrastructure sizing or cutover sequencing.",
+                "href": "#rise-with-sap",
+                "link_label": "RISE advisory scope",
+            },
+            {
+                "title": "Security & Access Governance",
+                "desc": "Align role design, segregation of duties, and identity controls with the target cloud operating model.",
+                "href": "/solutions/information-security",
+                "link_label": "Information Security",
+            },
+        ],
+    },
+    "edition_comparison": {
+        "eyebrow": "RISE WITH SAP",
+        "title": "Private vs. Public Edition",
+        "options": [
+            {
+                "name": "Private Edition",
+                "desc": "Dedicated single-tenant cloud ERP suited to complex landscapes requiring greater configuration and extension flexibility, often used for system conversions.",
+            },
+            {
+                "name": "Public Edition",
+                "desc": "Standardized multi-tenant SaaS ERP aligned to SAP Best Practices, clean-core extensibility, and regular SAP-managed release updates.",
+            },
+        ],
+        "anchor_href": "#rise-with-sap",
+        "anchor_label": "Read RISE with SAP overview",
+    },
+    "transition_paths": {
+        "eyebrow": "S/4HANA MIGRATION",
+        "title": "Transition Scenarios",
+        "entries": [
+            {
+                "name": "System Conversion (Brownfield)",
+                "desc": "In-place technical conversion retaining historical data and current processes while addressing simplification items and custom code.",
+            },
+            {
+                "name": "New Implementation (Greenfield)",
+                "desc": "Fresh S/4HANA setup based on standard best practices; legacy historical data is typically archived.",
+            },
+            {
+                "name": "Selective Data Transition (SDT)",
+                "desc": "Hybrid transfer of selected configuration, master data, open items, or time-sliced history (e.g., shell conversion).",
+            },
+        ],
+    },
+    "related_pages": [
+        {"label": "Enterprise Solutions", "href": "/services/enterprise-solutions"},
+        {"label": "Information Management & MDM", "href": "/services/information-management"},
+        {"label": "Business Intelligence", "href": "/solutions/business-intelligence"},
+        {"label": "Information Security", "href": "/solutions/information-security"},
+        {"label": "Textile & Apparel Practice", "href": "/industries/textile-apparel"},
+        {"label": "Education Practice", "href": "/industries/education"},
+    ],
+    "official_references": {
+        "title": "Official SAP Documentation",
+        "links": [
+            {
+                "label": "SAP S/4HANA Cloud",
+                "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD",
+            },
+            {
+                "label": "SAP S/4HANA",
+                "url": "https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE",
+            },
+        ],
+    },
+}
+
 
 def enrich_page_context(path_key: str, page_data: Dict[str, Any]) -> Dict[str, Any]:
     """
-    Enriches page_data with rich right-rail future developments, image cards,
-    compliance standards, and telemetry. Ensures no page has empty right space.
+    Returns page_data without injecting unsubstantiated roadmap claims,
+    invented outcome metrics, or unverified telemetry/certification badges.
+    For /solutions/sap, attaches a restrained, factual contextual sidebar
+    grounded in existing page content and official SAP documentation.
     """
-    clean_path = path_key.rstrip("/") if path_key != "/" else "/"
-    
-    enrichment = DOMAIN_ENRICHMENTS.get(clean_path)
-    if not enrichment:
-        for prefix, data in DOMAIN_ENRICHMENTS.items():
-            if clean_path.startswith(prefix) and len(prefix) > 1:
-                enrichment = data
-                break
-                
-    if not enrichment:
-        enrichment = build_default_enrichment(clean_path, page_data)
-        
     enriched = dict(page_data)
-    if "future_developments" not in enriched:
-        enriched["future_developments"] = enrichment.get("future_developments")
-        
-    if enriched.get("future_developments") and "developments" in enriched["future_developments"]:
-        color_map = {
-            "#1F81C2": "status-deploying",
-            "#69B531": "status-pilot",
-            "#C59B27": "status-roadmap",
-            "#0B2545": "status-colab"
-        }
-        for item in enriched["future_developments"]["developments"]:
-            if "status_class" not in item:
-                item["status_class"] = color_map.get(item.get("badge_color"), "status-deploying")
-                
-    if "rail_image_cards" not in enriched:
-        enriched["rail_image_cards"] = enrichment.get("rail_image_cards")
-    if "compliance_standards" not in enriched:
-        enriched["compliance_standards"] = enrichment.get("compliance_standards")
-    if "telemetry_metrics" not in enriched:
-        enriched["telemetry_metrics"] = enrichment.get("telemetry_metrics")
-        
+    enriched.setdefault("future_developments", None)
+    enriched.setdefault("rail_image_cards", None)
+    enriched.setdefault("compliance_standards", None)
+    enriched.setdefault("telemetry_metrics", None)
+    if path_key == "/solutions/sap":
+        enriched["contextual_sidebar"] = SAP_CONTEXTUAL_SIDEBAR
+    else:
+        enriched.setdefault("contextual_sidebar", None)
     return enriched
