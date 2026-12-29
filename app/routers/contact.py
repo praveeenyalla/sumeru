@@ -64,7 +64,11 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
     db.refresh(inquiry)
 
     ref_id = f"SUM-{datetime.date.today().year}-{inquiry.id:04d}"
-    recipient = (s_map.get("admin_email") or "").strip() or "HR@sumerutechnologies.com"
+    recipient = (
+        (s_map.get("public_contact_email") or "").strip()
+        or (s_map.get("admin_email") or "").strip()
+        or "HR@sumerutechnologies.com"
+    )
     emailed, _ = send_inquiry_email(
         to_email=recipient,
         reference_id=ref_id,

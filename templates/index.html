@@ -1197,7 +1197,8 @@
         <div style="display: flex; flex-direction: column; gap: 20px;">
           <div style="background: #F8FAFC; border: 1px solid #E2E8F0; padding: 18px 22px; border-radius: 8px;">
             <strong style="color: #0B2545; font-size: 0.9375rem; display: block; margin-bottom: 4px;">Direct USA Inquiries</strong>
-            <span style="font-size: 0.875rem; color: #475569;">Call <a href="tel:+13318889060" style="color: #1F81C2; font-weight: 700;">+1 331 888 9060</a> or email <a href="mailto:HR@sumerutechnologies.com" style="color: #1F81C2;">HR@sumerutechnologies.com</a></span>
+            {% set _hr_email = site_settings.public_contact_email if site_settings and site_settings.public_contact_email else 'HR@sumerutechnologies.com' %}
+            <span style="font-size: 0.875rem; color: #475569;">Call <a href="tel:+13318889060" style="color: #1F81C2; font-weight: 700;">+1 331 888 9060</a> or email <a href="mailto:{{ _hr_email }}" style="color: #1F81C2;">{{ _hr_email }}</a></span>
           </div>
           <div style="background: #F8FAFC; border: 1px solid #E2E8F0; padding: 18px 22px; border-radius: 8px;">
             <strong style="color: #0B2545; font-size: 0.9375rem; display: block; margin-bottom: 4px;">Response SLA</strong>

@@ -1203,6 +1203,7 @@ async def admin_contacts_form_settings(
     contact_form_button: str = Form(...),
     contact_service_options: str = Form(...),
     contact_sla_note: str = Form(""),
+    public_contact_email: str = Form(""),
     csrf_token: str = Form(...),
     db: Session = Depends(get_db),
 ):
@@ -1217,6 +1218,10 @@ async def admin_contacts_form_settings(
     button_lbl = contact_form_button.strip()
     if not heading or not button_lbl:
         return _redirect("/admin/contacts", error="Form heading and button label are required.")
+
+    clean_hr_email = public_contact_email.strip()
+    if clean_hr_email and not EMAIL_RE.fullmatch(clean_hr_email):
+        return _redirect("/admin/contacts", error="Enter a valid HR / Contact Email address.")
 
     seen = set()
     opts = []
@@ -1234,6 +1239,8 @@ async def admin_contacts_form_settings(
     _set_setting(db, "contact_form_button", button_lbl[:60])
     _set_setting(db, "contact_service_options", "\n".join(opts)[:1000])
     _set_setting(db, "contact_sla_note", contact_sla_note.strip()[:300])
+    if clean_hr_email:
+        _set_setting(db, "public_contact_email", clean_hr_email[:255])
     _log_audit(db, admin.username, "contact_form.update", request, target="contact_form_definition")
     return _redirect("/admin/contacts", notice="Contact form definition updated.")
 
@@ -1251,7 +1258,7 @@ async def admin_contacts_form_settings_reset(
     if not _is_administrator(admin):
         return _redirect("/admin/contacts", error="Only Administrators can reset contact form definitions.")
 
-    for key in ["contact_form_heading", "contact_form_button", "contact_service_options", "contact_sla_note"]:
+    for key in ["contact_form_heading", "contact_form_button", "contact_service_options", "contact_sla_note", "public_contact_email"]:
         row = db.query(SiteSetting).filter(SiteSetting.key == key).first()
         if row:
             db.delete(row)
@@ -1678,6 +1685,7 @@ async def admin_settings_save(
     site_url: str = Form("https://sumerutechnologies.com"),
     home_url: str = Form("https://sumerutechnologies.com"),
     admin_email: str = Form("HR@sumerutechnologies.com"),
+    public_contact_email: str = Form(""),
     membership_open: str = Form("false"),
     default_user_role: str = Form("Editor"),
     require_password_otp: str = Form("true"),
@@ -1706,6 +1714,9 @@ async def admin_settings_save(
     clean_admin_email = admin_email.strip()
     if not EMAIL_RE.fullmatch(clean_admin_email):
         return _redirect("/admin/settings", error="Enter a valid Administration Email address.")
+    clean_hr_email = public_contact_email.strip() or clean_admin_email
+    if not EMAIL_RE.fullmatch(clean_hr_email):
+        return _redirect("/admin/settings", error="Enter a valid HR / Contact Email address.")
     if default_user_role not in ALLOWED_ROLES:
         return _redirect("/admin/settings", error="Invalid default user role.")
     if site_language not in ALLOWED_LANG_CODES:
@@ -1725,6 +1736,7 @@ async def admin_settings_save(
         "site_url": site_url.strip()[:250],
         "home_url": home_url.strip()[:250],
         "admin_email": clean_admin_email[:255],
+        "public_contact_email": clean_hr_email[:255],
         "membership_open": "true" if membership_open == "true" else "false",
         "default_user_role": default_user_role,
         "require_password_otp": "true" if require_password_otp == "true" else "false",

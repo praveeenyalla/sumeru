@@ -754,7 +754,8 @@
           {% else %}
           <div class="sap-jobs-empty">
             <h3>No open positions are currently posted</h3>
-            <p>As an official SAP partner, Sumeru Technologies prepares for upcoming SAP and enterprise consulting requirements. Check back here for future openings, or share your profile with <a href="mailto:HR@sumerutechnologies.com">HR@sumerutechnologies.com</a>.</p>
+            {% set _hr_email = site_settings.public_contact_email if site_settings and site_settings.public_contact_email else 'HR@sumerutechnologies.com' %}
+            <p>As an official SAP partner, Sumeru Technologies prepares for upcoming SAP and enterprise consulting requirements. Check back here for future openings, or share your profile with <a href="mailto:{{ _hr_email }}">{{ _hr_email }}</a>.</p>
           </div>
           {% endif %}
         </section>

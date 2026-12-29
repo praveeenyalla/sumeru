@@ -74,14 +74,19 @@
         <div class="field-help">Used as fallback destination for admin password-change OTP emails.</div>
       </div>
       <div>
+        <label class="field-label" for="public_contact_email">HR / Contact Inquiry Email *</label>
+        <input type="email" id="public_contact_email" name="public_contact_email" class="input" required value="{{ settings.public_contact_email }}"/>
+        <div class="field-help">Displayed on the site footer, contact &amp; careers pages, and receives all contact form inquiries.</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
         <label class="field-label" for="default_user_role">New User Default Role</label>
         <select id="default_user_role" name="default_user_role" class="input">
           <option value="Editor" {{ 'selected' if settings.default_user_role == 'Editor' else '' }}>Editor</option>
           <option value="Administrator" {{ 'selected' if settings.default_user_role == 'Administrator' else '' }}>Administrator</option>
         </select>
       </div>
-    </div>
-    <div class="grid-2" style="margin-bottom:0;">
       <div>
         <label class="field-label" for="membership_open">Membership</label>
         <select id="membership_open" name="membership_open" class="input">
@@ -89,6 +94,8 @@
           <option value="true" {{ 'selected' if settings.membership_open == 'true' else '' }}>Recorded as Open (No public self-signup route enabled)</option>
         </select>
       </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
       <div>
         <label class="field-label" for="require_password_otp">Admin Password Change Email OTP</label>
         <select id="require_password_otp" name="require_password_otp" class="input">

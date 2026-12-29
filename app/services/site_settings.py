@@ -18,6 +18,7 @@ DEFAULT_SETTINGS: dict[str, str] = {
     "site_url": "https://sumerutechnologies.com",
     "home_url": "https://sumerutechnologies.com",
     "admin_email": "HR@sumerutechnologies.com",
+    "public_contact_email": "HR@sumerutechnologies.com",
     "membership_open": "false",
     "default_user_role": "Editor",
     "default_theme": "light",

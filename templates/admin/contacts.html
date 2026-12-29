@@ -26,6 +26,9 @@
     </div>
     <label class="field-label" for="contact_service_options">Service Dropdown Options (one per line)</label>
     <textarea id="contact_service_options" name="contact_service_options" rows="4" class="input" required>{{ settings.contact_service_options }}</textarea>
+    <label class="field-label" for="public_contact_email">HR / Inquiry Recipient Email *</label>
+    <input type="email" id="public_contact_email" name="public_contact_email" class="input" required value="{{ settings.public_contact_email }}"/>
+    <div class="field-help">Updates the HR email shown across the site (footer, contact, careers) and receives all inquiry emails.</div>
     <label class="field-label" for="contact_sla_note">Response SLA Note</label>
     <input type="text" id="contact_sla_note" name="contact_sla_note" class="input" value="{{ settings.contact_sla_note }}"/>
     <button type="submit" class="btn btn-primary">Save Form Definition</button>

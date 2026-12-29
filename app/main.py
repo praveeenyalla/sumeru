@@ -63,7 +63,13 @@ async def add_security_headers(request: Request, call_next):
 @app.middleware("http")
 async def under_construction_middleware(request: Request, call_next):
     path = request.url.path
-    if not (path.startswith("/admin") or path.startswith("/static") or path.startswith("/api") or path == "/favicon.ico"):
+    if not (
+        path == "/healthz"
+        or path == "/favicon.ico"
+        or path.startswith("/admin")
+        or path.startswith("/static")
+        or path.startswith("/api")
+    ):
         from app.database import SessionLocal
         from app.models.db_models import SiteSetting
         db = SessionLocal()
