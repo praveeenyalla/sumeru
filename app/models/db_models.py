@@ -179,3 +179,31 @@ class PageOverride(Base):
     overview = Column(Text, nullable=True)
     updated_by = Column(String(64), nullable=False, default="admin")
     updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class EmailRecipient(Base):
+    """Managed list of recipient email addresses for inquiry reports and admin notifications."""
+    __tablename__ = "email_recipients"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    label = Column(String(120), nullable=False, default="Representative")
+    purpose = Column(String(40), nullable=False, default="inquiries")  # inquiries | otp | both
+    is_active = Column(Boolean, default=True, nullable=False)
+    added_by = Column(String(64), nullable=False, default="admin")
+    created_at = Column(DateTime, default=utc_now)
+
+
+class EmailDispatchLog(Base):
+    """Audit log of every outbound email attempt (never stores plaintext OTPs or passwords)."""
+    __tablename__ = "email_dispatch_logs"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    kind = Column(String(32), nullable=False, index=True)  # inquiry | otp | test
+    reference_id = Column(String(64), nullable=True, index=True)
+    recipient = Column(String(255), nullable=False, index=True)
+    subject = Column(String(255), nullable=False)
+    provider = Column(String(32), nullable=False, default="none")  # resend | smtp | none
+    success = Column(Boolean, default=False, nullable=False)
+    error_detail = Column(String(300), nullable=True)
+    created_at = Column(DateTime, default=utc_now)

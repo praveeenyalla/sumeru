@@ -9,6 +9,10 @@ services:
     envVars:
       - key: SUMERU_ADMIN_SECRET
         generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM
+        sync: false
       - key: SUMERU_SMTP_HOST
         sync: false
       - key: SUMERU_SMTP_PORT

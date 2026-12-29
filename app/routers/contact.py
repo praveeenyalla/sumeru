@@ -6,8 +6,8 @@ from typing import Optional
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models.db_models import ContactInquiry
-from app.services.email_otp import send_inquiry_email
+from app.models.db_models import ContactInquiry, EmailDispatchLog, EmailRecipient
+from app.services.email_otp import send_inquiry_email_detailed
 from app.services.site_settings import get_site_settings
 
 router = APIRouter(prefix="/contact", tags=["Contact Inquiries"])
@@ -26,6 +26,8 @@ class ContactInquiryResponse(BaseModel):
     message: str
     received_at: str
     email_notified: bool = False
+    recipients_count: int = 0
+    sent_count: int = 0
 
 @router.post("/submit", response_model=ContactInquiryResponse)
 async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_db)):
@@ -64,22 +66,53 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
     db.refresh(inquiry)
 
     ref_id = f"SUM-{datetime.date.today().year}-{inquiry.id:04d}"
-    recipient = (
+    primary_recipient = (
         (s_map.get("public_contact_email") or "").strip()
         or (s_map.get("admin_email") or "").strip()
         or "HR@sumerutechnologies.com"
     )
-    emailed, _ = send_inquiry_email(
-        to_email=recipient,
-        reference_id=ref_id,
-        full_name=req.full_name.strip(),
-        company=req.company.strip(),
-        business_email=str(req.business_email).strip().lower(),
-        phone=req.phone.strip() if req.phone else None,
-        service_interested_in=raw_service,
-        message=req.message.strip(),
-        site_title=s_map.get("site_title", "Sumeru Technologies LLC"),
+    extra_rows = (
+        db.query(EmailRecipient)
+        .filter(
+            EmailRecipient.is_active == True,
+            EmailRecipient.purpose.in_(("inquiries", "both")),
+        )
+        .all()
     )
+    recipients: list[str] = []
+    seen_lower: set[str] = set()
+    for addr in [primary_recipient] + [r.email.strip() for r in extra_rows]:
+        if addr and addr.lower() not in seen_lower:
+            seen_lower.add(addr.lower())
+            recipients.append(addr)
+
+    site_title = s_map.get("site_title", "Sumeru Technologies LLC")
+    subject = f"[{ref_id}] New Inquiry from {req.full_name.strip()} ({req.company.strip()}) — {raw_service}"
+    sent_count = 0
+    for recipient in recipients:
+        ok, provider, detail = send_inquiry_email_detailed(
+            to_email=recipient,
+            reference_id=ref_id,
+            full_name=req.full_name.strip(),
+            company=req.company.strip(),
+            business_email=str(req.business_email).strip().lower(),
+            phone=req.phone.strip() if req.phone else None,
+            service_interested_in=raw_service,
+            message=req.message.strip(),
+            site_title=site_title,
+        )
+        if ok:
+            sent_count += 1
+        db.add(EmailDispatchLog(
+            kind="inquiry",
+            reference_id=ref_id,
+            recipient=recipient[:255],
+            subject=subject[:255],
+            provider=provider[:32],
+            success=ok,
+            error_detail=(None if ok else (detail or "")[:300]),
+        ))
+    db.commit()
 
     sla_note = s_map.get("contact_sla_note", "").strip()
     resp_msg = f"Thank you for contacting Sumeru Technologies. {sla_note}" if sla_note else (
@@ -91,5 +124,7 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
         reference_id=ref_id,
         message=resp_msg,
         received_at=now_utc.isoformat(),
-        email_notified=emailed,
+        email_notified=sent_count > 0,
+        recipients_count=len(recipients),
+        sent_count=sent_count,
     )

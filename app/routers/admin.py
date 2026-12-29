@@ -29,13 +29,15 @@ from app.models.db_models import (
     AdminUserProfile,
     AdvisoryRequest,
     ContactInquiry,
+    EmailDispatchLog,
+    EmailRecipient,
     JobListing,
     PageOverride,
     SiteSetting,
     utc_now,
 )
 from app.services.corporate_content import PAGES_DATA
-from app.services.email_otp import get_smtp_status, send_otp_email
+from app.services.email_otp import get_smtp_status, send_email_detailed, send_otp_email
 from app.services.site_settings import (
     DATE_FORMAT_MAP,
     LANGUAGE_CHOICES,
@@ -1165,8 +1167,21 @@ async def admin_contacts(request: Request, db: Session = Depends(get_db)):
 
     inquiries = db.query(ContactInquiry).order_by(ContactInquiry.created_at.desc()).all()
     advisories = db.query(AdvisoryRequest).order_by(AdvisoryRequest.created_at.desc()).all()
+    dispatch_logs = (
+        db.query(EmailDispatchLog)
+        .filter(EmailDispatchLog.kind == "inquiry")
+        .order_by(EmailDispatchLog.created_at.desc())
+        .limit(60)
+        .all()
+    )
+    recipients = db.query(EmailRecipient).order_by(EmailRecipient.id.asc()).all()
     ctx = _common_ctx(request, db, admin, "contacts")
-    ctx.update({"inquiries": inquiries, "advisories": advisories})
+    ctx.update({
+        "inquiries": inquiries,
+        "advisories": advisories,
+        "dispatch_logs": dispatch_logs,
+        "email_recipients": recipients,
+    })
     return templates.TemplateResponse(request=request, name="admin/contacts.html", context=ctx)
 
 
@@ -1364,6 +1379,50 @@ async def admin_users(
 
     logs = db.query(AdminLoginLog).order_by(AdminLoginLog.created_at.desc()).limit(30).all()
     audits = db.query(AdminAuditLog).order_by(AdminAuditLog.created_at.desc()).limit(30).all()
+
+    # Analytics for SVG Pie Charts & Per-Admin Activity Summary
+    login_ok = db.query(AdminLoginLog).filter(AdminLoginLog.success == True).count()
+    login_fail = db.query(AdminLoginLog).filter(AdminLoginLog.success == False).count()
+    login_total = login_ok + login_fail
+    login_stats = {
+        "success": login_ok,
+        "failed": login_fail,
+        "total": login_total,
+        "success_pct": round((login_ok / login_total) * 100, 1) if login_total else 0,
+        "failed_pct": round((login_fail / login_total) * 100, 1) if login_total else 0,
+    }
+
+    email_ok = db.query(EmailDispatchLog).filter(EmailDispatchLog.success == True).count()
+    email_fail = db.query(EmailDispatchLog).filter(EmailDispatchLog.success == False).count()
+    email_total = email_ok + email_fail
+    email_stats = {
+        "sent": email_ok,
+        "failed": email_fail,
+        "total": email_total,
+        "sent_pct": round((email_ok / email_total) * 100, 1) if email_total else 0,
+        "failed_pct": round((email_fail / email_total) * 100, 1) if email_total else 0,
+    }
+
+    all_login_rows = db.query(AdminLoginLog).all()
+    all_audit_rows = db.query(AdminAuditLog).all()
+    per_admin_stats = []
+    for u in visible_users:
+        uname = u["username"]
+        ok_cnt = sum(1 for r in all_login_rows if r.username_attempted == uname and r.success)
+        fail_cnt = sum(1 for r in all_login_rows if r.username_attempted == uname and not r.success)
+        act_cnt = sum(1 for r in all_audit_rows if r.actor == uname)
+        maint_cnt = sum(1 for r in all_audit_rows if r.actor == uname and r.action == "maintenance.toggle")
+        per_admin_stats.append({
+            "username": uname,
+            "role": u["role"],
+            "logins_ok": ok_cnt,
+            "logins_fail": fail_cnt,
+            "actions": act_cnt,
+            "maintenance_toggles": maint_cnt,
+        })
+
+    dispatch_logs = db.query(EmailDispatchLog).order_by(EmailDispatchLog.created_at.desc()).limit(40).all()
+
     ctx = _common_ctx(request, db, admin, "users")
     ctx.update({
         "users": filtered_users,
@@ -1376,6 +1435,10 @@ async def admin_users(
         "default_user_role": s_map.get("default_user_role", "Editor"),
         "logs": logs if _is_administrator(admin) else [],
         "audits": audits if _is_administrator(admin) else [],
+        "login_stats": login_stats,
+        "email_stats": email_stats,
+        "per_admin_stats": per_admin_stats,
+        "dispatch_logs": dispatch_logs if _is_administrator(admin) else [],
     })
     return templates.TemplateResponse(request=request, name="admin/users.html", context=ctx)
 
@@ -1532,8 +1595,19 @@ async def admin_request_password_otp(
 
     code = f"{secrets.randbelow(1_000_000):06d}"
     sent, message = send_otp_email(dest_email, code, target.username, s_map.get("site_title", "Sumeru Technologies LLC"))
+    provider = str(get_smtp_status().get("active_provider", "none"))
+    db.add(EmailDispatchLog(
+        kind="otp",
+        reference_id=f"OTP-{target.username}",
+        recipient=dest_email[:255],
+        subject=f"Admin Password Change OTP ({target.username})",
+        provider=provider[:32],
+        success=sent,
+        error_detail=(None if sent else (message or "")[:300]),
+    ))
+    db.commit()
     if not sent:
-        _log_audit(db, admin.username, "otp.request.failed", request, target=target.username, details="SMTP send failed")
+        _log_audit(db, admin.username, "otp.request.failed", request, target=target.username, details="Email delivery failed")
         return _redirect("/admin/users", error=message)
 
     # Invalidate older unused OTPs for this target
@@ -1654,6 +1728,8 @@ async def admin_settings_page(request: Request, db: Session = Depends(get_db)):
         for fmt, py_fmt in TIME_FORMAT_MAP.items()
     ]
 
+    recipients = db.query(EmailRecipient).order_by(EmailRecipient.id.asc()).all()
+    dispatch_logs = db.query(EmailDispatchLog).order_by(EmailDispatchLog.created_at.desc()).limit(25).all()
     ctx = _common_ctx(request, db, admin, "settings")
     ctx.update({
         "languages": LANGUAGE_CHOICES,
@@ -1662,6 +1738,8 @@ async def admin_settings_page(request: Request, db: Session = Depends(get_db)):
         "time_previews": time_previews,
         "media_images": images,
         "smtp_status": get_smtp_status(),
+        "email_recipients": recipients,
+        "dispatch_logs": dispatch_logs,
         "current_preview": format_dt(now_utc, s_map, include_time=True),
     })
     return templates.TemplateResponse(request=request, name="admin/settings.html", context=ctx)
@@ -1751,6 +1829,141 @@ async def admin_settings_save(
 
     _log_audit(db, admin.username, "settings.update", request, target="general_settings", details=f"tz={site_timezone}, lang={site_language}, otp={updates['require_password_otp']}")
     return _redirect("/admin/settings", notice="General settings saved.")
+
+
+@router.post("/settings/recipients/add")
+async def admin_add_email_recipient(
+    request: Request,
+    email: str = Form(...),
+    label: str = Form("Representative"),
+    purpose: str = Form("inquiries"),
+    csrf_token: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    admin = get_current_admin(request, db)
+    if not admin:
+        return RedirectResponse(url="/admin/login", status_code=303)
+    _require_csrf(request, csrf_token)
+    if not _is_administrator(admin):
+        return _redirect("/admin/settings", error="Only Administrators can manage email recipients.")
+
+    clean_email = email.strip()
+    if not EMAIL_RE.fullmatch(clean_email):
+        return _redirect("/admin/settings", error="Enter a valid email address.")
+    if purpose not in {"inquiries", "otp", "both"}:
+        purpose = "inquiries"
+    if db.query(EmailRecipient).filter(EmailRecipient.email == clean_email).first():
+        return _redirect("/admin/settings", error=f"'{clean_email}' is already in the recipient list.")
+
+    db.add(EmailRecipient(
+        email=clean_email[:255],
+        label=(label.strip() or "Representative")[:120],
+        purpose=purpose,
+        is_active=True,
+        added_by=admin.username,
+    ))
+    db.commit()
+    _log_audit(db, admin.username, "recipient.add", request, target=clean_email, details=f"purpose={purpose}")
+    return _redirect("/admin/settings", notice=f"Added recipient '{clean_email}'.")
+
+
+@router.post("/settings/recipients/{rid}/toggle")
+async def admin_toggle_email_recipient(
+    rid: int,
+    request: Request,
+    csrf_token: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    admin = get_current_admin(request, db)
+    if not admin:
+        return RedirectResponse(url="/admin/login", status_code=303)
+    _require_csrf(request, csrf_token)
+    if not _is_administrator(admin):
+        return _redirect("/admin/settings", error="Only Administrators can manage email recipients.")
+    rec = db.query(EmailRecipient).filter(EmailRecipient.id == rid).first()
+    if rec:
+        rec.is_active = not rec.is_active
+        db.commit()
+        _log_audit(db, admin.username, "recipient.toggle", request, target=rec.email, details=f"active={rec.is_active}")
+    return _redirect("/admin/settings", notice="Recipient status updated.")
+
+
+@router.post("/settings/recipients/{rid}/delete")
+async def admin_delete_email_recipient(
+    rid: int,
+    request: Request,
+    csrf_token: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    admin = get_current_admin(request, db)
+    if not admin:
+        return RedirectResponse(url="/admin/login", status_code=303)
+    _require_csrf(request, csrf_token)
+    if not _is_administrator(admin):
+        return _redirect("/admin/settings", error="Only Administrators can manage email recipients.")
+    rec = db.query(EmailRecipient).filter(EmailRecipient.id == rid).first()
+    if rec:
+        addr = rec.email
+        db.delete(rec)
+        db.commit()
+        _log_audit(db, admin.username, "recipient.delete", request, target=addr)
+    return _redirect("/admin/settings", notice="Recipient removed.")
+
+
+@router.post("/settings/test-email")
+async def admin_send_test_email(
+    request: Request,
+    test_to_email: str = Form(...),
+    csrf_token: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    admin = get_current_admin(request, db)
+    if not admin:
+        return RedirectResponse(url="/admin/login", status_code=303)
+    _require_csrf(request, csrf_token)
+    if not _is_administrator(admin):
+        return _redirect("/admin/settings", error="Only Administrators can send test emails.")
+
+    target_email = test_to_email.strip()
+    if not EMAIL_RE.fullmatch(target_email):
+        return _redirect("/admin/settings", error="Enter a valid recipient email for the test.")
+
+    s_map = get_settings_map(db)
+    site_title = s_map.get("site_title", "Sumeru Technologies LLC")
+    subj = f"{site_title}: Email Delivery Test"
+    active_prov = get_smtp_status().get("active_provider")
+    ok, provider, detail = send_email_detailed(
+        to_email=target_email,
+        subject=subj,
+        body=f"This is a test email from {site_title} Admin Console via provider '{active_prov}'."
+    )
+    db.add(EmailDispatchLog(
+        kind="test",
+        reference_id="TEST",
+        recipient=target_email[:255],
+        subject=subj[:255],
+        provider=provider[:32],
+        success=ok,
+        error_detail=(None if ok else (detail or "")[:300]),
+    ))
+    db.commit()
+    _log_audit(db, admin.username, "email.test", request, target=target_email, details=f"provider={provider}, ok={ok}")
+    if ok:
+        return _redirect("/admin/settings", notice=f"Test email delivered to {target_email} via {provider}.")
+    return _redirect("/admin/settings", error=f"Test email failed: {detail}")
+
+
+@router.get("/maintenance-preview", response_class=HTMLResponse)
+async def admin_maintenance_preview(request: Request, db: Session = Depends(get_db)):
+    admin = get_current_admin(request, db)
+    if not admin:
+        return RedirectResponse(url="/admin/login", status_code=303)
+    s_map = get_settings_map(db)
+    return templates.TemplateResponse(
+        request=request,
+        name="admin/maintenance.html",
+        context={"message": s_map.get("maintenance_message", "Scheduled maintenance in progress.")},
+    )
 
 
 # ---------------- TOOLS & BACKUPS ----------------

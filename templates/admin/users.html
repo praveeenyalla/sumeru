@@ -5,7 +5,70 @@
 <div class="page-head">
   <div>
     <h1>Users &amp; Security</h1>
-    <p>WordPress-style user directory with search, role filters, bulk controls, password generator, and email OTP verification. Password hashes are never exposed.</p>
+    <p>WordPress-style user directory with login/email analytics, search, role filters, bulk controls, password generator, and email OTP verification. Password hashes are never exposed.</p>
+  </div>
+</div>
+
+<!-- Security & Email Analytics Pie Charts -->
+<div class="grid-2">
+  <div class="card" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+    <svg width="116" height="116" viewBox="0 0 36 36" role="img" aria-label="Login attempts pie chart">
+      <circle cx="18" cy="18" r="15.915" fill="none" stroke="#FEE2E2" stroke-width="5"></circle>
+      {% if login_stats.total > 0 %}
+      <circle cx="18" cy="18" r="15.915" fill="none" stroke="#16A34A" stroke-width="5"
+        stroke-dasharray="{{ login_stats.success_pct }} {{ 100 - login_stats.success_pct }}"
+        stroke-dashoffset="25"></circle>
+      {% endif %}
+      <text x="18" y="19.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1d2327">{{ login_stats.total }}</text>
+    </svg>
+    <div style="flex:1;min-width:160px;">
+      <h2 style="margin-bottom:8px;">Login Attempts</h2>
+      <div style="font-size:0.86rem;line-height:1.8;">
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#16A34A;margin-right:6px;"></span><strong>{{ login_stats.success }}</strong> Successful ({{ login_stats.success_pct }}%)</div>
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#EF4444;margin-right:6px;"></span><strong>{{ login_stats.failed }}</strong> Failed ({{ login_stats.failed_pct }}%)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;">
+    <svg width="116" height="116" viewBox="0 0 36 36" role="img" aria-label="Email delivery pie chart">
+      <circle cx="18" cy="18" r="15.915" fill="none" stroke="#FEE2E2" stroke-width="5"></circle>
+      {% if email_stats.total > 0 %}
+      <circle cx="18" cy="18" r="15.915" fill="none" stroke="#2271b1" stroke-width="5"
+        stroke-dasharray="{{ email_stats.sent_pct }} {{ 100 - email_stats.sent_pct }}"
+        stroke-dashoffset="25"></circle>
+      {% endif %}
+      <text x="18" y="19.5" text-anchor="middle" font-size="6.5" font-weight="800" fill="#1d2327">{{ email_stats.total }}</text>
+    </svg>
+    <div style="flex:1;min-width:160px;">
+      <h2 style="margin-bottom:8px;">Query &amp; OTP Emails</h2>
+      <div style="font-size:0.86rem;line-height:1.8;">
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#2271b1;margin-right:6px;"></span><strong>{{ email_stats.sent }}</strong> Sent ({{ email_stats.sent_pct }}%)</div>
+        <div><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#EF4444;margin-right:6px;"></span><strong>{{ email_stats.failed }}</strong> Failed ({{ email_stats.failed_pct }}%)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Per-Admin Activity Summary -->
+<div class="card">
+  <h2>Per-Admin Login &amp; Activity Summary</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Admin</th><th>Role</th><th>Successful Logins</th><th>Failed Attempts</th><th>Total Actions</th><th>Site Maintenance Toggles</th></tr></thead>
+      <tbody>
+        {% for s in per_admin_stats %}
+        <tr>
+          <td><strong>{{ s.username }}</strong></td>
+          <td><span class="badge {{ 'badge-ok' if s.role == 'Administrator' else 'badge-slate' }}">{{ s.role }}</span></td>
+          <td><strong>{{ s.logins_ok }}</strong></td>
+          <td>{{ s.logins_fail }}</td>
+          <td>{{ s.actions }}</td>
+          <td>{{ s.maintenance_toggles }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </div>
 

@@ -41,6 +41,41 @@
 {% endif %}
 
 <div class="card">
+  <h2>
+    <span>Query Email Delivery Reports ({{ dispatch_logs|length }})</span>
+    <a href="/admin/settings#email-recipients" class="btn btn-secondary btn-sm">Manage Recipients</a>
+  </h2>
+  <p class="card-subtitle">
+    Primary HR/Inquiry email: <strong>{{ settings.public_contact_email }}</strong>
+    {% if email_recipients %}
+      &middot; Additional recipients:
+      {% for r in email_recipients if r.is_active and r.purpose in ('inquiries', 'both') %}
+        <span class="badge badge-info">{{ r.label }}: {{ r.email }}</span>
+      {% endfor %}
+    {% endif %}
+  </p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Query Ref</th><th>Sent To</th><th>Provider</th><th>Status</th><th>Details / Error</th><th>Time</th></tr></thead>
+      <tbody>
+        {% for d in dispatch_logs %}
+        <tr>
+          <td><code>{{ d.reference_id or '—' }}</code></td>
+          <td><strong>{{ d.recipient }}</strong></td>
+          <td><span class="badge badge-slate">{{ d.provider }}</span></td>
+          <td><span class="badge {{ 'badge-ok' if d.success else 'badge-err' }}">{{ 'SENT' if d.success else 'FAILED' }}</span></td>
+          <td style="font-size:0.8rem;color:#475569;max-width:300px;word-break:break-word;">{{ d.error_detail or 'Delivered' }}</td>
+          <td style="white-space:nowrap;font-size:0.78rem;">{{ fmt_dt(d.created_at) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" style="color:#64748B;">No inquiry email attempts logged yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
   <h2>Corporate Contact Inquiries ({{ inquiries|length }})</h2>
   <div class="table-wrap">
     <table>

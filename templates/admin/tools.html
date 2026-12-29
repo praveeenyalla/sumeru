@@ -15,12 +15,18 @@
     <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
       Current Status: <strong>{{ 'ENABLED (Visitors see maintenance screen)' if under_construction else 'DISABLED (Site is live)' }}</strong>
     </p>
-    <form method="post" action="/admin/toggle-maintenance" style="margin-bottom:18px;">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
-      <button type="submit" class="btn {{ 'btn-danger' if not under_construction else 'btn-green' }}">
-        {{ 'Enable Under Construction' if not under_construction else 'Disable Under Construction (Go Live)' }}
-      </button>
-    </form>
+    <div style="background:#EFF6FF;border:1px solid #93C5FD;border-left:4px solid #2271b1;color:#1E3A8A;padding:10px 12px;border-radius:6px;font-size:0.82rem;margin-bottom:14px;">
+      <strong>Note:</strong> When you are logged in as Admin, your browser bypasses the maintenance screen on <code>/</code> so you can keep testing. Open an <strong>Incognito window</strong> or click <strong>Preview Maintenance Screen</strong> below to verify what visitors see.
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px;">
+      <form method="post" action="/admin/toggle-maintenance">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+        <button type="submit" class="btn {{ 'btn-danger' if not under_construction else 'btn-green' }}">
+          {{ 'Enable Under Construction' if not under_construction else 'Disable Under Construction (Go Live)' }}
+        </button>
+      </form>
+      <a href="/admin/maintenance-preview" target="_blank" rel="noopener" class="btn btn-secondary">Preview Maintenance Screen &rarr;</a>
+    </div>
     <form method="post" action="/admin/maintenance-message">
       <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
       <label class="field-label" for="maintenance_message">Maintenance Message</label>
