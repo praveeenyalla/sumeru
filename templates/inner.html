@@ -641,7 +641,7 @@
 
         <!-- Contact Form for Contact Page -->
         <div class="contact-form-card" style="margin-top: 36px;">
-          <h3 style="font-size: 1.375rem; font-weight: 800; color: #0B2545; margin-bottom: 20px;">Send Corporate Inquiry
+          <h3 style="font-size: 1.375rem; font-weight: 800; color: #0B2545; margin-bottom: 20px;">{{ site_settings.contact_form_heading if site_settings and site_settings.contact_form_heading else 'Send Corporate Inquiry' }}
           </h3>
           <form id="sumeru-contact-form" novalidate>
             <div class="form-row-2">
@@ -671,13 +671,9 @@
             <div class="form-group">
               <label class="form-label" for="service_interested_in">Service Interested In *</label>
               <select id="service_interested_in" name="service_interested_in" class="form-select" required>
-                <option value="Consulting">Consulting</option>
-                <option value="Enterprise Solutions">Enterprise Solutions</option>
-                <option value="SAP">SAP</option>
-                <option value="Information Management">Information Management</option>
-                <option value="Professional Services">Professional Services</option>
-                <option value="Outsourcing">Outsourcing</option>
-                <option value="Other">Other</option>
+                {% for opt in contact_options %}
+                <option value="{{ opt }}">{{ opt }}</option>
+                {% endfor %}
               </select>
             </div>
             <div class="form-group">
@@ -686,7 +682,7 @@
                 placeholder="Describe your technology requirements, project timeline, or questions..."></textarea>
             </div>
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-              SEND INQUIRY
+              {{ site_settings.contact_form_button if site_settings and site_settings.contact_form_button else 'SEND INQUIRY' }}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <line x1="22" y1="2" x2="11" y2="13"></line>
                 <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
@@ -695,6 +691,73 @@
             <div id="form-feedback" class="form-feedback" role="alert"></div>
           </form>
         </div>
+        {% endif %}
+
+        <!-- Published SAP Partner Updates (Managed in Admin Console) -->
+        {% if path_key == '/solutions/sap' %}
+        <section class="sap-partner-callout" aria-label="Official SAP Partner Status">
+          <div class="sap-partner-callout-badge">OFFICIAL SAP PARTNER &middot; SAP LICENSED</div>
+          <h2>Sumeru Technologies &amp; Official SAP Partnership</h2>
+          <p><strong>Officially partnered with SAP:</strong> Sumeru Technologies LLC holds an active SAP license and operates as an official SAP partner. {{ site_settings.sap_partner_note if site_settings and site_settings.sap_partner_note else 'Sumeru Technologies is an official SAP partner supporting enterprise SAP initiatives and future SAP talent requirements.' }}</p>
+          <div class="sap-live-adapted-grid">
+            <div class="sap-update-item">
+              <h3>SUM&rsquo;AI&rsquo;RU Private AI for SAP Landscapes</h3>
+              <p>Adapted from Sumeru&rsquo;s primary site offerings, SUM&rsquo;AI&rsquo;RU supports private AI workflows integrated alongside SAP environments to streamline operations and maintain governance.</p>
+            </div>
+            <div class="sap-update-item">
+              <h3>SAP Cloud ALM, Performance Management &amp; Remote Ops</h3>
+              <p>Supporting transitions from SAP Solution Manager to SAP Cloud ALM, enterprise performance management, storage solutions, and remote administration as part of Sumeru&rsquo;s SAP practice.</p>
+            </div>
+          </div>
+          {% if sap_posts %}
+          <div class="sap-published-updates">
+            {% for sp in sap_posts %}
+            <article class="sap-update-item">
+              <h3>{{ sp.title }}</h3>
+              {% if sp.content %}<p>{{ sp.content }}</p>{% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </section>
+        {% endif %}
+
+        <!-- Dynamic SAP & Enterprise Job Listings (Careers Page) -->
+        {% if path_key == '/careers' %}
+        <section class="sap-jobs-section" id="open-positions" aria-label="Open Positions">
+          <div class="section-tag">SAP &amp; ENTERPRISE OPPORTUNITIES</div>
+          <h2 style="font-size: 1.5rem; color: #0B2545; font-weight: 800; margin-bottom: 10px;">Current Openings</h2>
+          {% if open_jobs %}
+          <div class="sap-jobs-grid">
+            {% for job in open_jobs %}
+            <article class="sap-job-card">
+              <div class="sap-job-card-head">
+                <span class="sap-partner-callout-badge">{{ job.department }}</span>
+                <span class="sap-job-meta">{{ job.employment_type }} &middot; {{ job.location }}</span>
+              </div>
+              <h3>{{ job.title }}</h3>
+              {% if job.sap_focus %}<p class="sap-job-focus"><strong>SAP Focus:</strong> {{ job.sap_focus }}</p>{% endif %}
+              {% if job.summary %}<p>{{ job.summary }}</p>{% endif %}
+              {% if job.requirements %}
+              <ul class="sap-job-reqs">
+                {% for line in job.requirements.splitlines() if line.strip() %}
+                <li>{{ line.strip() }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+              {% if job.apply_contact %}
+              <a href="mailto:{{ job.apply_contact }}?subject={{ job.title | urlencode }}" class="btn btn-primary btn-sm">Apply via Email &rarr;</a>
+              {% endif %}
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="sap-jobs-empty">
+            <h3>No open positions are currently posted</h3>
+            <p>As an official SAP partner, Sumeru Technologies prepares for upcoming SAP and enterprise consulting requirements. Check back here for future openings, or share your profile with <a href="mailto:HR@sumerutechnologies.com">HR@sumerutechnologies.com</a>.</p>
+          </div>
+          {% endif %}
+        </section>
         {% endif %}
 
         <!-- Careers Note if applicable -->

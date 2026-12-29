@@ -1,0 +1,59 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Appearance{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Appearance</h1>
+    <p>Real FastAPI-backed theme, menu CTA, and footer widget settings (with clear boundaries for unsupported WP/Elementor features).</p>
+  </div>
+  <a href="/" target="_blank" rel="noopener" class="btn btn-primary">Preview Live Site &rarr;</a>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Themes, Menus &amp; Widgets (Supported Equivalents)</h2>
+    <form method="post" action="/admin/appearance">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <label class="field-label" for="default_theme">Default Color Scheme (for first-time visitors)</label>
+      <select id="default_theme" name="default_theme" class="input">
+        <option value="light" {{ 'selected' if settings.default_theme == 'light' else '' }}>Light Mode (Default)</option>
+        <option value="dark" {{ 'selected' if settings.default_theme == 'dark' else '' }}>Dark Mode</option>
+      </select>
+
+      <label class="field-label" for="header_cta_label">Header Menu CTA Button Label</label>
+      <input type="text" id="header_cta_label" name="header_cta_label" class="input" value="{{ settings.header_cta_label }}"/>
+
+      <label class="field-label" for="footer_description">Footer Brand Widget Copy</label>
+      <textarea id="footer_description" name="footer_description" rows="3" class="input">{{ settings.footer_description }}</textarea>
+
+      <label class="field-label" for="sap_partner_note">Official SAP Partner Note</label>
+      <textarea id="sap_partner_note" name="sap_partner_note" rows="3" class="input">{{ settings.sap_partner_note }}</textarea>
+
+      <button type="submit" class="btn btn-primary">Save Appearance</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Supported vs. Unsupported WordPress Features</h2>
+    <div style="display:flex;gap:18px;align-items:center;margin-bottom:16px;padding:12px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;">
+      <img src="{{ site_logo }}" alt="Current site logo" style="height:48px;width:48px;object-fit:contain;border-radius:6px;background:#FFFFFF;padding:4px;border:1px solid #E2E8F0;"/>
+      <div>
+        <div style="font-weight:800;color:#0B2545;">{{ site_title }}</div>
+        <div style="font-size:0.8rem;color:#64748B;">Logo &amp; Favicon configured in <a href="/admin/settings">General Settings</a>.</div>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Feature</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Default Light/Dark Theme</td><td><span class="badge badge-ok">Supported</span></td></tr>
+        <tr><td>Header CTA &amp; Footer Widget Copy</td><td><span class="badge badge-ok">Supported</span></td></tr>
+        <tr><td>Core Page Text &amp; SEO Overrides</td><td><span class="badge badge-ok">Supported</span></td></tr>
+        <tr><td>Elementor Drag-and-Drop Builder</td><td><span class="badge badge-slate">Not Supported (FastAPI)</span></td></tr>
+        <tr><td>PHP Theme / Plugin Marketplace</td><td><span class="badge badge-slate">Not Supported (FastAPI)</span></td></tr>
+        <tr><td>Drag-and-Drop WP Widget Areas</td><td><span class="badge badge-slate">Not Supported (FastAPI)</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

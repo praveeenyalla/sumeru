@@ -1,0 +1,170 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}General Settings{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>General Settings</h1>
+    <p>WordPress-style core site settings persisted in SQLite and applied across the public site and admin.</p>
+  </div>
+  <span class="badge badge-info">Preview: {{ current_preview }}</span>
+</div>
+
+<form method="post" action="/admin/settings">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+
+  <div class="card">
+    <h2>Site Identity &amp; URLs</h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="site_title">Site Title *</label>
+        <input type="text" id="site_title" name="site_title" class="input" required value="{{ settings.site_title }}"/>
+      </div>
+      <div>
+        <label class="field-label" for="site_tagline">Tagline</label>
+        <input type="text" id="site_tagline" name="site_tagline" class="input" value="{{ settings.site_tagline }}"/>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="site_url">Site Address (URL)</label>
+        <input type="text" id="site_url" name="site_url" class="input" value="{{ settings.site_url }}"/>
+      </div>
+      <div>
+        <label class="field-label" for="home_url">Home Address (URL)</label>
+        <input type="text" id="home_url" name="home_url" class="input" value="{{ settings.home_url }}"/>
+      </div>
+    </div>
+    <label class="field-label" for="sap_partner_note">Official SAP Partner Note</label>
+    <textarea id="sap_partner_note" name="sap_partner_note" rows="2" class="input">{{ settings.sap_partner_note }}</textarea>
+  </div>
+
+  <div class="card">
+    <h2>Logo &amp; Site Icon</h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="site_logo">Site Logo Path / URL</label>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+          <img src="{{ settings.site_logo }}" alt="Logo preview" id="logo-preview" style="height:40px;width:40px;object-fit:contain;border:1px solid #E2E8F0;border-radius:8px;padding:4px;background:#F8FAFC;"/>
+          <input type="text" id="site_logo" name="site_logo" class="input" style="margin-bottom:0;" value="{{ settings.site_logo }}" list="media-asset-list"/>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="site_icon">Site Icon (Favicon) Path / URL</label>
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+          <img src="{{ settings.site_icon }}" alt="Icon preview" id="icon-preview" style="height:40px;width:40px;object-fit:contain;border:1px solid #E2E8F0;border-radius:8px;padding:4px;background:#F8FAFC;"/>
+          <input type="text" id="site_icon" name="site_icon" class="input" style="margin-bottom:0;" value="{{ settings.site_icon }}" list="media-asset-list"/>
+        </div>
+      </div>
+    </div>
+    <datalist id="media-asset-list">
+      <option value="/static/images/sumeru/SUMERU_New-mobile.png">Default Sumeru Icon</option>
+      {% for m in media_images %}
+      <option value="{{ m.url }}">{{ m.name }}</option>
+      {% endfor %}
+    </datalist>
+  </div>
+
+  <div class="card">
+    <h2>Administration Email, Membership &amp; Password OTP</h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="admin_email">Administration Email Address *</label>
+        <input type="email" id="admin_email" name="admin_email" class="input" required value="{{ settings.admin_email }}"/>
+        <div class="field-help">Used as fallback destination for admin password-change OTP emails.</div>
+      </div>
+      <div>
+        <label class="field-label" for="default_user_role">New User Default Role</label>
+        <select id="default_user_role" name="default_user_role" class="input">
+          <option value="Editor" {{ 'selected' if settings.default_user_role == 'Editor' else '' }}>Editor</option>
+          <option value="Administrator" {{ 'selected' if settings.default_user_role == 'Administrator' else '' }}>Administrator</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="membership_open">Membership</label>
+        <select id="membership_open" name="membership_open" class="input">
+          <option value="false" {{ 'selected' if settings.membership_open != 'true' else '' }}>Closed (Only Administrators can add accounts — recommended)</option>
+          <option value="true" {{ 'selected' if settings.membership_open == 'true' else '' }}>Recorded as Open (No public self-signup route enabled)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="require_password_otp">Admin Password Change Email OTP</label>
+        <select id="require_password_otp" name="require_password_otp" class="input">
+          <option value="true" {{ 'selected' if settings.require_password_otp == 'true' else '' }}>Required (Enforce 6-digit email OTP)</option>
+          <option value="false" {{ 'selected' if settings.require_password_otp != 'true' else '' }}>Disabled (Current password / Admin only)</option>
+        </select>
+        <div class="field-help">
+          SMTP status:
+          {% if smtp_status.configured %}
+            <strong style="color:#166534;">Configured ({{ smtp_status.host }}:{{ smtp_status.port }})</strong>
+          {% else %}
+            <strong style="color:#B45309;">Not configured</strong> (set <code>SUMERU_SMTP_HOST</code>, <code>SUMERU_SMTP_PORT</code>, <code>SUMERU_SMTP_FROM</code>)
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Localization, Timezone &amp; Date/Time Formats</h2>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="site_language">Site Language</label>
+        <select id="site_language" name="site_language" class="input">
+          {% for code, label in languages %}
+          <option value="{{ code }}" {{ 'selected' if settings.site_language == code else '' }}>{{ label }} ({{ code }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="site_timezone">Timezone</label>
+        <select id="site_timezone" name="site_timezone" class="input">
+          {% for tz in timezones %}
+          <option value="{{ tz }}" {{ 'selected' if settings.site_timezone == tz else '' }}>{{ tz }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="date_format">Date Format</label>
+        <select id="date_format" name="date_format" class="input">
+          {% for fmt, preview in date_previews %}
+          <option value="{{ fmt }}" {{ 'selected' if settings.date_format == fmt else '' }}>{{ fmt }} &mdash; {{ preview }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="time_format">Time Format</label>
+        <select id="time_format" name="time_format" class="input">
+          {% for fmt, preview in time_previews %}
+          <option value="{{ fmt }}" {{ 'selected' if settings.time_format == fmt else '' }}>{{ fmt }} &mdash; {{ preview }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary" style="padding:11px 22px;font-size:0.92rem;">Save Changes</button>
+</form>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  (function () {
+    ['site_logo', 'site_icon'].forEach(function (id) {
+      var input = document.getElementById(id);
+      var img = document.getElementById(id === 'site_logo' ? 'logo-preview' : 'icon-preview');
+      if (!input || !img) return;
+      input.addEventListener('change', function () {
+        var val = (input.value || '').trim();
+        if (val.startsWith('/') || val.startsWith('https://') || val.startsWith('http://')) {
+          img.src = val;
+        }
+      });
+    });
+  })();
+</script>
+{% endblock %}

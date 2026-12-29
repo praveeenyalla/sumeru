@@ -1,38 +1,150 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}Posts & Drafts{% endblock %}
+{% block title %}Posts & Portfolios{% endblock %}
+
 {% block content %}
 <div class="page-head">
-  <h1>Posts, Portfolios &amp; Drafts</h1>
+  <div>
+    <h1>Posts, Portfolios &amp; SAP Content</h1>
+    <p>Create, categorize, tag, search, filter by date/category, and apply bulk actions.</p>
+  </div>
 </div>
-<div class="card" style="margin-bottom:20px;">
-  <h2>Add New Post / Draft</h2>
-  <form method="post" action="/admin/quick-draft" style="display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:start;">
-    <input type="text" name="title" class="input" required placeholder="Title" style="margin-bottom:0;"/>
-    <select name="post_type" class="input" style="margin-bottom:0;">
-      <option value="post">Post</option>
-      <option value="portfolio">Portfolio</option>
-      <option value="page">Page</option>
-    </select>
-    <button type="submit" class="btn btn-primary">Save Draft</button>
+
+<div class="pill-tabs">
+  <a href="/admin/posts?filter_type=all" class="pill-tab {{ 'active' if filter_type == 'all' else '' }}">All</a>
+  <a href="/admin/posts?filter_type=sap" class="pill-tab {{ 'active' if filter_type == 'sap' else '' }}">SAP Partner</a>
+  <a href="/admin/posts?filter_type=post" class="pill-tab {{ 'active' if filter_type == 'post' else '' }}">Posts</a>
+  <a href="/admin/posts?filter_type=portfolio" class="pill-tab {{ 'active' if filter_type == 'portfolio' else '' }}">Portfolios</a>
+  <a href="/admin/posts?filter_type=page" class="pill-tab {{ 'active' if filter_type == 'page' else '' }}">Pages</a>
+</div>
+
+<div class="card">
+  <h2>Add New Content Item</h2>
+  <form method="post" action="/admin/quick-draft">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    <div class="grid-3" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="np-title">Title *</label>
+        <input type="text" id="np-title" name="title" class="input" required placeholder="Title"/>
+      </div>
+      <div>
+        <label class="field-label" for="np-slug">Slug (optional)</label>
+        <input type="text" id="np-slug" name="slug" class="input" placeholder="/solutions/sap-update"/>
+      </div>
+      <div>
+        <label class="field-label" for="np-type">Type</label>
+        <select id="np-type" name="post_type" class="input">
+          <option value="sap" {{ 'selected' if filter_type == 'sap' else '' }}>SAP Partner Content</option>
+          <option value="post" {{ 'selected' if filter_type == 'post' else '' }}>Post</option>
+          <option value="portfolio" {{ 'selected' if filter_type == 'portfolio' else '' }}>Portfolio</option>
+          <option value="page" {{ 'selected' if filter_type == 'page' else '' }}>Page</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="np-cat">Category</label>
+        <input type="text" id="np-cat" name="category" class="input" value="SAP Practice" placeholder="e.g., SAP Practice, Case Study"/>
+      </div>
+      <div>
+        <label class="field-label" for="np-tags">Tags (comma-separated)</label>
+        <input type="text" id="np-tags" name="tags" class="input" placeholder="e.g., sap, clean-core, btp"/>
+      </div>
+    </div>
+    <label class="field-label" for="np-content">Content</label>
+    <textarea id="np-content" name="content" rows="2" class="input" placeholder="Summary or body content..."></textarea>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <select name="status" class="input" style="width:auto;margin-bottom:0;">
+        <option value="draft">Save as Draft</option>
+        <option value="published">Publish</option>
+      </select>
+      <button type="submit" class="btn btn-primary">Save Content</button>
+    </div>
   </form>
 </div>
+
 <div class="card">
-  <table>
-    <thead><tr><th>Title</th><th>Type</th><th>Author</th><th>Status</th><th>Actions</th></tr></thead>
-    <tbody>
-      {% for p in posts %}
-      <tr>
-        <td><strong>{{ p.title }}</strong><br><small style="color:#64748B;">{{ p.slug }}</small></td>
-        <td>{{ p.post_type }}</td>
-        <td>{{ p.author }}</td>
-        <td><span class="badge {{ 'badge-ok' if p.status == 'published' else 'badge-warn' }}">{{ p.status }}</span></td>
-        <td style="display:flex;gap:8px;">
-          <form method="post" action="/admin/posts/{{ p.id }}/toggle"><button class="btn btn-green" type="submit">{{ 'Unpublish' if p.status == 'published' else 'Publish' }}</button></form>
-          <form method="post" action="/admin/posts/{{ p.id }}/delete"><button class="btn btn-danger" type="submit">Delete</button></form>
-        </td>
-      </tr>
+  <!-- Filters & Search -->
+  <form method="get" action="/admin/posts" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+    <input type="hidden" name="filter_type" value="{{ filter_type }}"/>
+    <select name="category" class="input" style="width:auto;margin-bottom:0;" aria-label="Filter by category">
+      <option value="all">All categories</option>
+      {% for cat in categories %}
+      <option value="{{ cat }}" {{ 'selected' if category_filter == cat else '' }}>{{ cat }}</option>
       {% endfor %}
-    </tbody>
-  </table>
+    </select>
+    <select name="month" class="input" style="width:auto;margin-bottom:0;" aria-label="Filter by month">
+      <option value="all">All dates</option>
+      {% for mo in months %}
+      <option value="{{ mo }}" {{ 'selected' if month_filter == mo else '' }}>{{ mo }}</option>
+      {% endfor %}
+    </select>
+    <input type="search" name="q" value="{{ q }}" class="input" style="width:220px;margin-bottom:0;" placeholder="Search title, tags, body..."/>
+    <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+    {% if q or category_filter != 'all' or month_filter != 'all' %}
+    <a href="/admin/posts?filter_type={{ filter_type }}" class="btn btn-secondary btn-sm">Clear</a>
+    {% endif %}
+  </form>
+
+  <form method="post" action="/admin/posts/bulk" id="posts-bulk-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+      <select name="bulk_action" class="input" style="width:auto;margin-bottom:0;" aria-label="Bulk action">
+        <option value="">Bulk actions</option>
+        <option value="publish">Publish selected</option>
+        <option value="draft">Move to Draft</option>
+        <option value="delete">Delete selected</option>
+      </select>
+      <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:32px;"><input type="checkbox" id="select-all-posts" aria-label="Select all posts"/></th>
+            <th>Title</th>
+            <th>Category / Tags</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in posts %}
+          <tr>
+            <td><input type="checkbox" name="post_ids" value="{{ p.id }}" class="post-row-check" aria-label="Select {{ p.title }}"/></td>
+            <td><strong>{{ p.title }}</strong><br><small style="color:#64748B;">{{ p.slug }} &middot; {{ p.author }}</small></td>
+            <td>
+              <span class="badge badge-slate">{{ p.category }}</span>
+              {% if p.tags %}<br><small style="color:#64748B;">{{ p.tags }}</small>{% endif %}
+            </td>
+            <td><span class="badge {{ 'badge-info' if p.post_type == 'sap' else 'badge-slate' }}">{{ p.post_type }}</span></td>
+            <td><span class="badge {{ 'badge-ok' if p.status == 'published' else 'badge-warn' }}">{{ p.status }}</span></td>
+            <td style="white-space:nowrap;font-size:0.78rem;">{{ fmt_dt(p.updated_at, false) }}</td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <a href="/admin/posts/{{ p.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" style="color:#64748B;">No content items match your filter.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </form>
 </div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  (function () {
+    var sa = document.getElementById('select-all-posts');
+    if (sa) sa.addEventListener('change', function () {
+      document.querySelectorAll('.post-row-check').forEach(function (cb) { cb.checked = sa.checked; });
+    });
+  })();
+</script>
 {% endblock %}

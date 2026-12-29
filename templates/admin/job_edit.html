@@ -1,0 +1,64 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Edit Job Listing{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Edit Job Listing</h1>
+    <p>Update details and visibility for this role.</p>
+  </div>
+  <a href="/admin/jobs" class="btn btn-secondary">&larr; Back to Jobs</a>
+</div>
+
+<div class="card">
+  <form method="post" action="/admin/jobs/{{ job.id }}/edit">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    <div class="grid-3" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="title">Role Title *</label>
+        <input type="text" id="title" name="title" class="input" required value="{{ job.title }}"/>
+      </div>
+      <div>
+        <label class="field-label" for="department">Department / Practice</label>
+        <input type="text" id="department" name="department" class="input" value="{{ job.department }}"/>
+      </div>
+      <div>
+        <label class="field-label" for="sap_focus">SAP Module / Focus Area</label>
+        <input type="text" id="sap_focus" name="sap_focus" class="input" value="{{ job.sap_focus or '' }}"/>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="location">Location</label>
+        <input type="text" id="location" name="location" class="input" value="{{ job.location }}"/>
+      </div>
+      <div>
+        <label class="field-label" for="employment_type">Employment Type</label>
+        <select id="employment_type" name="employment_type" class="input">
+          {% for t in emp_types %}
+          <option value="{{ t }}" {{ 'selected' if job.employment_type == t else '' }}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="status">Listing Status</label>
+        <select id="status" name="status" class="input">
+          <option value="draft" {{ 'selected' if job.status == 'draft' else '' }}>Draft (Hidden)</option>
+          <option value="open" {{ 'selected' if job.status == 'open' else '' }}>Open (Visible on /careers)</option>
+          <option value="closed" {{ 'selected' if job.status == 'closed' else '' }}>Closed (Hidden)</option>
+        </select>
+      </div>
+    </div>
+    <label class="field-label" for="summary">Role Summary</label>
+    <textarea id="summary" name="summary" rows="3" class="input">{{ job.summary or '' }}</textarea>
+    <label class="field-label" for="requirements">Key Requirements</label>
+    <textarea id="requirements" name="requirements" rows="5" class="input">{{ job.requirements or '' }}</textarea>
+    <label class="field-label" for="apply_contact">Application Email / Contact</label>
+    <input type="text" id="apply_contact" name="apply_contact" class="input" value="{{ job.apply_contact or '' }}"/>
+    <div style="display:flex;gap:10px;">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="/admin/jobs" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

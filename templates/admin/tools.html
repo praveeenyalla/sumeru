@@ -1,9 +1,14 @@
 {% extends "admin/base_admin.html" %}
 {% block title %}Tools & Backups{% endblock %}
+
 {% block content %}
 <div class="page-head">
-  <h1>Tools, Maintenance &amp; Backups</h1>
+  <div>
+    <h1>Tools, Maintenance &amp; Backups</h1>
+    <p>Administrator utilities for cache versioning, maintenance mode, and database snapshots.</p>
+  </div>
 </div>
+
 <div class="grid-2">
   <div class="card">
     <h2>Under Construction Mode</h2>
@@ -11,27 +16,31 @@
       Current Status: <strong>{{ 'ENABLED (Visitors see maintenance screen)' if under_construction else 'DISABLED (Site is live)' }}</strong>
     </p>
     <form method="post" action="/admin/toggle-maintenance" style="margin-bottom:18px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
       <button type="submit" class="btn {{ 'btn-danger' if not under_construction else 'btn-green' }}">
         {{ 'Enable Under Construction' if not under_construction else 'Disable Under Construction (Go Live)' }}
       </button>
     </form>
     <form method="post" action="/admin/maintenance-message">
-      <label style="display:block;font-size:0.8rem;font-weight:700;margin-bottom:6px;">Maintenance Message</label>
-      <textarea name="maintenance_message" rows="3" class="input">{{ maintenance_message }}</textarea>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <label class="field-label" for="maintenance_message">Maintenance Message</label>
+      <textarea id="maintenance_message" name="maintenance_message" rows="3" class="input">{{ maintenance_message }}</textarea>
       <button type="submit" class="btn btn-primary">Save Message</button>
     </form>
   </div>
+
   <div class="card">
-    <h2>Cache &amp; Database Backup (UpdraftPlus Equivalent)</h2>
+    <h2>Cache &amp; Database Backup</h2>
     <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
       Current Cache Version: <code>v{{ cache_version }}</code>
     </p>
     <form method="post" action="/admin/delete-cache" style="margin-bottom:16px;">
-      <button type="submit" class="btn btn-primary">Delete Cache Now</button>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <button type="submit" class="btn btn-primary">Purge Cache Version</button>
     </form>
     <hr style="border:none;border-top:1px solid #E2E8F0;margin:18px 0;"/>
     <p style="font-size:0.88rem;color:#475569;margin-bottom:14px;">
-      Download a full snapshot of <code>sumeru_enterprise.db</code> (inquiries, advisories, users, login logs, and posts).
+      Download a local snapshot of <code>sumeru_enterprise.db</code> (inquiries, advisories, settings, content, jobs, users, and audit logs).
     </p>
     <a href="/admin/backup-db" class="btn btn-green">Download SQLite Backup (.db)</a>
   </div>

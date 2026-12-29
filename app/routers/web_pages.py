@@ -9,7 +9,10 @@ from fastapi.templating import Jinja2Templates
 import os
 import datetime
 
+from app.database import SessionLocal
+from app.models.db_models import AdminPost, JobListing, PageOverride
 from app.services.corporate_content import PAGES_DATA, CORPORATE_METADATA
+from app.services.site_settings import get_site_settings
 from app.services.subdomain_enrichment import enrich_page_context
 
 router = APIRouter(include_in_schema=False)
@@ -17,31 +20,94 @@ router = APIRouter(include_in_schema=False)
 templates_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "templates"))
 templates = Jinja2Templates(directory=templates_dir)
 
+
+def _apply_page_override(page_data: dict, override: PageOverride | None) -> dict:
+    if not override:
+        return page_data
+    updated = dict(page_data)
+    if override.meta_title:
+        updated["title"] = override.meta_title
+    if override.meta_description:
+        updated["description"] = override.meta_description
+    if override.headline:
+        updated["headline"] = override.headline
+    if override.subhead:
+        updated["subhead"] = override.subhead
+    if override.overview:
+        updated["overview"] = override.overview
+    return updated
+
+
+def _load_public_context(path_key: str) -> dict:
+    db = SessionLocal()
+    try:
+        s_map = get_site_settings(db)
+        override = db.query(PageOverride).filter(PageOverride.slug == path_key).first()
+        open_jobs = []
+        sap_posts = []
+        if path_key == "/careers":
+            open_jobs = (
+                db.query(JobListing)
+                .filter(JobListing.status == "open")
+                .order_by(JobListing.updated_at.desc())
+                .all()
+            )
+        if path_key == "/solutions/sap":
+            sap_posts = (
+                db.query(AdminPost)
+                .filter(AdminPost.post_type == "sap", AdminPost.status == "published")
+                .order_by(AdminPost.updated_at.desc())
+                .all()
+            )
+        options_raw = s_map.get("contact_service_options", "")
+        contact_options = [line.strip() for line in options_raw.splitlines() if line.strip()] or [
+            "Consulting", "Enterprise Solutions", "SAP", "Information Management",
+            "Professional Services", "Outsourcing", "Other"
+        ]
+        return {
+            "site_settings": s_map,
+            "contact_options": contact_options,
+            "page_override": override,
+            "open_jobs": open_jobs,
+            "sap_posts": sap_posts,
+        }
+    finally:
+        db.close()
+
+
 def render_page(request: Request, path_key: str):
     """Helper to render corporate pages with metadata and enriched sub-domain rail."""
     page_data = dict(PAGES_DATA.get(path_key, {}))
     page_data = enrich_page_context(path_key, page_data)
+    pub = _load_public_context(path_key)
+    page_data = _apply_page_override(page_data, pub.pop("page_override", None))
     return templates.TemplateResponse(
         request=request,
         name="inner.html",
         context={
             "page_data": page_data,
             "current_year": datetime.date.today().year,
-            "corporate_meta": CORPORATE_METADATA
+            "corporate_meta": CORPORATE_METADATA,
+            "path_key": path_key,
+            **pub,
         }
     )
 
 @router.get("/", response_class=HTMLResponse)
 async def serve_home(request: Request):
     """Serve the primary Sumeru Technologies enterprise homepage."""
-    page_data = PAGES_DATA.get("/", {})
+    page_data = dict(PAGES_DATA.get("/", {}))
+    pub = _load_public_context("/")
+    page_data = _apply_page_override(page_data, pub.pop("page_override", None))
     return templates.TemplateResponse(
         request=request,
         name="index.html",
         context={
             "page_data": page_data,
             "current_year": datetime.date.today().year,
-            "corporate_meta": CORPORATE_METADATA
+            "corporate_meta": CORPORATE_METADATA,
+            "path_key": "/",
+            **pub,
         }
     )
 
@@ -199,6 +265,7 @@ async def serve_contact(request: Request):
 async def serve_robots():
     return """User-agent: *
 Allow: /
+Disallow: /admin/
 Sitemap: https://sumerutechnologies.com/sitemap.xml
 """
 

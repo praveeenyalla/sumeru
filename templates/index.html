@@ -5,37 +5,93 @@
 <canvas id="sap-ambient-flow-canvas" class="sap-ambient-flow-canvas" aria-hidden="true"></canvas>
 
 <!-- =======================================================================
-     HERO SECTION (Live Animated SAP Clean Core & Enterprise Architecture)
+     HERO SECTION (Unobstructed Full-Frame Video + Clean Partner Band Below)
      ======================================================================= -->
-<section class="hero-corporate hero-cinematic hero-sap-animated" aria-label="Overview Hero">
-  <!-- Live 60 FPS SAP Clean Core & Mouse Gravitational Architecture Canvas -->
-  <canvas id="hero-sap-canvas" class="hero-sap-canvas" aria-hidden="true"></canvas>
+<section class="hero-corporate hero-has-video hero-video-unobstructed" aria-label="Overview Hero">
+  <!-- Full-frame unobstructed background video (reviewed: Sumeru-Technologies.mp4; muted for autoplay policy, unmutable via Sound toggle) -->
+  <div class="hero-video-stage">
+    <video
+      id="hero-bg-video"
+      class="hero-bg-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="/static/images/content/hero-forest-river-poster.avif"
+      aria-hidden="true"
+      tabindex="-1">
+      <source src="/static/video/Sumeru-Technologies.mp4" type="video/mp4" />
+    </video>
 
-  <!-- Subtle left-side readability gradient -->
-  <div class="hero-cinematic-scrim" aria-hidden="true"></div>
+    <!-- Accessible Background Video Controls: Sound (Unmute/Mute) & Pause/Play -->
+    <div class="hero-video-controls" role="group" aria-label="Background video controls">
+      <button
+        type="button"
+        id="hero-sound-toggle"
+        class="hero-video-toggle"
+        aria-pressed="false"
+        aria-label="Unmute background video"
+        title="Unmute original supplied audio (note: voiceover was flagged unrelated to slides)">
+        <span class="hero-sound-toggle-icon" aria-hidden="true">&#128263;</span>
+        <span class="hero-sound-toggle-label">Unmute</span>
+      </button>
+      <button
+        type="button"
+        id="hero-video-toggle"
+        class="hero-video-toggle"
+        aria-pressed="false"
+        aria-label="Pause background video">
+        <span class="hero-video-toggle-icon" aria-hidden="true">&#10074;&#10074;</span>
+        <span class="hero-video-toggle-label">Pause</span>
+      </button>
+    </div>
+  </div>
 
-  <div class="sumeru-container hero-text-layer">
-    <div class="hero-grid" style="grid-template-columns: 1fr; max-width: 640px;">
-      <div class="hero-content" style="max-width: 100%;">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-dot"></span>
-          <span>SUMERU TECHNOLOGIES &middot; EST. 1994</span>
+  <!-- Clean Partner & CTA Band immediately below the video so zero slide captions are covered -->
+  <div class="hero-partner-band">
+    <div class="sumeru-container">
+      <div class="hero-partner-band-inner">
+        <div class="hero-partner-band-copy">
+          <h1 class="hero-eyebrow hero-eyebrow-heading">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            <span>SUMERU TECHNOLOGIES &middot; OFFICIAL SAP PARTNER &middot; EST. 1994</span>
+          </h1>
+          <p class="hero-supporting">
+            Enterprise consulting, systems integration, SAP Clean Core, and SUM&rsquo;AI&rsquo;RU private AI for organizations modernizing critical systems.
+          </p>
         </div>
-
-        <h1 class="hero-headline">
-          Technology that<br/>moves business<br/><span class="accent">forward.</span>
-        </h1>
-
-        <p class="hero-supporting">
-          Enterprise consulting, systems integration, SAP Clean Core, and sovereign AI for organizations modernizing critical systems.
-        </p>
-
-        <div class="hero-actions">
+        <div class="hero-actions hero-partner-band-actions">
           <a href="/#services-overview" class="btn btn-header-green">
             Explore practices
           </a>
-          <a href="/#contact" class="btn btn-hero-glass">Schedule advisory</a>
+          <a href="/#contact" class="btn btn-secondary">Schedule advisory</a>
+          <a href="/#featured-videos" class="hero-watch-link hero-watch-link-band">Watch both videos &darr;</a>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     OFFICIAL SAP PARTNER & LICENSE HIGHLIGHT
+     ======================================================================= -->
+<section class="section-sap-partner-banner" id="sap-partner" aria-labelledby="sap-partner-heading">
+  <div class="sumeru-container">
+    <div class="sap-partner-banner-card">
+      <div class="sap-partner-banner-logo-wrap">
+        <img src="/static/images/partners/sap.svg" alt="SAP Logo" class="sap-partner-banner-logo" width="120" height="60" loading="lazy" />
+      </div>
+      <div class="sap-partner-banner-body">
+        <div class="sap-partner-banner-badge">OFFICIAL SAP PARTNER &middot; SAP LICENSED</div>
+        <h2 id="sap-partner-heading">Officially Partnered with SAP</h2>
+        <p>
+          Sumeru Technologies LLC is an <strong>official SAP partner</strong> holding an active SAP license to support enterprise SAP consulting, S/4HANA modernization, Clean Core, BTP integration, Cloud ALM, and future SAP talent requirements.
+        </p>
+      </div>
+      <div class="sap-partner-banner-actions">
+        <a href="/solutions/sap" class="btn btn-primary btn-sm">Explore SAP Practice &rarr;</a>
+        <a href="/careers" class="btn btn-secondary btn-sm">SAP Careers</a>
       </div>
     </div>
   </div>
@@ -658,19 +714,31 @@
 
       <div class="featured-cap-items">
         <div class="cap-item-box">
-          <h5>SAP Practice &amp; Clean Core</h5>
+          <div class="cap-item-head">
+            <img src="/static/images/content/sap-clean-core.svg" alt="" width="52" height="38" class="cap-item-thumb" loading="lazy" aria-hidden="true" />
+            <h5>SAP Practice &amp; Clean Core</h5>
+          </div>
           <p>Decoupled extension architecture on SAP BTP ensuring seamless upgrade paths and zero technical debt.</p>
         </div>
         <div class="cap-item-box">
-          <h5>Master Data Management</h5>
+          <div class="cap-item-head">
+            <img src="/static/images/content/sap-rise-cloud.svg" alt="" width="52" height="38" class="cap-item-thumb" loading="lazy" aria-hidden="true" />
+            <h5>Master Data Management</h5>
+          </div>
           <p>Adaptive data warehousing in partnership with Kalido and Informatica for unified reporting.</p>
         </div>
         <div class="cap-item-box">
-          <h5>Information Security</h5>
+          <div class="cap-item-head">
+            <img src="/static/images/content/sap-ai-alm.svg" alt="" width="52" height="38" class="cap-item-thumb" loading="lazy" aria-hidden="true" />
+            <h5>Information Security</h5>
+          </div>
           <p>Multi-layered enterprise perimeter governance, IAM, and data loss prevention.</p>
         </div>
         <div class="cap-item-box">
-          <h5>Systems Integration</h5>
+          <div class="cap-item-head">
+            <img src="/static/images/content/sap-btp-integration.svg" alt="" width="52" height="38" class="cap-item-thumb" loading="lazy" aria-hidden="true" />
+            <h5>Systems Integration</h5>
+          </div>
           <p>Eliminating data silos across hybrid cloud, on-premise ERP, and operational transactional engines.</p>
         </div>
       </div>
@@ -825,8 +893,11 @@
     </div>
 
     <div style="margin-bottom: 36px;">
-      <div class="section-tag">OUR CREDO</div>
-      <h2 class="section-title">Built on Four Foundations of Enterprise Trust</h2>
+      <div class="section-tag">OUR CREDO &middot; THE 3 I&rsquo;S</div>
+      <h2 class="section-title">Built on Intelligence, Innovation &amp; Integrity</h2>
+      <p class="section-desc" style="margin-top: 8px;">
+        Reflecting Sumeru Technologies&rsquo; quality standard, our SAP and enterprise delivery is anchored in the <strong>3 i&rsquo;s</strong> &mdash; Intelligence, Innovation, and Integrity &mdash; paired with continuous improvement.
+      </p>
     </div>
 
     <div class="quality-pillars-grid">
@@ -944,6 +1015,58 @@
         </div>
         <a href="/resources" style="font-weight: 700; color: #004A7F; font-size: 0.875rem;">Read Article &rarr;</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================================
+     FEATURED VIDEOS (Official SAP Partner & Sumeru Technologies)
+     ======================================================================= -->
+<section class="section-video-showcase" id="featured-videos" aria-labelledby="featured-videos-heading">
+  <div class="sumeru-container">
+    <div style="text-align: center; max-width: 740px; margin: 0 auto;">
+      <div class="section-tag">OFFICIAL SAP PARTNER &middot; MEDIA</div>
+      <h2 class="section-title" id="featured-videos-heading">Sumeru Technologies &amp; SAP Partnership Videos</h2>
+      <p class="section-desc" style="margin: 0 auto;">
+        {{ site_settings.sap_partner_note if site_settings and site_settings.sap_partner_note else 'Sumeru Technologies is an official SAP partner supporting enterprise SAP initiatives and future SAP talent requirements.' }}
+      </p>
+      <p class="video-audio-note" role="note">
+        <strong>Audio Note:</strong> Both videos are presented muted by default because the embedded voiceover tracks do not match the slide content and are pending audio review. Original files have been preserved unchanged.
+      </p>
+    </div>
+
+    <div class="video-showcase-grid">
+      <figure class="video-card">
+        <div class="video-frame-wrap">
+          <video controls muted preload="metadata" playsinline aria-label="Sumeru Technologies official SAP partner overview video (muted by default pending audio review)">
+            <source src="/static/video/Sumeru-SAP-LinkedIn.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+            <a href="/static/video/Sumeru-SAP-LinkedIn.mp4">Download the Sumeru SAP Partner video (MP4)</a>.
+          </video>
+        </div>
+        <figcaption class="video-card-caption">
+          <span class="video-card-tag">SAP PARTNER &middot; MUTED</span>
+          <h3>Sumeru &amp; SAP Partnership</h3>
+          <p>Overview of Sumeru Technologies as an official SAP partner supporting enterprise SAP modernization.</p>
+          <a href="/solutions/sap" class="service-explore-link">Explore SAP Practice &rarr;</a>
+        </figcaption>
+      </figure>
+
+      <figure class="video-card">
+        <div class="video-frame-wrap">
+          <video controls muted preload="metadata" playsinline aria-label="Sumeru Technologies company overview video (muted by default pending audio review)">
+            <source src="/static/video/Sumeru-Technologies.mp4" type="video/mp4" />
+            Your browser does not support HTML5 video.
+            <a href="/static/video/Sumeru-Technologies.mp4">Download the Sumeru Technologies video (MP4)</a>.
+          </video>
+        </div>
+        <figcaption class="video-card-caption">
+          <span class="video-card-tag">COMPANY OVERVIEW &middot; MUTED</span>
+          <h3>Sumeru Technologies</h3>
+          <p>Enterprise consulting, systems integration, information management, and global delivery since 1994.</p>
+          <a href="/about" class="service-explore-link">About Sumeru &rarr;</a>
+        </figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -1078,14 +1201,14 @@
           </div>
           <div style="background: #F8FAFC; border: 1px solid #E2E8F0; padding: 18px 22px; border-radius: 8px;">
             <strong style="color: #0B2545; font-size: 0.9375rem; display: block; margin-bottom: 4px;">Response SLA</strong>
-            <span style="font-size: 0.875rem; color: #475569;">Enterprise inquiries are acknowledged and routed to an assigned practice director within 1 business day.</span>
+            <span style="font-size: 0.875rem; color: #475569;">{{ site_settings.contact_sla_note if site_settings and site_settings.contact_sla_note else 'Enterprise inquiries are acknowledged and routed to an assigned practice director within 1 business day.' }}</span>
           </div>
         </div>
       </div>
 
       <!-- Right contact form -->
       <div class="contact-form-card">
-        <h3 style="font-size: 1.375rem; font-weight: 800; color: #0B2545; margin-bottom: 20px;">Send Corporate Inquiry</h3>
+        <h3 style="font-size: 1.375rem; font-weight: 800; color: #0B2545; margin-bottom: 20px;">{{ site_settings.contact_form_heading if site_settings and site_settings.contact_form_heading else 'Send Corporate Inquiry' }}</h3>
         
         <form id="sumeru-contact-form" novalidate>
           
@@ -1114,13 +1237,9 @@
           <div class="form-group">
             <label class="form-label" for="service_interested_in">Service Interested In *</label>
             <select id="service_interested_in" name="service_interested_in" class="form-select" required>
-              <option value="Consulting">Consulting</option>
-              <option value="Enterprise Solutions">Enterprise Solutions</option>
-              <option value="SAP">SAP</option>
-              <option value="Information Management">Information Management</option>
-              <option value="Professional Services">Professional Services</option>
-              <option value="Outsourcing">Outsourcing</option>
-              <option value="Other">Other</option>
+              {% for opt in contact_options %}
+              <option value="{{ opt }}">{{ opt }}</option>
+              {% endfor %}
             </select>
           </div>
 
@@ -1130,7 +1249,7 @@
           </div>
 
           <button type="submit" class="btn btn-primary" style="width: 100%;">
-            SEND INQUIRY
+            {{ site_settings.contact_form_button if site_settings and site_settings.contact_form_button else 'SEND INQUIRY' }}
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
           </button>
 
@@ -1142,4 +1261,95 @@
   </div>
 </section>
 
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  (function () {
+    var video = document.getElementById('hero-bg-video');
+    var playBtn = document.getElementById('hero-video-toggle');
+    var soundBtn = document.getElementById('hero-sound-toggle');
+    if (!video || !playBtn) return;
+
+    var playIcon = playBtn.querySelector('.hero-video-toggle-icon');
+    var playLabel = playBtn.querySelector('.hero-video-toggle-label');
+    var soundIcon = soundBtn ? soundBtn.querySelector('.hero-sound-toggle-icon') : null;
+    var soundLabel = soundBtn ? soundBtn.querySelector('.hero-sound-toggle-label') : null;
+    var mq = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function syncPlayUI(paused) {
+      playBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      playBtn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      if (playIcon) playIcon.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+      if (playLabel) playLabel.textContent = paused ? 'Play' : 'Pause';
+    }
+
+    function syncSoundUI(unmuted) {
+      if (!soundBtn) return;
+      soundBtn.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+      soundBtn.setAttribute('aria-label', unmuted ? 'Mute background video' : 'Unmute background video');
+      if (soundIcon) soundIcon.innerHTML = unmuted ? '&#128266;' : '&#128263;';
+      if (soundLabel) soundLabel.textContent = unmuted ? 'Mute' : 'Unmute';
+    }
+
+    function applyReducedMotion(prefersReduced) {
+      if (prefersReduced) {
+        video.pause();
+        video.muted = true;
+        syncPlayUI(true);
+        syncSoundUI(false);
+      } else {
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () { syncPlayUI(true); });
+        }
+        syncPlayUI(video.paused);
+        syncSoundUI(!video.muted);
+      }
+    }
+
+    if (mq) {
+      applyReducedMotion(mq.matches);
+      if (mq.addEventListener) {
+        mq.addEventListener('change', function (e) { applyReducedMotion(e.matches); });
+      }
+    } else {
+      syncPlayUI(video.paused);
+      syncSoundUI(!video.muted);
+    }
+
+    playBtn.addEventListener('click', function () {
+      if (video.paused) {
+        var p = video.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () { syncPlayUI(false); }).catch(function () { syncPlayUI(true); });
+        } else {
+          syncPlayUI(false);
+        }
+      } else {
+        video.pause();
+        syncPlayUI(true);
+      }
+    });
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function () {
+        if (video.muted) {
+          video.muted = false;
+          video.volume = 1.0;
+          if (video.paused) {
+            var p = video.play();
+            if (p && typeof p.then === 'function') {
+              p.then(function () { syncPlayUI(false); }).catch(function () {});
+            }
+          }
+          syncSoundUI(true);
+        } else {
+          video.muted = true;
+          syncSoundUI(false);
+        }
+      });
+    }
+  })();
+</script>
 {% endblock %}

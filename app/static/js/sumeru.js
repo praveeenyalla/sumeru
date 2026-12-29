@@ -20,6 +20,7 @@ function onReducedMotionChange(callback) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  initThemeToggle();
   initStickyHeader();
   initMobileMenu();
   init4DApproach();
@@ -35,6 +36,40 @@ document.addEventListener('DOMContentLoaded', () => {
   initArchitectureTree();
   initGlobalNetworkGlobe();
 });
+
+/**
+ * 0. Persistent Accessible Dark / Light Theme Toggle
+ * Persists user preference in localStorage ('sumeru-theme') and notifies
+ * live canvases via 'sumeru-theme-change' event.
+ */
+function initThemeToggle() {
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+
+  const applyTheme = (theme, persist = false) => {
+    const isDark = theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('title', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    if (persist) {
+      try {
+        localStorage.setItem('sumeru-theme', isDark ? 'dark' : 'light');
+      } catch (e) {
+        // Ignore storage errors (private browsing, etc.)
+      }
+    }
+    window.dispatchEvent(new CustomEvent('sumeru-theme-change', { detail: { theme: isDark ? 'dark' : 'light' } }));
+  };
+
+  const initial = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(initial, false);
+
+  btn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    applyTheme(current === 'dark' ? 'light' : 'dark', true);
+  });
+}
 
 /**
  * 1. Sticky Header Behavior
@@ -1588,7 +1623,9 @@ function initGlobalNetworkGlobe() {
         pitch += (targetPitch - pitch) * 0.06;
         if (Math.abs(diffY) < 0.01) targetYaw = null;
       } else if (!reduced) {
-        yaw += 0.0022;
+        // Decrement yaw so the front Earth surface rotates smoothly to the LEFT
+        // while keeping WebGL texture and 2D geographic markers/arcs anchored.
+        yaw -= 0.0022;
       }
     }
 
@@ -1606,6 +1643,14 @@ function initGlobalNetworkGlobe() {
 
     // 2. Render 2D Great-Circle Data Links, Packets & 3D Branch Badges
     ctx.clearRect(0, 0, w, h);
+
+    // Exact sphere-limb occlusion: hide points behind the opaque Earth sphere
+    const isArcVisible = (p) => {
+      if (p.z >= 0) return true;
+      const dx = (p.x - cx) / R;
+      const dy = (p.y - cy) / R;
+      return (dx * dx + dy * dy) > 1.0;
+    };
 
     LINKS.forEach(([iA, iB], linkIdx) => {
       const a = BRANCHES[iA];
@@ -1628,7 +1673,7 @@ function initGlobalNetworkGlobe() {
       ctx.beginPath();
       let drawing = false;
       pts.forEach((p) => {
-        if (p.z > -0.1) {
+        if (isArcVisible(p)) {
           if (!drawing) { ctx.moveTo(p.x, p.y); drawing = true; }
           else ctx.lineTo(p.x, p.y);
         } else {
@@ -1646,7 +1691,7 @@ function initGlobalNetworkGlobe() {
           const u = dir === 0 ? phase : 1 - phase;
           const idx = Math.min(steps - 1, Math.floor(u * steps));
           const p = pts[idx];
-          if (p && p.z > -0.05) {
+          if (p && isArcVisible(p)) {
             ctx.beginPath();
             ctx.arc(p.x, p.y, isHighlighted ? 5 : 3.5, 0, Math.PI * 2);
             ctx.fillStyle = dir === 0 ? '#5AA127' : '#1F81C2';
@@ -1661,7 +1706,8 @@ function initGlobalNetworkGlobe() {
 
     BRANCHES.forEach((b, idx) => {
       const p = project(b.lat, b.lon, cx, cy, R, 1.01);
-      if (p.z < -0.08) return;
+      // Strict front-hemisphere occlusion for surface markers and badges
+      if (p.z < 0.02) return;
 
       const isActive = idx === activeBranchIdx;
       const pulse = reduced ? 0 : (t * 1.4 + idx * 0.4) % 1;
@@ -1682,8 +1728,11 @@ function initGlobalNetworkGlobe() {
 
       const badgeX = p.x + (b.badgeDx || 14);
       const badgeY = p.y + (b.badgeDy || -16);
-      ctx.fillStyle = isActive ? 'rgba(255, 255, 255, 0.96)' : 'rgba(248, 252, 255, 0.92)';
-      ctx.strokeStyle = isActive ? '#5AA127' : 'rgba(31, 129, 194, 0.55)';
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      ctx.fillStyle = isActive
+        ? (isDark ? 'rgba(15, 34, 58, 0.96)' : 'rgba(255, 255, 255, 0.96)')
+        : (isDark ? 'rgba(11, 25, 44, 0.90)' : 'rgba(248, 252, 255, 0.92)');
+      ctx.strokeStyle = isActive ? '#69B531' : (isDark ? 'rgba(88, 180, 242, 0.65)' : 'rgba(31, 129, 194, 0.55)');
       ctx.lineWidth = 1.4;
       ctx.beginPath();
       ctx.roundRect(badgeX, badgeY, 138, 28, 8);
@@ -1694,7 +1743,7 @@ function initGlobalNetworkGlobe() {
         ctx.drawImage(logoImg, badgeX + 6, badgeY + 5, 18, 18);
       }
 
-      ctx.fillStyle = '#0B2545';
+      ctx.fillStyle = isDark ? '#F1F5F9' : '#0B2545';
       ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
       ctx.fillText(b.label, badgeX + 28, badgeY + 18);
     });
@@ -1799,6 +1848,12 @@ function initHeroSapCanvas() {
       render(performance.now());
     } else if (isVisible && !document.hidden) {
       rafId = requestAnimationFrame(render);
+    }
+  });
+
+  window.addEventListener('sumeru-theme-change', () => {
+    if (window.innerWidth > 960) {
+      render(performance.now());
     }
   });
 
@@ -1960,7 +2015,7 @@ function initHeroSapCanvas() {
 
     ctx.beginPath();
     ctx.arc(hubX, hubY, hubR, 0, Math.PI * 2);
-    ctx.fillStyle = '#0B2545';
+    ctx.fillStyle = document.documentElement.getAttribute('data-theme') === 'dark' ? '#102A49' : '#0B2545';
     ctx.fill();
     ctx.strokeStyle = '#69B531';
     ctx.lineWidth = 3.5;

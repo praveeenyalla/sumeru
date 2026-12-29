@@ -90,9 +90,92 @@ class AdminPost(Base):
     id = Column(Integer, primary_key=True, index=True, autoincrement=True)
     title = Column(String(255), nullable=False)
     slug = Column(String(255), nullable=False, index=True)
-    post_type = Column(String(32), nullable=False, default="post")  # post | page | portfolio
+    post_type = Column(String(32), nullable=False, default="post")  # post | page | portfolio | sap
     status = Column(String(32), nullable=False, default="draft")    # draft | published
     content = Column(Text, nullable=True)
     author = Column(String(64), nullable=False, default="admin")
     created_at = Column(DateTime, default=utc_now)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class JobListing(Base):
+    """Future SAP and enterprise job openings (empty until real roles are added)."""
+    __tablename__ = "job_listings"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    title = Column(String(255), nullable=False)
+    department = Column(String(120), nullable=False, default="SAP Practice")
+    sap_focus = Column(String(160), nullable=True)
+    location = Column(String(160), nullable=False, default="Warrenville, IL / Hybrid")
+    employment_type = Column(String(64), nullable=False, default="Full-time")
+    summary = Column(Text, nullable=True)
+    requirements = Column(Text, nullable=True)
+    apply_contact = Column(String(255), nullable=True)
+    status = Column(String(32), nullable=False, default="draft")  # draft | open | closed
+    author = Column(String(64), nullable=False, default="admin")
+    created_at = Column(DateTime, default=utc_now)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class AdminAuditLog(Base):
+    """Security-relevant administrative action log (never stores passwords or hashes)."""
+    __tablename__ = "admin_audit_logs"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    actor = Column(String(64), nullable=False, index=True)
+    action = Column(String(100), nullable=False, index=True)
+    target = Column(String(160), nullable=True)
+    ip_address = Column(String(64), nullable=True)
+    details = Column(String(300), nullable=True)
+    created_at = Column(DateTime, default=utc_now)
+
+
+class AdminUserProfile(Base):
+    """Optional extended metadata for AdminUser without altering existing table schema."""
+    __tablename__ = "admin_user_profiles"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    user_id = Column(Integer, unique=True, index=True, nullable=False)
+    email = Column(String(255), nullable=True)
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class AdminPasswordOTP(Base):
+    """Hashed one-time password records for admin password-change verification."""
+    __tablename__ = "admin_password_otps"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    requested_by_id = Column(Integer, nullable=False, index=True)
+    target_user_id = Column(Integer, nullable=False, index=True)
+    destination_email = Column(String(255), nullable=False)
+    code_hash = Column(String(128), nullable=False)
+    attempts = Column(Integer, default=0, nullable=False)
+    used = Column(Boolean, default=False, nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, default=utc_now)
+
+
+class AdminPostMeta(Base):
+    """Optional categories and tags for AdminPost without altering existing schema."""
+    __tablename__ = "admin_post_meta"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    post_id = Column(Integer, unique=True, index=True, nullable=False)
+    category = Column(String(100), nullable=False, default="Uncategorized")
+    tags = Column(String(300), nullable=True, default="")
+    updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)
+
+
+class PageOverride(Base):
+    """Safe, DB-backed content overrides for core corporate routes."""
+    __tablename__ = "page_overrides"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    slug = Column(String(160), unique=True, index=True, nullable=False)
+    meta_title = Column(String(255), nullable=True)
+    meta_description = Column(String(400), nullable=True)
+    headline = Column(String(255), nullable=True)
+    subhead = Column(Text, nullable=True)
+    overview = Column(Text, nullable=True)
+    updated_by = Column(String(64), nullable=False, default="admin")
     updated_at = Column(DateTime, default=utc_now, onupdate=utc_now)

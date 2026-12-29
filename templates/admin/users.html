@@ -1,55 +1,326 @@
 {% extends "admin/base_admin.html" %}
-{% block title %}Users & Login Audit{% endblock %}
+{% block title %}Users & Security{% endblock %}
+
 {% block content %}
 <div class="page-head">
-  <h1>Users &amp; Login Detection</h1>
+  <div>
+    <h1>Users &amp; Security</h1>
+    <p>WordPress-style user directory with search, role filters, bulk controls, password generator, and email OTP verification. Password hashes are never exposed.</p>
+  </div>
 </div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+    <div class="pill-tabs" style="margin-bottom:0;">
+      <a href="/admin/users?role_filter=all&q={{ q|urlencode }}" class="pill-tab {{ 'active' if role_filter == 'all' else '' }}">All ({{ role_counts.all }})</a>
+      <a href="/admin/users?role_filter=Administrator&q={{ q|urlencode }}" class="pill-tab {{ 'active' if role_filter == 'Administrator' else '' }}">Administrator ({{ role_counts.Administrator }})</a>
+      <a href="/admin/users?role_filter=Editor&q={{ q|urlencode }}" class="pill-tab {{ 'active' if role_filter == 'Editor' else '' }}">Editor ({{ role_counts.Editor }})</a>
+    </div>
+    <form method="get" action="/admin/users" style="display:flex;gap:8px;align-items:center;">
+      <input type="hidden" name="role_filter" value="{{ role_filter }}"/>
+      <input type="search" name="q" value="{{ q }}" class="input" style="margin-bottom:0;width:230px;" placeholder="Search users or email..."/>
+      <button type="submit" class="btn btn-secondary btn-sm">Search Users</button>
+      {% if q %}<a href="/admin/users?role_filter={{ role_filter }}" class="btn btn-secondary btn-sm">Clear</a>{% endif %}
+    </form>
+  </div>
+
+  <form method="post" action="/admin/users/bulk">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    {% if is_administrator %}
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+      <select name="bulk_action" class="input" style="width:auto;margin-bottom:0;" aria-label="Bulk action">
+        <option value="">Bulk actions</option>
+        <option value="activate">Activate selected</option>
+        <option value="deactivate">Deactivate selected</option>
+        <option value="role_editor">Change role to Editor</option>
+        <option value="role_admin">Change role to Administrator</option>
+      </select>
+      <button type="submit" class="btn btn-secondary btn-sm">Apply</button>
+      <small style="color:#64748B;">Self-lockout and self-demotion are blocked automatically.</small>
+    </div>
+    {% endif %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            {% if is_administrator %}<th style="width:32px;"><input type="checkbox" id="select-all-users" aria-label="Select all users"/></th>{% endif %}
+            <th>Username</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Last Login ({{ settings.site_timezone }})</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            {% if is_administrator %}<td><input type="checkbox" name="user_ids" value="{{ u.id }}" class="user-row-check" aria-label="Select {{ u.username }}"/></td>{% endif %}
+            <td><strong>{{ u.username }}</strong>{% if u.id == admin.id %} <span class="badge badge-info">You</span>{% endif %}</td>
+            <td>{{ u.display_name }}</td>
+            <td style="font-size:0.82rem;color:#475569;">{{ u.email }}</td>
+            <td><span class="badge {{ 'badge-ok' if u.role == 'Administrator' else 'badge-slate' }}">{{ u.role }}</span></td>
+            <td><span class="badge {{ 'badge-ok' if u.is_active else 'badge-err' }}">{{ 'Active' if u.is_active else 'Disabled' }}</span></td>
+            <td style="white-space:nowrap;font-size:0.8rem;">{{ fmt_dt(u.last_login_at) if u.last_login_at else 'Never' }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" style="color:#64748B;">No users match your search/filter.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </form>
+</div>
+
 <div class="grid-2">
+  <!-- Secure Password Change with Email OTP -->
   <div class="card">
-    <h2>Admin Users</h2>
+    <h2>Change Password {% if require_password_otp %}<span class="badge badge-info">Email OTP Required</span>{% endif %}</h2>
+
+    {% if require_password_otp and not smtp_status.configured %}
+    <div class="alert-error" style="font-size:0.8rem;margin-bottom:14px;">
+      <strong>SMTP Not Configured:</strong> Email OTP delivery requires <code>SUMERU_SMTP_HOST</code>, <code>SUMERU_SMTP_PORT</code>, and <code>SUMERU_SMTP_FROM</code> (plus optional SMTP credentials). No email can be sent until configured.
+    </div>
+    {% elif require_password_otp %}
+    <div class="notice" style="font-size:0.8rem;margin-bottom:14px;">
+      SMTP ready via <code>{{ smtp_status.host }}:{{ smtp_status.port }}</code>. Request a 6-digit OTP below before submitting.
+    </div>
+    {% endif %}
+
+    {% if require_password_otp %}
+    <form method="post" action="/admin/users/request-otp" style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;padding:10px 12px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <select name="target_user_id" class="input" style="margin-bottom:0;flex:1;min-width:160px;" aria-label="Account for OTP">
+        {% for u in all_target_users %}
+        <option value="{{ u.id }}">{{ u.username }} &rarr; {{ u.email }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-secondary btn-sm">Send Email OTP</button>
+    </form>
+    {% endif %}
+
+    <form method="post" action="/admin/users/change-password" id="change-pw-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <label class="field-label" for="target_user_id">Account</label>
+      <select id="target_user_id" name="target_user_id" class="input">
+        {% for u in all_target_users %}
+        <option value="{{ u.id }}" data-is-self="{{ 'true' if u.id == admin.id else 'false' }}">{{ u.username }} ({{ u.role }}){% if u.id == admin.id %} — Your Account{% endif %}</option>
+        {% endfor %}
+      </select>
+
+      <div id="current-pw-wrap">
+        <label class="field-label" for="current_password">Current Password</label>
+        <input type="password" id="current_password" name="current_password" class="input" autocomplete="current-password" placeholder="Required when changing your own password"/>
+      </div>
+
+      {% if require_password_otp %}
+      <label class="field-label" for="otp_code">Email OTP Code (6 digits)</label>
+      <input type="text" id="otp_code" name="otp_code" class="input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit emailed verification code"/>
+      {% endif %}
+
+      <label class="field-label" for="new_password">New Password</label>
+      <div style="display:flex;gap:8px;margin-bottom:8px;">
+        <input type="password" id="new_password" name="new_password" class="input" required minlength="12" autocomplete="new-password" style="margin-bottom:0;" placeholder="Enter or generate a strong password"/>
+        <button type="button" class="btn btn-secondary" id="toggle-new-pw">Show</button>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-green btn-sm" id="gen-pw-btn">Generate Strong Password</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="copy-pw-btn">Copy</button>
+        <span id="pw-strength-label" style="font-size:0.76rem;font-weight:700;color:#64748B;"></span>
+      </div>
+
+      <label class="field-label" for="confirm_password">Confirm New Password</label>
+      <input type="password" id="confirm_password" name="confirm_password" class="input" required minlength="12" autocomplete="new-password" placeholder="Re-enter new password"/>
+
+      <button type="submit" class="btn btn-primary">Update Password</button>
+    </form>
+  </div>
+
+  {% if is_administrator %}
+  <!-- Add New User -->
+  <div class="card">
+    <h2>Add New User</h2>
+    <p class="card-subtitle">Default role from General Settings: <strong>{{ default_user_role }}</strong>.</p>
+    <form method="post" action="/admin/users/create">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+      <label class="field-label" for="new_username">Username *</label>
+      <input type="text" id="new_username" name="username" class="input" required pattern="[a-zA-Z0-9._-]{3,64}" placeholder="e.g., sap_editor"/>
+      <label class="field-label" for="new_display_name">Display Name *</label>
+      <input type="text" id="new_display_name" name="display_name" class="input" required placeholder="e.g., SAP Content Editor"/>
+      <label class="field-label" for="new_email">Email (optional, for OTP)</label>
+      <input type="email" id="new_email" name="email" class="input" placeholder="user@sumerutechnologies.com"/>
+      <label class="field-label" for="new_role">Role</label>
+      <select id="new_role" name="role" class="input">
+        <option value="Editor" {{ 'selected' if default_user_role == 'Editor' else '' }}>Editor (Content, Jobs, Media Upload)</option>
+        <option value="Administrator" {{ 'selected' if default_user_role == 'Administrator' else '' }}>Administrator (Full Access)</option>
+      </select>
+      <label class="field-label" for="create_password">Initial Password *</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input type="password" id="create_password" name="password" class="input" required minlength="12" autocomplete="new-password" style="margin-bottom:0;" placeholder="Min 12 chars, mixed classes"/>
+        <button type="button" class="btn btn-secondary btn-sm" id="gen-create-pw-btn">Generate</button>
+      </div>
+      <button type="submit" class="btn btn-primary">Add New User</button>
+    </form>
+  </div>
+  {% endif %}
+</div>
+
+{% if is_administrator %}
+<div class="card">
+  <h2>Security Audit Log (Last 30 Actions)</h2>
+  <div class="table-wrap">
     <table>
-      <thead><tr><th>Username</th><th>Role</th><th>Last Login</th><th>Last IP</th></tr></thead>
+      <thead><tr><th>Actor</th><th>Action</th><th>Target</th><th>Details</th><th>IP</th><th>Time</th></tr></thead>
       <tbody>
-        {% for u in users %}
+        {% for a in audits %}
         <tr>
-          <td><strong>{{ u.username }}</strong><br><small>{{ u.display_name }}</small></td>
-          <td><span class="badge badge-ok">{{ u.role }}</span></td>
-          <td>{{ u.last_login_at.strftime('%Y-%m-%d %H:%M') if u.last_login_at else 'Never' }}</td>
-          <td>{{ u.last_login_ip or '-' }}</td>
+          <td><strong>{{ a.actor }}</strong></td>
+          <td><code>{{ a.action }}</code></td>
+          <td>{{ a.target or '—' }}</td>
+          <td style="font-size:0.8rem;color:#475569;">{{ a.details or '—' }}</td>
+          <td>{{ a.ip_address }}</td>
+          <td style="white-space:nowrap;font-size:0.78rem;">{{ fmt_dt(a.created_at) }}</td>
         </tr>
+        {% else %}
+        <tr><td colspan="6" style="color:#64748B;">No audit actions recorded yet.</td></tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
-  <div class="card">
-    <h2>Add New User</h2>
-    <form method="post" action="/admin/users/create">
-      <input type="text" name="username" class="input" required placeholder="Username"/>
-      <input type="text" name="display_name" class="input" required placeholder="Display Name"/>
-      <select name="role" class="input">
-        <option value="Administrator">Administrator</option>
-        <option value="Editor">Editor</option>
-      </select>
-      <input type="password" name="password" class="input" required placeholder="Password"/>
-      <button type="submit" class="btn btn-primary">Create User</button>
-    </form>
+</div>
+
+<div class="card">
+  <h2>Login Detection Log (Last 30 Attempts)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Username</th><th>Result</th><th>IP Address</th><th>User Agent</th><th>Time</th></tr></thead>
+      <tbody>
+        {% for l in logs %}
+        <tr>
+          <td><strong>{{ l.username_attempted }}</strong></td>
+          <td><span class="badge {{ 'badge-ok' if l.success else 'badge-err' }}">{{ 'SUCCESS' if l.success else 'FAILED' }}</span></td>
+          <td>{{ l.ip_address }}</td>
+          <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ l.user_agent }}</td>
+          <td style="white-space:nowrap;font-size:0.78rem;">{{ fmt_dt(l.created_at) }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="color:#64748B;">No login attempts recorded yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
   </div>
 </div>
-<div class="card">
-  <h2>Full Login Detection Log (Last 30 Attempts)</h2>
-  <table>
-    <thead><tr><th>Username</th><th>Result</th><th>IP Address</th><th>User Agent</th><th>Time (UTC)</th></tr></thead>
-    <tbody>
-      {% for l in logs %}
-      <tr>
-        <td><strong>{{ l.username_attempted }}</strong></td>
-        <td><span class="badge {{ 'badge-ok' if l.success else 'badge-err' }}">{{ 'SUCCESS' if l.success else 'FAILED' }}</span></td>
-        <td>{{ l.ip_address }}</td>
-        <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ l.user_agent }}</td>
-        <td>{{ l.created_at.strftime('%Y-%m-%d %H:%M:%S') if l.created_at else '' }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  (function () {
+    var selectAll = document.getElementById('select-all-users');
+    if (selectAll) {
+      selectAll.addEventListener('change', function () {
+        document.querySelectorAll('.user-row-check').forEach(function (cb) { cb.checked = selectAll.checked; });
+      });
+    }
+
+    function localRandomPassword(length) {
+      var sets = ['abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', '0123456789', '!@#$%^&*()-_=+[]{}'];
+      var all = sets.join('');
+      var bytes = new Uint32Array(length);
+      window.crypto.getRandomValues(bytes);
+      var chars = sets.map(function (s, i) { return s[bytes[i] % s.length]; });
+      for (var i = chars.length; i < length; i++) chars.push(all[bytes[i] % all.length]);
+      var sBytes = new Uint32Array(chars.length);
+      window.crypto.getRandomValues(sBytes);
+      for (var j = chars.length - 1; j > 0; j--) {
+        var k = sBytes[j] % (j + 1);
+        var tmp = chars[j]; chars[j] = chars[k]; chars[k] = tmp;
+      }
+      return chars.join('');
+    }
+
+    function scoreStrength(pw) {
+      if (!pw) return { label: '', color: '#64748B' };
+      var score = 0;
+      if (pw.length >= 12) score++;
+      if (pw.length >= 16) score++;
+      if (/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+      if (/\d/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      if (score >= 5) return { label: 'Very Strong', color: '#166534' };
+      if (score >= 4) return { label: 'Strong', color: '#15803D' };
+      if (score >= 3) return { label: 'Medium', color: '#B45309' };
+      return { label: 'Weak', color: '#B91C1C' };
+    }
+
+    var targetSel = document.getElementById('target_user_id');
+    var curWrap = document.getElementById('current-pw-wrap');
+    var newPw = document.getElementById('new_password');
+    var confirmPw = document.getElementById('confirm_password');
+    var strengthLbl = document.getElementById('pw-strength-label');
+
+    function syncCurrentPwVisibility() {
+      if (!targetSel || !curWrap) return;
+      var opt = targetSel.options[targetSel.selectedIndex];
+      curWrap.style.display = (opt && opt.getAttribute('data-is-self') === 'true') ? 'block' : 'none';
+    }
+    if (targetSel) {
+      targetSel.addEventListener('change', syncCurrentPwVisibility);
+      syncCurrentPwVisibility();
+    }
+
+    if (newPw && strengthLbl) {
+      newPw.addEventListener('input', function () {
+        var res = scoreStrength(newPw.value);
+        strengthLbl.textContent = res.label;
+        strengthLbl.style.color = res.color;
+      });
+    }
+
+    var toggleBtn = document.getElementById('toggle-new-pw');
+    if (toggleBtn && newPw && confirmPw) {
+      toggleBtn.addEventListener('click', function () {
+        var show = newPw.type === 'password';
+        newPw.type = show ? 'text' : 'password';
+        confirmPw.type = show ? 'text' : 'password';
+        toggleBtn.textContent = show ? 'Hide' : 'Show';
+      });
+    }
+
+    function applyGenerated(inputA, inputB) {
+      fetch('/admin/api/generate-password?length=20', { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (data) { return data.password; })
+        .catch(function () { return localRandomPassword(20); })
+        .then(function (pw) {
+          inputA.value = pw;
+          inputA.type = 'text';
+          if (inputB) { inputB.value = pw; inputB.type = 'text'; }
+          if (toggleBtn && inputB) toggleBtn.textContent = 'Hide';
+          if (strengthLbl && inputA === newPw) {
+            var res = scoreStrength(pw);
+            strengthLbl.textContent = res.label;
+            strengthLbl.style.color = res.color;
+          }
+        });
+    }
+
+    var genBtn = document.getElementById('gen-pw-btn');
+    if (genBtn && newPw && confirmPw) genBtn.addEventListener('click', function () { applyGenerated(newPw, confirmPw); });
+    var genCreateBtn = document.getElementById('gen-create-pw-btn');
+    var createPw = document.getElementById('create_password');
+    if (genCreateBtn && createPw) genCreateBtn.addEventListener('click', function () { applyGenerated(createPw, null); });
+
+    var copyBtn = document.getElementById('copy-pw-btn');
+    if (copyBtn && newPw) {
+      copyBtn.addEventListener('click', function () {
+        if (!newPw.value) return;
+        navigator.clipboard.writeText(newPw.value).then(function () {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+        });
+      });
+    }
+  })();
+</script>
 {% endblock %}

@@ -1,32 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site_settings.site_language if site_settings else 'en-US' }}">
 
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ page_data.title if page_data else "Sumeru Technologies | Enterprise Technology, Consulting & IT Solutions"
-    }}</title>
+  {% set _site_title = site_settings.site_title if site_settings else 'Sumeru Technologies LLC' %}
+  {% set _site_tagline = site_settings.site_tagline if site_settings else 'Official SAP Partner | Enterprise Technology,
+  Consulting & IT Solutions' %}
+  {% set _site_logo = site_settings.site_logo if site_settings else '/static/images/sumeru/SUMERU_New-mobile.png' %}
+  {% set _site_icon = site_settings.site_icon if site_settings else '/static/images/sumeru/SUMERU_New-mobile.png' %}
+  <title>{{ page_data.title if page_data and page_data.title else (_site_title ~ ' | ' ~ _site_tagline) }}</title>
   <meta name="description"
-    content="{{ page_data.description if page_data else 'Sumeru Technologies provides consulting, systems integration, enterprise solutions, information management, professional services and outsourcing solutions for organizations worldwide.' }}" />
+    content="{{ page_data.description if page_data and page_data.description else 'Sumeru Technologies LLC is an official SAP partner providing enterprise consulting, systems integration, information management, professional services, and outsourcing solutions worldwide since 1994.' }}" />
   <link rel="canonical" href="{{ page_data.canonical if page_data else 'https://sumerutechnologies.com/' }}" />
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="{{ page_data.title if page_data else 'Sumeru Technologies' }}" />
+  <meta property="og:title" content="{{ page_data.title if page_data and page_data.title else _site_title }}" />
   <meta property="og:description"
-    content="{{ page_data.description if page_data else 'Enterprise Technology, Consulting & Systems Integration Since 1994.' }}" />
+    content="{{ page_data.description if page_data and page_data.description else _site_tagline }}" />
   <meta property="og:url" content="{{ page_data.canonical if page_data else 'https://sumerutechnologies.com/' }}" />
-  <meta property="og:site_name" content="Sumeru Technologies LLC" />
-  <meta property="og:image"
-    content="https://sumerutechnologies.com/wp-content/uploads/2021/10/SUMERU-TECHNOLOGIES-LLC-PNG_new_name.png" />
+  <meta property="og:site_name" content="{{ _site_title }}" />
+  <meta property="og:image" content="{{ _site_logo }}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ page_data.title if page_data else 'Sumeru Technologies' }}" />
+  <meta name="twitter:title" content="{{ page_data.title if page_data and page_data.title else _site_title }}" />
   <meta name="twitter:description"
-    content="{{ page_data.description if page_data else 'Enterprise Technology, Consulting & IT Solutions.' }}" />
+    content="{{ page_data.description if page_data and page_data.description else _site_tagline }}" />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/sumeru/SUMERU_New-mobile.png" />
-  <link rel="apple-touch-icon" href="/static/images/sumeru/SUMERU_New-mobile.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ _site_icon }}" />
+  <link rel="apple-touch-icon" href="{{ _site_icon }}" />
 
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,9 +37,27 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet" />
 
-  <!-- Master Corporate Stylesheet -->
-  <link rel="stylesheet" href="/static/css/sumeru.css?v=20261222-11" />
-  <link rel="stylesheet" href="/static/css/custom.css?v=20261222-12" />
+  <!-- Pre-paint persistent theme initializer (no flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sumeru-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        } else {
+          document.documentElement.setAttribute('data-theme', '{{ site_settings.default_theme if site_settings and site_settings.default_theme in ("light", "dark") else "light" }}');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', '{{ site_settings.default_theme if site_settings and site_settings.default_theme in ("light", "dark") else "light" }}');
+      }
+    })();
+  </script>
+
+  <!-- Master Corporate Stylesheet (cache-busted via build revision + admin cache_version) -->
+  {% set _asset_v = '20261228-8-' ~ (site_settings.cache_version if site_settings and site_settings.cache_version else
+  '1') %}
+  <link rel="stylesheet" href="/static/css/sumeru.css?v={{ _asset_v }}" />
+  <link rel="stylesheet" href="/static/css/custom.css?v={{ _asset_v }}" />
 
   <!-- JSON-LD Structured Data Schema -->
   <script type="application/ld+json">
@@ -46,11 +67,12 @@
       {
         "@type": "Organization",
         "@id": "https://sumerutechnologies.com/#organization",
-        "name": "Sumeru Technologies LLC",
+        "name": "{{ _site_title }}",
         "url": "https://sumerutechnologies.com/",
-        "logo": "https://sumerutechnologies.com/wp-content/uploads/2021/10/SUMERU-TECHNOLOGIES-LLC-PNG_new_name.png",
+        "logo": "https://sumerutechnologies.com{{ _site_logo if _site_logo.startswith('/') else '/' ~ _site_logo }}",
         "foundingDate": "1994",
-        "description": "Global software services company providing consulting, systems integration and outsourcing solutions.",
+        "description": "Global software services company and official SAP partner providing consulting, systems integration, and outsourcing solutions.",
+        "knowsAbout": ["SAP", "SAP S/4HANA", "SAP BTP", "Enterprise Consulting", "Systems Integration", "Information Management", "Outsourcing"],
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "4580 Weaver Parkway, Suite 206",
@@ -89,10 +111,9 @@
     <div class="sumeru-container header-container">
 
       <!-- Brand Logo (Prominent, authentic Sumeru logo) -->
-      <a href="/" class="header-logo-link" title="Sumeru Technologies LLC — Home">
-        <img src="/static/images/sumeru/SUMERU_New-mobile.png" alt="Sumeru Technologies LLC Logo" class="header-logo"
-          width="32" height="32" /><span class="header-brand-text">Sumeru <span
-            class="brand-accent">Technologies</span></span>
+      <a href="/" class="header-logo-link" title="{{ _site_title }} — Home">
+        <img src="{{ _site_logo }}" alt="{{ _site_title }} Logo" class="header-logo" width="32" height="32" /><span
+          class="header-brand-text">Sumeru <span class="brand-accent">Technologies</span></span>
       </a>
 
       <!-- Desktop Navigation with Mega Menus -->
@@ -190,9 +211,29 @@
         </ul>
       </nav>
 
-      <!-- Right Header Actions (Contact CTA) -->
+      <!-- Right Header Actions (Theme Toggle & Contact CTA) -->
       <div class="header-actions">
-        <a href="/#contact" class="btn btn-header-green btn-sm">Contact us</a>
+        <button type="button" id="theme-toggle" class="theme-toggle-btn" aria-label="Switch to dark mode"
+          aria-pressed="false" title="Toggle light/dark theme">
+          <svg class="theme-icon theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+        <a href="/#contact" class="btn btn-header-green btn-sm">{{ site_settings.header_cta_label if site_settings and
+          site_settings.header_cta_label else 'Contact us' }}</a>
         <button class="mobile-menu-toggle" aria-label="Open Mobile Menu" aria-expanded="false"
           aria-controls="mobile-nav-drawer">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -290,8 +331,9 @@
           <img src="/static/images/sumeru/SUMERU-TECHNOLOGIES-LLC-PNG_new_name.png" alt="Sumeru Technologies"
             class="footer-logo" />
           <p class="footer-desc">
-            Sumeru Technologies is a global software services company providing consulting, systems integration, and
-            outsourcing solutions to organizations worldwide since 1994.
+            {{ site_settings.footer_description if site_settings and site_settings.footer_description else 'Sumeru
+            Technologies is a global software services company providing consulting, systems integration, and
+            outsourcing solutions to organizations worldwide since 1994.' }}
           </p>
           <div class="footer-contact-meta">
             <strong>USA HQ:</strong> 4580 Weaver Pkwy, Ste 206, Warrenville, IL 60555<br />
@@ -365,13 +407,14 @@
           <a href="/company/quality">Quality</a>
           <a href="/resources">Insights</a>
           <a href="/contact">Contact</a>
+          <a href="/admin/login" rel="nofollow">Admin</a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- Master JavaScript -->
-  <script src="/static/js/sumeru.js?v=20261222-11"></script>
+  <script src="/static/js/sumeru.js?v={{ _asset_v }}"></script>
   {% block scripts_extra %}{% endblock %}
 </body>
 

@@ -1,23 +1,132 @@
 {% extends "admin/base_admin.html" %}
 {% block title %}Media Library{% endblock %}
+
 {% block content %}
 <div class="page-head">
-  <h1>Media Library</h1>
+  <div>
+    <h1>Media Library</h1>
+    <p>{{ all_media|length }} matching item(s) across images and videos stored in <code>/static/</code>.</p>
+  </div>
+  <div style="display:flex;gap:6px;">
+    <a href="/admin/media?view=grid&kind={{ kind_filter }}&month={{ month_filter }}&q={{ q|urlencode }}" class="btn btn-sm {{ 'btn-primary' if view_mode == 'grid' else 'btn-secondary' }}">Grid View</a>
+    <a href="/admin/media?view=list&kind={{ kind_filter }}&month={{ month_filter }}&q={{ q|urlencode }}" class="btn btn-sm {{ 'btn-primary' if view_mode == 'list' else 'btn-secondary' }}">List View</a>
+  </div>
 </div>
-<div class="card" style="margin-bottom:20px;">
-  <h2>Upload Image / SVG</h2>
-  <form method="post" action="/admin/media/upload" enctype="multipart/form-data" style="display:flex;gap:12px;align-items:center;">
-    <input type="file" name="file" required accept="image/*,.svg" style="flex:1;"/>
+
+<div class="card">
+  <h2>Upload Media (Images or MP4/WebM Videos)</h2>
+  <form method="post" action="/admin/media/upload" enctype="multipart/form-data" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    <input type="file" name="file" required accept=".jpg,.jpeg,.png,.svg,.webp,.avif,.gif,.ico,.mp4,.webm" style="flex:1;min-width:220px;"/>
     <button type="submit" class="btn btn-primary">Upload Media</button>
   </form>
+  <p style="font-size:0.76rem;color:#64748B;margin-top:8px;">Allowed types: JPG, PNG, SVG, WEBP, AVIF, GIF, ICO, MP4, WebM. Max size: {{ max_upload_mb }} MB.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;">
-  {% for f in files %}
-  <div class="card" style="padding:12px;">
-    <img src="{{ f.url }}" alt="{{ f.name }}" style="width:100%;height:120px;object-fit:cover;border-radius:8px;background:#F8FAFC;margin-bottom:8px;"/>
-    <div style="font-size:0.8rem;font-weight:700;word-break:break-all;">{{ f.name }}</div>
-    <div style="font-size:0.74rem;color:#64748B;">{{ f.kb }} KB</div>
-  </div>
-  {% endfor %}
+
+<div class="card">
+  <form method="get" action="/admin/media" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+    <input type="hidden" name="view" value="{{ view_mode }}"/>
+    <select name="kind" class="input" style="width:auto;margin-bottom:0;" aria-label="Filter by media type">
+      <option value="all" {{ 'selected' if kind_filter == 'all' else '' }}>All media types</option>
+      <option value="image" {{ 'selected' if kind_filter == 'image' else '' }}>Images only</option>
+      <option value="video" {{ 'selected' if kind_filter == 'video' else '' }}>Videos only</option>
+    </select>
+    <select name="month" class="input" style="width:auto;margin-bottom:0;" aria-label="Filter by month">
+      <option value="all">All dates</option>
+      {% for mo in months %}
+      <option value="{{ mo }}" {{ 'selected' if month_filter == mo else '' }}>{{ mo }}</option>
+      {% endfor %}
+    </select>
+    <input type="search" name="q" value="{{ q }}" class="input" style="width:220px;margin-bottom:0;" placeholder="Search filenames..."/>
+    <button type="submit" class="btn btn-secondary btn-sm">Filter</button>
+    {% if q or kind_filter != 'all' or month_filter != 'all' %}
+    <a href="/admin/media?view={{ view_mode }}" class="btn btn-secondary btn-sm">Clear</a>
+    {% endif %}
+  </form>
+
+  <form method="post" action="/admin/media/bulk-delete" onsubmit="return confirm('Delete selected media files?');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    {% if is_administrator %}
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:600;cursor:pointer;">
+        <input type="checkbox" id="select-all-media"/> Select all
+      </label>
+      <button type="submit" class="btn btn-danger btn-sm">Delete Selected</button>
+    </div>
+    {% endif %}
+
+    {% if view_mode == 'list' %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr>{% if is_administrator %}<th style="width:32px;"></th>{% endif %}<th>Preview</th><th>File Name</th><th>Type</th><th>Size</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody>
+          {% for m in all_media %}
+          <tr>
+            {% if is_administrator %}<td><input type="checkbox" name="selected" value="{{ m.kind }}:{{ m.name }}" class="media-row-check" aria-label="Select {{ m.name }}"/></td>{% endif %}
+            <td style="width:74px;">
+              {% if m.kind == 'video' %}
+                <span class="badge badge-info">VIDEO</span>
+              {% else %}
+                <img src="{{ m.url }}" alt="{{ m.name }}" loading="lazy" style="width:60px;height:40px;object-fit:cover;border-radius:4px;background:#F1F5F9;"/>
+              {% endif %}
+            </td>
+            <td><strong>{{ m.name }}</strong><br><small style="color:#64748B;"><code>{{ m.url }}</code></small></td>
+            <td>{{ m.ext }}</td>
+            <td>{{ (m.mb ~ ' MB') if m.kind == 'video' else (m.kb ~ ' KB') }}</td>
+            <td style="white-space:nowrap;font-size:0.8rem;">{{ m.month }}</td>
+            <td>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('{{ m.url }}');this.textContent='Copied';">Copy URL</button>
+                <a href="{{ m.url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open</a>
+              </div>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="7" style="color:#64748B;">No media items match your filter.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;">
+      {% for m in all_media %}
+      <div style="border:1px solid #E2E8F0;border-radius:10px;padding:10px;background:#FFFFFF;">
+        {% if is_administrator %}
+        <div style="margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+          <input type="checkbox" name="selected" value="{{ m.kind }}:{{ m.name }}" class="media-row-check" aria-label="Select {{ m.name }}"/>
+          <span class="badge {{ 'badge-info' if m.kind == 'video' else 'badge-slate' }}">{{ m.ext }}</span>
+        </div>
+        {% endif %}
+        {% if m.kind == 'video' %}
+        <video controls muted preload="metadata" style="width:100%;height:124px;border-radius:8px;background:#0B192C;margin-bottom:8px;">
+          <source src="{{ m.url }}" type="video/{{ m.ext|lower }}"/>
+        </video>
+        {% else %}
+        <img src="{{ m.url }}" alt="{{ m.name }}" loading="lazy" style="width:100%;height:124px;object-fit:cover;border-radius:8px;background:#F1F5F9;margin-bottom:8px;"/>
+        {% endif %}
+        <div style="font-size:0.78rem;font-weight:700;word-break:break-all;">{{ m.name }}</div>
+        <div style="font-size:0.72rem;color:#64748B;margin:2px 0 8px;">{{ (m.mb ~ ' MB') if m.kind == 'video' else (m.kb ~ ' KB') }} &middot; {{ m.month }}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('{{ m.url }}');this.textContent='Copied';">Copy URL</button>
+          <a href="{{ m.url }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open</a>
+        </div>
+      </div>
+      {% else %}
+      <p style="color:#64748B;">No media items match your filter.</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </form>
 </div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script>
+  (function () {
+    var sa = document.getElementById('select-all-media');
+    if (sa) sa.addEventListener('change', function () {
+      document.querySelectorAll('.media-row-check').forEach(function (cb) { cb.checked = sa.checked; });
+    });
+  })();
+</script>
 {% endblock %}

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.db_models import ContactInquiry
+from app.services.site_settings import get_site_settings
 
 router = APIRouter(prefix="/contact", tags=["Contact Inquiries"])
 
@@ -36,6 +37,16 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
     if not clean_name or not clean_company or not clean_message:
         raise HTTPException(status_code=400, detail="Please complete all required fields.")
 
+    s_map = get_site_settings(db)
+    allowed_services = [
+        line.strip()
+        for line in s_map.get("contact_service_options", "").splitlines()
+        if line.strip()
+    ]
+    raw_service = req.service_interested_in.strip()
+    if allowed_services and raw_service not in allowed_services:
+        raise HTTPException(status_code=400, detail="Please select a valid service option.")
+
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     inquiry = ContactInquiry(
         full_name=clean_name,
@@ -51,10 +62,14 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
     db.refresh(inquiry)
 
     ref_id = f"SUM-{datetime.date.today().year}-{inquiry.id:04d}"
-    
+    sla_note = s_map.get("contact_sla_note", "").strip()
+    resp_msg = f"Thank you for contacting Sumeru Technologies. {sla_note}" if sla_note else (
+        "Thank you for contacting Sumeru Technologies. An enterprise engagement partner will review your inquiry within 1 business day."
+    )
+
     return ContactInquiryResponse(
         status="SUCCESS",
         reference_id=ref_id,
-        message="Thank you for contacting Sumeru Technologies. An enterprise engagement partner will review your inquiry within 1 business day.",
+        message=resp_msg,
         received_at=now_utc.isoformat()
     )

@@ -1,0 +1,111 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}SAP & Job Listings{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>SAP &amp; Enterprise Job Listings</h1>
+    <p>Prepare and manage future SAP partner job requirements. Only roles marked <strong>Open</strong> appear on <code>/careers</code>.</p>
+  </div>
+  <a href="/careers" target="_blank" rel="noopener" class="btn btn-secondary">View Public Careers &rarr;</a>
+</div>
+
+<div class="card">
+  <h2>Create Job Listing (Draft or Open)</h2>
+  <p class="card-subtitle">No placeholder vacancies are pre-populated. Add real SAP or enterprise roles as requirements are confirmed.</p>
+  <form method="post" action="/admin/jobs/create">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+    <div class="grid-3" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="j-title">Role Title *</label>
+        <input type="text" id="j-title" name="title" class="input" required placeholder="e.g., SAP S/4HANA Solution Architect"/>
+      </div>
+      <div>
+        <label class="field-label" for="j-dept">Department / Practice</label>
+        <input type="text" id="j-dept" name="department" class="input" value="SAP Practice"/>
+      </div>
+      <div>
+        <label class="field-label" for="j-sap">SAP Module / Focus Area</label>
+        <input type="text" id="j-sap" name="sap_focus" class="input" placeholder="e.g., BTP, Clean Core, FI/CO, BASIS"/>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-bottom:0;">
+      <div>
+        <label class="field-label" for="j-loc">Location</label>
+        <input type="text" id="j-loc" name="location" class="input" value="Warrenville, IL / Hybrid"/>
+      </div>
+      <div>
+        <label class="field-label" for="j-type">Employment Type</label>
+        <select id="j-type" name="employment_type" class="input">
+          {% for t in emp_types %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="j-status">Listing Status</label>
+        <select id="j-status" name="status" class="input">
+          <option value="draft">Draft (Hidden from /careers)</option>
+          <option value="open">Open (Visible on /careers)</option>
+          <option value="closed">Closed (Hidden from /careers)</option>
+        </select>
+      </div>
+    </div>
+    <label class="field-label" for="j-summary">Role Summary</label>
+    <textarea id="j-summary" name="summary" rows="2" class="input" placeholder="Brief description of the role..."></textarea>
+    <label class="field-label" for="j-req">Key Requirements</label>
+    <textarea id="j-req" name="requirements" rows="3" class="input" placeholder="One requirement per line..."></textarea>
+    <label class="field-label" for="j-contact">Application Email / Contact</label>
+    <input type="text" id="j-contact" name="apply_contact" class="input" value="HR@sumerutechnologies.com"/>
+    <button type="submit" class="btn btn-primary">Save Job Listing</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>All Job Listings ({{ jobs|length }})</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Role &amp; SAP Focus</th><th>Location / Type</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for j in jobs %}
+        <tr>
+          <td>
+            <strong>{{ j.title }}</strong><br>
+            <small style="color:#64748B;">{{ j.department }}{% if j.sap_focus %} &middot; {{ j.sap_focus }}{% endif %}</small>
+          </td>
+          <td>{{ j.location }}<br><small style="color:#64748B;">{{ j.employment_type }}</small></td>
+          <td>
+            <span class="badge {{ 'badge-ok' if j.status == 'open' else ('badge-warn' if j.status == 'draft' else 'badge-slate') }}">{{ j.status|upper }}</span>
+          </td>
+          <td style="white-space:nowrap;font-size:0.78rem;">{{ fmt_dt(j.updated_at, false) }}</td>
+          <td>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a href="/admin/jobs/{{ j.id }}/edit" class="btn btn-secondary btn-sm">Edit</a>
+              {% if j.status != 'open' %}
+              <form method="post" action="/admin/jobs/{{ j.id }}/status">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+                <input type="hidden" name="new_status" value="open"/>
+                <button type="submit" class="btn btn-green btn-sm">Open</button>
+              </form>
+              {% else %}
+              <form method="post" action="/admin/jobs/{{ j.id }}/status">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+                <input type="hidden" name="new_status" value="closed"/>
+                <button type="submit" class="btn btn-secondary btn-sm">Close</button>
+              </form>
+              {% endif %}
+              <form method="post" action="/admin/jobs/{{ j.id }}/delete" onsubmit="return confirm('Delete {{ j.title }}?');">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}"/>
+                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" style="color:#64748B;">No job listings have been added yet. Use the form above when SAP or enterprise hiring requirements are ready.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
