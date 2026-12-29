@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: sumeru-technologies
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /healthz
+    envVars:
+      - key: SUMERU_ADMIN_SECRET
+        generateValue: true
+      - key: SUMERU_SMTP_HOST
+        sync: false
+      - key: SUMERU_SMTP_PORT
+        value: "587"
+      - key: SUMERU_SMTP_FROM
+        sync: false
+      - key: SUMERU_SMTP_USER
+        sync: false
+      - key: SUMERU_SMTP_PASSWORD
+        sync: false

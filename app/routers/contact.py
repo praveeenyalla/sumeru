@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.models.db_models import ContactInquiry
+from app.services.email_otp import send_inquiry_email
 from app.services.site_settings import get_site_settings
 
 router = APIRouter(prefix="/contact", tags=["Contact Inquiries"])
@@ -24,6 +25,7 @@ class ContactInquiryResponse(BaseModel):
     reference_id: str
     message: str
     received_at: str
+    email_notified: bool = False
 
 @router.post("/submit", response_model=ContactInquiryResponse)
 async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_db)):
@@ -62,6 +64,19 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
     db.refresh(inquiry)
 
     ref_id = f"SUM-{datetime.date.today().year}-{inquiry.id:04d}"
+    recipient = (s_map.get("admin_email") or "").strip() or "HR@sumerutechnologies.com"
+    emailed, _ = send_inquiry_email(
+        to_email=recipient,
+        reference_id=ref_id,
+        full_name=req.full_name.strip(),
+        company=req.company.strip(),
+        business_email=str(req.business_email).strip().lower(),
+        phone=req.phone.strip() if req.phone else None,
+        service_interested_in=raw_service,
+        message=req.message.strip(),
+        site_title=s_map.get("site_title", "Sumeru Technologies LLC"),
+    )
+
     sla_note = s_map.get("contact_sla_note", "").strip()
     resp_msg = f"Thank you for contacting Sumeru Technologies. {sla_note}" if sla_note else (
         "Thank you for contacting Sumeru Technologies. An enterprise engagement partner will review your inquiry within 1 business day."
@@ -71,5 +86,6 @@ async def submit_inquiry(req: ContactInquiryRequest, db: Session = Depends(get_d
         status="SUCCESS",
         reference_id=ref_id,
         message=resp_msg,
-        received_at=now_utc.isoformat()
+        received_at=now_utc.isoformat(),
+        email_notified=emailed,
     )
