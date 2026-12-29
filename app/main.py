@@ -76,7 +76,11 @@ async def under_construction_middleware(request: Request, call_next):
         try:
             uc = db.query(SiteSetting).filter(SiteSetting.key == "under_construction").first()
             if uc and uc.value == "true":
-                if not admin.verify_session_cookie(request.cookies.get(admin.SESSION_COOKIE)):
+                is_admin_preview = (
+                    request.query_params.get("preview_live") == "1"
+                    and bool(admin.verify_session_cookie(request.cookies.get(admin.SESSION_COOKIE)))
+                )
+                if not is_admin_preview:
                     msg_row = db.query(SiteSetting).filter(SiteSetting.key == "maintenance_message").first()
                     msg = msg_row.value if msg_row else "Scheduled maintenance in progress."
                     return templates.TemplateResponse(
